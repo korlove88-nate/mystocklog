@@ -1,0 +1,1011 @@
+{
+  "date": "2026-10-31",
+  "task": "Additional price-zone validations 5.7–5.12",
+  "operatingAlgorithmChanges": 0,
+  "existingRecordsModified": 0,
+  "period": [
+    "2020-01-01",
+    "2025-12-31"
+  ],
+  "eligibleTickers": 16,
+  "priceUniverseForRelativeScore": 31,
+  "dataSource": "backtest/results/phase5_5-2026-10-31T13-38-56-907Z/signals.json",
+  "researchLimitations": [
+    "Same historical research sample; not an untouched out-of-sample test",
+    "Historical EPS/PER unavailable; price components 30/20/15 normalized to 100, threshold 70",
+    "Daily bars cannot resolve intraday price sequence; conservative execution rules retained"
+  ],
+  "definitions": [
+    {
+      "id": "baseline",
+      "label": "현행 기준",
+      "source": "baseline",
+      "policy": {
+        "buy": "midpoint",
+        "sell": "midpoint",
+        "maxHold": null
+      }
+    },
+    {
+      "id": "sellLow",
+      "label": "차익관리 하단",
+      "source": "baseline",
+      "policy": {
+        "buy": "midpoint",
+        "sell": "low",
+        "maxHold": null
+      }
+    },
+    {
+      "id": "sellHigh",
+      "label": "차익관리 상단",
+      "source": "baseline",
+      "policy": {
+        "buy": "midpoint",
+        "sell": "high",
+        "maxHold": null
+      }
+    },
+    {
+      "id": "buyLow",
+      "label": "매수 하단",
+      "source": "baseline",
+      "policy": {
+        "buy": "low",
+        "sell": "midpoint",
+        "maxHold": null
+      }
+    },
+    {
+      "id": "buyHigh",
+      "label": "매수 상단",
+      "source": "baseline",
+      "policy": {
+        "buy": "high",
+        "sell": "midpoint",
+        "maxHold": null
+      }
+    },
+    {
+      "id": "excludeSingle",
+      "label": "단일 매수후보 제외",
+      "source": "baseline",
+      "policy": {
+        "buy": "midpoint",
+        "sell": "midpoint",
+        "maxHold": null,
+        "excludeSingleBuy": true
+      }
+    },
+    {
+      "id": "timeout60",
+      "label": "60일 미도달 종료",
+      "source": "baseline",
+      "policy": {
+        "buy": "midpoint",
+        "sell": "midpoint",
+        "maxHold": 60
+      }
+    },
+    {
+      "id": "timeout120",
+      "label": "120일 미도달 종료",
+      "source": "baseline",
+      "policy": {
+        "buy": "midpoint",
+        "sell": "midpoint",
+        "maxHold": 120
+      }
+    },
+    {
+      "id": "completedMedian",
+      "label": "완료5년 Median",
+      "source": "completedMedian",
+      "policy": {
+        "buy": "midpoint",
+        "sell": "midpoint",
+        "maxHold": null
+      }
+    },
+    {
+      "id": "rollingMedian",
+      "label": "진행연도 포함 Median",
+      "source": "rollingMedian",
+      "policy": {
+        "buy": "midpoint",
+        "sell": "midpoint",
+        "maxHold": null
+      }
+    },
+    {
+      "id": "noTrim",
+      "label": "TRIM 미적용",
+      "source": "noTrim",
+      "policy": {
+        "buy": "midpoint",
+        "sell": "midpoint",
+        "maxHold": null
+      }
+    }
+  ],
+  "results": {
+    "baseline": {
+      "entries": 54,
+      "closed": 53,
+      "targetHits": 53,
+      "timeouts": 0,
+      "open": 1,
+      "targetRate": 0.9814814814814815,
+      "winRate": 1,
+      "medianReturn": 0.1672647376655525,
+      "meanReturn": 0.23400493938463973,
+      "cumulative": 1.3844512355656544,
+      "equityMdd": -0.12434240340817715,
+      "meanMae": -0.17258147869722237,
+      "medianMae": -0.11023856592395698,
+      "meanMfe": 0.23202639188378987,
+      "medianDays": 38,
+      "h60": {
+        "n": 54,
+        "excluded": 0,
+        "hits": 33,
+        "rate": 0.6111111111111112,
+        "hitCI": {
+          "low": 0.47788056581508337,
+          "high": 0.7295825749002496
+        },
+        "meanMae": -0.13383941318239564,
+        "medianReturn": 0.08931975910990253,
+        "meanReturn": 0.1320517626734685,
+        "risk20": 0.25925925925925924
+      },
+      "h120": {
+        "n": 52,
+        "excluded": 2,
+        "hits": 35,
+        "rate": 0.6730769230769231,
+        "hitCI": {
+          "low": 0.5375593513988892,
+          "high": 0.7847809826889593
+        },
+        "meanMae": -0.1552909873578719,
+        "medianReturn": 0.08931975910990253,
+        "meanReturn": 0.118816091877787,
+        "risk20": 0.2692307692307692
+      },
+      "investedFraction": 0.2360308944005025
+    },
+    "sellLow": {
+      "entries": 55,
+      "closed": 54,
+      "targetHits": 54,
+      "timeouts": 0,
+      "open": 1,
+      "targetRate": 0.9818181818181818,
+      "winRate": 1,
+      "medianReturn": 0.14533592671692885,
+      "meanReturn": 0.2186313413972066,
+      "cumulative": 1.2828097536430092,
+      "equityMdd": -0.1391275592020883,
+      "meanMae": -0.16437634743559038,
+      "medianMae": -0.0993522987264811,
+      "meanMfe": 0.21698969168095075,
+      "medianDays": 37,
+      "h60": {
+        "n": 55,
+        "excluded": 0,
+        "hits": 33,
+        "rate": 0.6,
+        "hitCI": {
+          "low": 0.4681256091064502,
+          "high": 0.7188169621356643
+        },
+        "meanMae": -0.12632618532806336,
+        "medianReturn": 0.08425551622094729,
+        "meanReturn": 0.12254315205540524,
+        "risk20": 0.23636363636363636
+      },
+      "h120": {
+        "n": 53,
+        "excluded": 2,
+        "hits": 36,
+        "rate": 0.6792452830188679,
+        "hitCI": {
+          "low": 0.5451826763724886,
+          "high": 0.7890795541065968
+        },
+        "meanMae": -0.14708949478874447,
+        "medianReturn": 0.06747048055281368,
+        "meanReturn": 0.10987268114535234,
+        "risk20": 0.24528301886792453
+      },
+      "investedFraction": 0.22569321006812917
+    },
+    "sellHigh": {
+      "entries": 50,
+      "closed": 49,
+      "targetHits": 49,
+      "timeouts": 0,
+      "open": 1,
+      "targetRate": 0.98,
+      "winRate": 1,
+      "medianReturn": 0.19624383314894955,
+      "meanReturn": 0.2630595185341877,
+      "cumulative": 1.3805916900424,
+      "equityMdd": -0.1752635253221997,
+      "meanMae": -0.1814896229835745,
+      "medianMae": -0.12129596350323307,
+      "meanMfe": 0.26027131360167033,
+      "medianDays": 54,
+      "h60": {
+        "n": 50,
+        "excluded": 0,
+        "hits": 27,
+        "rate": 0.54,
+        "hitCI": {
+          "low": 0.40398634328388083,
+          "high": 0.6703056539821737
+        },
+        "meanMae": -0.1303793724995384,
+        "medianReturn": 0.10650618845197701,
+        "meanReturn": 0.14641454404578413,
+        "risk20": 0.24
+      },
+      "h120": {
+        "n": 48,
+        "excluded": 2,
+        "hits": 30,
+        "rate": 0.625,
+        "hitCI": {
+          "low": 0.48362506125249566,
+          "high": 0.7478492759593187
+        },
+        "meanMae": -0.15620754690115088,
+        "medianReturn": 0.10464585375429725,
+        "meanReturn": 0.129042761444744,
+        "risk20": 0.2708333333333333
+      },
+      "investedFraction": 0.2794434198197956
+    },
+    "buyLow": {
+      "entries": 51,
+      "closed": 50,
+      "targetHits": 50,
+      "timeouts": 0,
+      "open": 1,
+      "targetRate": 0.9803921568627451,
+      "winRate": 1,
+      "medianReturn": 0.18290863490799336,
+      "meanReturn": 0.2514839747542108,
+      "cumulative": 1.4666605568444009,
+      "equityMdd": -0.11633626928024332,
+      "meanMae": -0.17324084241811025,
+      "medianMae": -0.11852348993288586,
+      "meanMfe": 0.24899083596589638,
+      "medianDays": 48,
+      "h60": {
+        "n": 51,
+        "excluded": 0,
+        "hits": 31,
+        "rate": 0.6078431372549019,
+        "hitCI": {
+          "low": 0.4708491122516505,
+          "high": 0.7297285514197229
+        },
+        "meanMae": -0.13173074482537225,
+        "medianReturn": 0.10947675526209011,
+        "meanReturn": 0.14683989506416245,
+        "risk20": 0.23529411764705882
+      },
+      "h120": {
+        "n": 50,
+        "excluded": 1,
+        "hits": 33,
+        "rate": 0.66,
+        "hitCI": {
+          "low": 0.5215356854148285,
+          "high": 0.7756323036493895
+        },
+        "meanMae": -0.152817510881066,
+        "medianReturn": 0.09775838979719609,
+        "meanReturn": 0.1285143964697565,
+        "risk20": 0.26
+      },
+      "investedFraction": 0.2281267450560073
+    },
+    "buyHigh": {
+      "entries": 49,
+      "closed": 48,
+      "targetHits": 48,
+      "timeouts": 0,
+      "open": 1,
+      "targetRate": 0.9795918367346939,
+      "winRate": 1,
+      "medianReturn": 0.1838782131464638,
+      "meanReturn": 0.26807669938766326,
+      "cumulative": 1.4524781615476305,
+      "equityMdd": -0.18604740835465927,
+      "meanMae": -0.18891240741082538,
+      "medianMae": -0.12406843707358028,
+      "meanMfe": 0.2651083284960302,
+      "medianDays": 50,
+      "h60": {
+        "n": 49,
+        "excluded": 0,
+        "hits": 27,
+        "rate": 0.5510204081632653,
+        "hitCI": {
+          "low": 0.41314866799678107,
+          "high": 0.6814737507036366
+        },
+        "meanMae": -0.1447990709365334,
+        "medianReturn": 0.11881867588636608,
+        "meanReturn": 0.15459105381229474,
+        "risk20": 0.2857142857142857
+      },
+      "h120": {
+        "n": 47,
+        "excluded": 2,
+        "hits": 29,
+        "rate": 0.6170212765957447,
+        "hitCI": {
+          "low": 0.47426308443976317,
+          "high": 0.7420951733648692
+        },
+        "meanMae": -0.1710242257934444,
+        "medianReturn": 0.1175725342608338,
+        "meanReturn": 0.12467021472243833,
+        "risk20": 0.3191489361702128
+      },
+      "investedFraction": 0.2717893237492364
+    },
+    "excludeSingle": {
+      "entries": 46,
+      "closed": 45,
+      "targetHits": 45,
+      "timeouts": 0,
+      "open": 1,
+      "targetRate": 0.9782608695652174,
+      "winRate": 1,
+      "medianReturn": 0.1672647376655525,
+      "meanReturn": 0.2541163642665517,
+      "cumulative": 1.0575600824824662,
+      "equityMdd": -0.14352403925413515,
+      "meanMae": -0.18115648934994383,
+      "medianMae": -0.12432923788768602,
+      "meanMfe": 0.2515888465703708,
+      "medianDays": 52,
+      "h60": {
+        "n": 46,
+        "excluded": 0,
+        "hits": 25,
+        "rate": 0.5434782608695652,
+        "hitCI": {
+          "low": 0.4017993496608042,
+          "high": 0.67845489578878
+        },
+        "meanMae": -0.13865674541910328,
+        "medianReturn": 0.07945634274115299,
+        "meanReturn": 0.1340271823390656,
+        "risk20": 0.2608695652173913
+      },
+      "h120": {
+        "n": 45,
+        "excluded": 1,
+        "hits": 28,
+        "rate": 0.6222222222222222,
+        "hitCI": {
+          "low": 0.4762967000646754,
+          "high": 0.7489211470165014
+        },
+        "meanMae": -0.159385757441534,
+        "medianReturn": 0.06635727927617818,
+        "meanReturn": 0.11532632658926284,
+        "risk20": 0.26666666666666666
+      },
+      "investedFraction": 0.22342130899286475
+    },
+    "timeout60": {
+      "entries": 82,
+      "closed": 82,
+      "targetHits": 48,
+      "timeouts": 34,
+      "open": 0,
+      "targetRate": 0.5853658536585366,
+      "winRate": 0.7560975609756098,
+      "medianReturn": 0.05574678033577263,
+      "meanReturn": 0.10020793435763181,
+      "cumulative": 0.8987951624594266,
+      "equityMdd": -0.11263773765543961,
+      "meanMae": -0.12994092285991163,
+      "medianMae": -0.09599885281501691,
+      "meanMfe": 0.1611172325344771,
+      "medianDays": 48,
+      "h60": {
+        "n": 82,
+        "excluded": 0,
+        "hits": 48,
+        "rate": 0.5853658536585366,
+        "hitCI": {
+          "low": 0.477254991169574,
+          "high": 0.6858360975333392
+        },
+        "meanMae": -0.12994092285991163,
+        "medianReturn": 0.05574678033577263,
+        "meanReturn": 0.10020793435763181,
+        "risk20": 0.25609756097560976
+      },
+      "h120": {
+        "n": 80,
+        "excluded": 2,
+        "hits": 46,
+        "rate": 0.575,
+        "hitCI": {
+          "low": 0.46569091970838705,
+          "high": 0.6774361198519266
+        },
+        "meanMae": -0.13266923095795413,
+        "medianReturn": 0.052767148852624346,
+        "meanReturn": 0.09967765199968615,
+        "risk20": 0.2625
+      },
+      "investedFraction": 0.13834038999820486
+    },
+    "timeout120": {
+      "entries": 69,
+      "closed": 69,
+      "targetHits": 51,
+      "timeouts": 18,
+      "open": 0,
+      "targetRate": 0.7391304347826086,
+      "winRate": 0.782608695652174,
+      "medianReturn": 0.08979053677859028,
+      "meanReturn": 0.13005845516290607,
+      "cumulative": 0.9200071729064234,
+      "equityMdd": -0.12588428207801705,
+      "meanMae": -0.14357082916430045,
+      "medianMae": -0.10195364191502809,
+      "meanMfe": 0.19225183837785326,
+      "medianDays": 48,
+      "h60": {
+        "n": 69,
+        "excluded": 0,
+        "hits": 41,
+        "rate": 0.5942028985507246,
+        "hitCI": {
+          "low": 0.47635673681697405,
+          "high": 0.7021127092138654
+        },
+        "meanMae": -0.13065972314334454,
+        "medianReturn": 0.06635727927617818,
+        "meanReturn": 0.11692029329492486,
+        "risk20": 0.2318840579710145
+      },
+      "h120": {
+        "n": 66,
+        "excluded": 3,
+        "hits": 48,
+        "rate": 0.7272727272727273,
+        "hitCI": {
+          "low": 0.6095754555973323,
+          "high": 0.8199679683792089
+        },
+        "meanMae": -0.1475336819861595,
+        "medianReturn": 0.09023544520914151,
+        "meanReturn": 0.1315968794933894,
+        "risk20": 0.24242424242424243
+      },
+      "investedFraction": 0.16948969458447743
+    },
+    "completedMedian": {
+      "entries": 68,
+      "closed": 66,
+      "targetHits": 66,
+      "timeouts": 0,
+      "open": 2,
+      "targetRate": 0.9705882352941176,
+      "winRate": 1,
+      "medianReturn": 0.1318624390422254,
+      "meanReturn": 0.21489949598646618,
+      "cumulative": 2.1160638413565747,
+      "equityMdd": -0.1996895422510867,
+      "meanMae": -0.15692733170531203,
+      "medianMae": -0.08734698035255767,
+      "meanMfe": 0.21173982926202342,
+      "medianDays": 39.5,
+      "h60": {
+        "n": 65,
+        "excluded": 3,
+        "hits": 41,
+        "rate": 0.6307692307692307,
+        "hitCI": {
+          "low": 0.5092359303460251,
+          "high": 0.7377077781093274
+        },
+        "meanMae": -0.12067435736992012,
+        "medianReturn": 0.09269324126374001,
+        "meanReturn": 0.12721456982012364,
+        "risk20": 0.16923076923076924
+      },
+      "h120": {
+        "n": 63,
+        "excluded": 5,
+        "hits": 44,
+        "rate": 0.6984126984126984,
+        "hitCI": {
+          "low": 0.5763939457458815,
+          "high": 0.7976246295126401
+        },
+        "meanMae": -0.13738848929867054,
+        "medianReturn": 0.09672156884703909,
+        "meanReturn": 0.11316284675506784,
+        "risk20": 0.23809523809523808
+      },
+      "investedFraction": 0.3087153129526488
+    },
+    "rollingMedian": {
+      "entries": 67,
+      "closed": 65,
+      "targetHits": 65,
+      "timeouts": 0,
+      "open": 2,
+      "targetRate": 0.9701492537313433,
+      "winRate": 1,
+      "medianReturn": 0.1358096459625724,
+      "meanReturn": 0.22594494517411495,
+      "cumulative": 2.36332854334866,
+      "equityMdd": -0.19134402983843524,
+      "meanMae": -0.15308120929833033,
+      "medianMae": -0.09755630312938324,
+      "meanMfe": 0.222112306506847,
+      "medianDays": 41,
+      "h60": {
+        "n": 64,
+        "excluded": 3,
+        "hits": 39,
+        "rate": 0.609375,
+        "hitCI": {
+          "low": 0.486916942944024,
+          "high": 0.7194461145310355
+        },
+        "meanMae": -0.12067516036589883,
+        "medianReturn": 0.092395538465883,
+        "meanReturn": 0.13430437027548903,
+        "risk20": 0.21875
+      },
+      "h120": {
+        "n": 62,
+        "excluded": 5,
+        "hits": 44,
+        "rate": 0.7096774193548387,
+        "hitCI": {
+          "low": 0.5871211868886292,
+          "high": 0.8077659361460481
+        },
+        "meanMae": -0.13718243321928425,
+        "medianReturn": 0.0994174759172527,
+        "meanReturn": 0.1320490021273834,
+        "risk20": 0.25806451612903225
+      },
+      "investedFraction": 0.31802147397548564
+    },
+    "noTrim": {
+      "entries": 50,
+      "closed": 49,
+      "targetHits": 49,
+      "timeouts": 0,
+      "open": 1,
+      "targetRate": 0.98,
+      "winRate": 1,
+      "medianReturn": 0.18497572181651112,
+      "meanReturn": 0.2672161350584994,
+      "cumulative": 1.6016078397518378,
+      "equityMdd": -0.17892418675142197,
+      "meanMae": -0.18176013538341546,
+      "medianMae": -0.12045379794657535,
+      "meanMfe": 0.2643488733174507,
+      "medianDays": 53,
+      "h60": {
+        "n": 50,
+        "excluded": 0,
+        "hits": 28,
+        "rate": 0.56,
+        "hitCI": {
+          "low": 0.4230578680014353,
+          "high": 0.6883801278976466
+        },
+        "meanMae": -0.1372304990294926,
+        "medianReturn": 0.11966075562874201,
+        "meanReturn": 0.1570809534875444,
+        "risk20": 0.26
+      },
+      "h120": {
+        "n": 48,
+        "excluded": 2,
+        "hits": 30,
+        "rate": 0.625,
+        "hitCI": {
+          "low": 0.48362506125249566,
+          "high": 0.7478492759593187
+        },
+        "meanMae": -0.1635355871112965,
+        "medianReturn": 0.0948797895973228,
+        "meanReturn": 0.12573986334611134,
+        "risk20": 0.2916666666666667
+      },
+      "investedFraction": 0.26601197536058624
+    }
+  },
+  "structure": {
+    "baseline": {
+      "zones": 24128,
+      "buyMeanWidth": 0.0202033120188358,
+      "buyMedianWidth": 0.016547841276741984,
+      "sellMeanWidth": 0.011328887530972902,
+      "overlaps": 177,
+      "trims": 3335,
+      "singleBuy": 2819,
+      "singleSell": 4280,
+      "meanMdd": 0.27408307301732304
+    },
+    "completedMedian": {
+      "zones": 24128,
+      "buyMeanWidth": 0.02127634591330846,
+      "buyMedianWidth": 0.01777753515041207,
+      "sellMeanWidth": 0.011328887530972902,
+      "overlaps": 224,
+      "trims": 3683,
+      "singleBuy": 2848,
+      "singleSell": 4280,
+      "meanMdd": 0.2435784499869513
+    },
+    "rollingMedian": {
+      "zones": 24128,
+      "buyMeanWidth": 0.021894827794713877,
+      "buyMedianWidth": 0.018632640474570035,
+      "sellMeanWidth": 0.011328887530972902,
+      "overlaps": 162,
+      "trims": 3525,
+      "singleBuy": 2360,
+      "singleSell": 4280,
+      "meanMdd": 0.23700253697450904
+    },
+    "noTrim": {
+      "zones": 24128,
+      "buyMeanWidth": 0.027496688514341894,
+      "buyMedianWidth": 0.017829463629454013,
+      "sellMeanWidth": 0.011328887530972902,
+      "overlaps": 178,
+      "trims": 0,
+      "singleBuy": 2819,
+      "singleSell": 4280,
+      "meanMdd": 0.27408307301732304
+    }
+  },
+  "singleCandidateGroups": [
+    {
+      "label": "매수 단일 후보",
+      "entries": 14,
+      "closed": 13,
+      "targetHits": 13,
+      "timeouts": 0,
+      "open": 1,
+      "targetRate": 0.9285714285714286,
+      "winRate": 1,
+      "medianReturn": 0.17849278369477317,
+      "meanReturn": 0.19993255100712276,
+      "cumulative": null,
+      "equityMdd": null,
+      "meanMae": -0.15576128207316425,
+      "medianMae": -0.10296010519980792,
+      "meanMfe": 0.19117560605576636,
+      "medianDays": 38,
+      "h60": {
+        "n": 14,
+        "excluded": 0,
+        "hits": 10,
+        "rate": 0.7142857142857143,
+        "hitCI": {
+          "low": 0.4535045882751561,
+          "high": 0.882788120898909
+        },
+        "meanMae": -0.12231945523840913,
+        "medianReturn": 0.10466901570024045,
+        "meanReturn": 0.12664037275186052,
+        "risk20": 0.2857142857142857
+      },
+      "h120": {
+        "n": 13,
+        "excluded": 1,
+        "hits": 10,
+        "rate": 0.7692307692307693,
+        "hitCI": {
+          "low": 0.49743126004873084,
+          "high": 0.918206209075343
+        },
+        "meanMae": -0.14360105920791558,
+        "medianReturn": 0.1175725342608338,
+        "meanReturn": 0.15053017868328847,
+        "risk20": 0.3076923076923077
+      }
+    },
+    {
+      "label": "매수 다중 후보",
+      "entries": 40,
+      "closed": 40,
+      "targetHits": 40,
+      "timeouts": 0,
+      "open": 0,
+      "targetRate": 1,
+      "winRate": 1,
+      "medianReturn": 0.15607289732125562,
+      "meanReturn": 0.24507846560733287,
+      "cumulative": null,
+      "equityMdd": null,
+      "meanMae": -0.17846854751564276,
+      "medianMae": -0.11301103949430419,
+      "meanMfe": 0.24632416692359818,
+      "medianDays": 50,
+      "h60": {
+        "n": 40,
+        "excluded": 0,
+        "hits": 23,
+        "rate": 0.575,
+        "hitCI": {
+          "low": 0.42194800436059987,
+          "high": 0.7149083147518411
+        },
+        "meanMae": -0.1378713984627909,
+        "medianReturn": 0.07945634274115299,
+        "meanReturn": 0.13394574914603133,
+        "risk20": 0.25
+      },
+      "h120": {
+        "n": 39,
+        "excluded": 1,
+        "hits": 25,
+        "rate": 0.6410256410256411,
+        "hitCI": {
+          "low": 0.484178631846895,
+          "high": 0.772581153035089
+        },
+        "meanMae": -0.159187630074524,
+        "medianReturn": 0.06635727927617818,
+        "meanReturn": 0.1082447296092865,
+        "risk20": 0.2564102564102564
+      }
+    },
+    {
+      "label": "차익 단일 후보",
+      "entries": 15,
+      "closed": 15,
+      "targetHits": 15,
+      "timeouts": 0,
+      "open": 0,
+      "targetRate": 1,
+      "winRate": 1,
+      "medianReturn": 0.06635727927617818,
+      "meanReturn": 0.11094270856233841,
+      "cumulative": null,
+      "equityMdd": null,
+      "meanMae": -0.17051925961969042,
+      "medianMae": -0.08949302117430091,
+      "meanMfe": 0.11205420702012957,
+      "medianDays": 29,
+      "h60": {
+        "n": 15,
+        "excluded": 0,
+        "hits": 10,
+        "rate": 0.6666666666666666,
+        "hitCI": {
+          "low": 0.41713125151212976,
+          "high": 0.8482389930530876
+        },
+        "meanMae": -0.10799634393547612,
+        "medianReturn": 0.0502906254080171,
+        "meanReturn": 0.002733800468575846,
+        "risk20": 0.2
+      },
+      "h120": {
+        "n": 14,
+        "excluded": 1,
+        "hits": 9,
+        "rate": 0.6428571428571429,
+        "hitCI": {
+          "low": 0.3876400468214042,
+          "high": 0.8365550926279727
+        },
+        "meanMae": -0.14240377678551272,
+        "medianReturn": 0.039513204953205205,
+        "meanReturn": -0.045338434819893844,
+        "risk20": 0.21428571428571427
+      }
+    },
+    {
+      "label": "차익 다중 후보",
+      "entries": 39,
+      "closed": 38,
+      "targetHits": 38,
+      "timeouts": 0,
+      "open": 1,
+      "targetRate": 0.9743589743589743,
+      "winRate": 1,
+      "medianReturn": 0.1892448940754542,
+      "meanReturn": 0.28258213576186403,
+      "cumulative": null,
+      "equityMdd": null,
+      "meanMae": -0.17337463988088855,
+      "medianMae": -0.11852348993288586,
+      "meanMfe": 0.2781695399082747,
+      "medianDays": 50,
+      "h60": {
+        "n": 39,
+        "excluded": 0,
+        "hits": 23,
+        "rate": 0.5897435897435898,
+        "hitCI": {
+          "low": 0.43418348473344903,
+          "high": 0.7292091056459952
+        },
+        "meanMae": -0.14377905520044162,
+        "medianReturn": 0.12445323462227709,
+        "meanReturn": 0.18178944044458106,
+        "risk20": 0.28205128205128205
+      },
+      "h120": {
+        "n": 38,
+        "excluded": 1,
+        "hits": 26,
+        "rate": 0.6842105263157895,
+        "hitCI": {
+          "low": 0.5254394356005149,
+          "high": 0.8091557997633335
+        },
+        "meanMae": -0.1600389070424253,
+        "medianReturn": 0.14429772374189542,
+        "meanReturn": 0.17929407539798517,
+        "risk20": 0.2894736842105263
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "phase5_7-2026-10-31T14-23-19-679Z",
+      "title": "5.7차 · Fixed 차익관리 가격 위치 재검증",
+      "conclusion": "현행 중앙 목표 유지. 차익관리 하단의 평균MAE -16.44%와 중앙목표 -17.26%를 비교하면 위험 일부는 줄지만 누적성과는 138.45%에서 128.28%입니다. 상단 목표의 전략MDD는 -17.53%로 기준 -12.43%보다 깊습니다. 도달률 하나로 목표를 낮추거나 높이지 않습니다."
+    },
+    {
+      "id": "phase5_8-2026-10-31T14-23-19-679Z",
+      "title": "5.8차 · 매수 가격 위치 재검증",
+      "conclusion": "현행 midpoint 유지. 매수 하단은 누적 146.67%, 전략MDD -11.63%로 관찰 후보지만 평균MAE -17.32%, 중앙보유 48일이며 기준 -17.26%·38일 대비 위험·시간이 함께 개선되지는 않았습니다. 상단의 전략MDD -18.60%와 평균MAE -18.89%도 확인해야 합니다."
+    },
+    {
+      "id": "phase5_9-2026-10-31T14-23-19-679Z",
+      "title": "5.9차 · 단일·다중 핵심가격 후보 검증",
+      "conclusion": "단일 후보를 일괄 제외하지 않습니다. BASE의 단일/다중 매수 후보는 14/40건,120일 도달률 76.92%/64.10%입니다. 단일 제외 전략은 누적 105.76%,평균MAE -18.12%로 기준보다 유리하지 않았습니다. 후보 개수는 독립적인 원인 효과가 아니며 종류·종목의 차이가 섞여 있습니다."
+    },
+    {
+      "id": "phase5_10-2026-10-31T14-23-19-679Z",
+      "title": "5.10차 · 장기 미도달 종료 방식 검증",
+      "conclusion": "현행 Fixed 대기 유지. 60일/120일 미도달 종료는 평균MAE -12.99%/-14.36%로 하락을 제한하지만 누적성과 89.88%/92.00%로 기준 138.45%보다 낮습니다. 시간청산은 각각 34/18건이며 목표 도달과 구분했습니다. 위험을 줄이는 선택지로 볼 수 있지만 무조건적인 성과 개선은 아닙니다."
+    },
+    {
+      "id": "phase5_11-2026-10-31T14-23-19-679Z",
+      "title": "5.11차 · 대표 MDD 산식 차일 체결 재검증",
+      "conclusion": "현행 완료5년 Mean 유지. 완료연도 Median과 진행연도 포함 Median의 누적성과는 211.61%/236.33%로 높지만 전략MDD는 -19.97%/-19.13%로 Mean -12.43%보다 깊습니다. 평균 거래MAE와 자산MDD가 서로 다른 방향이므로 Mean이 모든 지표에서 최고라는 뜻도 아닙니다."
+    },
+    {
+      "id": "phase5_12-2026-10-31T14-23-19-679Z",
+      "title": "5.12차 · TRIM 차일 체결 재검증",
+      "conclusion": "현행 TRIM 유지. 매수 평균폭은 TRIM 적용 2.02%,미적용 2.75%입니다. 미적용 누적성과 160.16%는 높지만 전략MDD -17.89%,평균MAE -18.18%,120일도달률 62.50%를 함께 보면 위험·도달률은 개선되지 않았습니다. 중첩은 177/178건으로 이 표본에서 TRIM의 주효과는 중첩 제거보다 폭 축소입니다."
+    }
+  ],
+  "validation": {
+    "independent": {
+      "status": "PASS",
+      "models": 11,
+      "independentTradeReplays": 641,
+      "allDailyEquityCurves": "MATCH",
+      "horizonSummaries": 22,
+      "referenceMddChecks": 96512,
+      "noTrimIsolation": "PASS",
+      "preservedFiles": 243
+    },
+    "operatingFieldParityChecks": 120640,
+    "futureTruncationChecks": 320,
+    "baselineReplay": "54 trades and every daily equity point match prior verified execution engine",
+    "preservedFiles": 243,
+    "changedPreservedFiles": [],
+    "typecheck": "PASS",
+    "tests": {
+      "files": 28,
+      "tests": 156,
+      "status": "PASS"
+    },
+    "buildVercel": "PASS; existing large bundle warning",
+    "ui": "All six reports and interpretations verified in local read-only fixture"
+  },
+  "storage": {
+    "provider": "Supabase",
+    "addedRuns": 6,
+    "addedSections": 57,
+    "originalRunsPreserved": 30,
+    "originalSectionsPreserved": 225,
+    "receipts": [
+      {
+        "id": "phase5_7-2026-10-31T14-23-19-679Z",
+        "storedAt": "2026-10-31T14:33:31.698Z",
+        "insertedRuns": 1,
+        "insertedSections": 9,
+        "preserved": {
+          "backtest_runs": 30,
+          "backtest_sections": 225
+        },
+        "readBack": "PASS",
+        "existingRecordHashes": "UNCHANGED"
+      },
+      {
+        "id": "phase5_8-2026-10-31T14-23-19-679Z",
+        "storedAt": "2026-10-31T14:33:36.737Z",
+        "insertedRuns": 1,
+        "insertedSections": 9,
+        "preserved": {
+          "backtest_runs": 31,
+          "backtest_sections": 234
+        },
+        "readBack": "PASS",
+        "existingRecordHashes": "UNCHANGED"
+      },
+      {
+        "id": "phase5_9-2026-10-31T14-23-19-679Z",
+        "storedAt": "2026-10-31T14:33:41.630Z",
+        "insertedRuns": 1,
+        "insertedSections": 10,
+        "preserved": {
+          "backtest_runs": 32,
+          "backtest_sections": 243
+        },
+        "readBack": "PASS",
+        "existingRecordHashes": "UNCHANGED"
+      },
+      {
+        "id": "phase5_10-2026-10-31T14-23-19-679Z",
+        "storedAt": "2026-10-31T14:33:46.370Z",
+        "insertedRuns": 1,
+        "insertedSections": 9,
+        "preserved": {
+          "backtest_runs": 33,
+          "backtest_sections": 253
+        },
+        "readBack": "PASS",
+        "existingRecordHashes": "UNCHANGED"
+      },
+      {
+        "id": "phase5_11-2026-10-31T14-23-19-679Z",
+        "storedAt": "2026-10-31T14:33:51.493Z",
+        "insertedRuns": 1,
+        "insertedSections": 10,
+        "preserved": {
+          "backtest_runs": 34,
+          "backtest_sections": 262
+        },
+        "readBack": "PASS",
+        "existingRecordHashes": "UNCHANGED"
+      },
+      {
+        "id": "phase5_12-2026-10-31T14-23-19-679Z",
+        "storedAt": "2026-10-31T14:33:55.559Z",
+        "insertedRuns": 1,
+        "insertedSections": 10,
+        "preserved": {
+          "backtest_runs": 35,
+          "backtest_sections": 272
+        },
+        "readBack": "PASS",
+        "existingRecordHashes": "UNCHANGED"
+      }
+    ]
+  },
+  "artifacts": "backtest/results/phase5_extensions-2026-10-31T14-23-19-679Z",
+  "delivery": "Local commit for GitHub Desktop push. No source deployment or push performed."
+}

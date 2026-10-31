@@ -1,0 +1,11 @@
+const pct=n=>n==null?'—':`${(n*100).toFixed(2)}%`
+export function interpret(phase,m,groups,structure){
+ const a=m.baseline
+ if(phase==='5.7')return `현행 중앙 목표 유지. 차익관리 하단의 평균MAE ${pct(m.sellLow.meanMae)}와 중앙목표 ${pct(a.meanMae)}를 비교하면 위험 일부는 줄지만 누적성과는 ${pct(a.cumulative)}에서 ${pct(m.sellLow.cumulative)}입니다. 상단 목표의 전략MDD는 ${pct(m.sellHigh.equityMdd)}로 기준 ${pct(a.equityMdd)}보다 깊습니다. 도달률 하나로 목표를 낮추거나 높이지 않습니다.`
+ if(phase==='5.8')return `현행 midpoint 유지. 매수 하단은 누적 ${pct(m.buyLow.cumulative)}, 전략MDD ${pct(m.buyLow.equityMdd)}로 관찰 후보지만 평균MAE ${pct(m.buyLow.meanMae)}, 중앙보유 ${m.buyLow.medianDays}일이며 기준 ${pct(a.meanMae)}·${a.medianDays}일 대비 위험·시간이 함께 개선되지는 않았습니다. 상단의 전략MDD ${pct(m.buyHigh.equityMdd)}와 평균MAE ${pct(m.buyHigh.meanMae)}도 확인해야 합니다.`
+ if(phase==='5.9'){const one=groups.find(x=>x.label==='매수 단일 후보'),many=groups.find(x=>x.label==='매수 다중 후보');return `단일 후보를 일괄 제외하지 않습니다. BASE의 단일/다중 매수 후보는 ${one.entries}/${many.entries}건,120일 도달률 ${pct(one.h120.rate)}/${pct(many.h120.rate)}입니다. 단일 제외 전략은 누적 ${pct(m.excludeSingle.cumulative)},평균MAE ${pct(m.excludeSingle.meanMae)}로 기준보다 유리하지 않았습니다. 후보 개수는 독립적인 원인 효과가 아니며 종류·종목의 차이가 섞여 있습니다.`}
+ if(phase==='5.10')return `현행 Fixed 대기 유지. 60일/120일 미도달 종료는 평균MAE ${pct(m.timeout60.meanMae)}/${pct(m.timeout120.meanMae)}로 하락을 제한하지만 누적성과 ${pct(m.timeout60.cumulative)}/${pct(m.timeout120.cumulative)}로 기준 ${pct(a.cumulative)}보다 낮습니다. 시간청산은 각각 ${m.timeout60.timeouts}/${m.timeout120.timeouts}건이며 목표 도달과 구분했습니다. 위험을 줄이는 선택지로 볼 수 있지만 무조건적인 성과 개선은 아닙니다.`
+ if(phase==='5.11')return `현행 완료5년 Mean 유지. 완료연도 Median과 진행연도 포함 Median의 누적성과는 ${pct(m.completedMedian.cumulative)}/${pct(m.rollingMedian.cumulative)}로 높지만 전략MDD는 ${pct(m.completedMedian.equityMdd)}/${pct(m.rollingMedian.equityMdd)}로 Mean ${pct(a.equityMdd)}보다 깊습니다. 평균 거래MAE와 자산MDD가 서로 다른 방향이므로 Mean이 모든 지표에서 최고라는 뜻도 아닙니다.`
+ if(phase==='5.12')return `현행 TRIM 유지. 매수 평균폭은 TRIM 적용 ${pct(structure.baseline.buyMeanWidth)},미적용 ${pct(structure.noTrim.buyMeanWidth)}입니다. 미적용 누적성과 ${pct(m.noTrim.cumulative)}는 높지만 전략MDD ${pct(m.noTrim.equityMdd)},평균MAE ${pct(m.noTrim.meanMae)},120일도달률 ${pct(m.noTrim.h120.rate)}를 함께 보면 위험·도달률은 개선되지 않았습니다. 중첩은 ${structure.baseline.overlaps}/${structure.noTrim.overlaps}건으로 이 표본에서 TRIM의 주효과는 중첩 제거보다 폭 축소입니다.`
+ throw Error('UNKNOWN_PHASE')
+}

@@ -1,0 +1,4647 @@
+{
+  "run": "phase5_5-2026-10-31T13-38-56-907Z",
+  "title": "5.5차 · 가격 근거 점수 예측력 검증",
+  "period": [
+    "2020-01-01",
+    "2025-12-31"
+  ],
+  "universe": "16종목 / 실제 진입54건",
+  "conclusion": "현재 근거만으로 가격 근거 점수가 높을수록 목표 도달률이 높고 하락 위험이 낮다고 확정할 수 없습니다. 실제 전략에서 낮음 49건 / 보통 5건 / 높음 이상 0건입니다. 120거래일 도달률은 낮음 65.96%, 보통 80.00%이며 평균 MAE는 -15.64% / -14.44%입니다. 표본·종목·기간 영향을 확인해야 하며 성공 확률로 표시하거나 점수 필터를 운영에 추가할 근거는 부족합니다.",
+  "results": {
+    "buyTable": [
+      {
+        "label": "0–44 · 낮음",
+        "signals": 49,
+        "h60": {
+          "n": 49,
+          "excluded": 0,
+          "tickers": 16,
+          "hits": 30,
+          "hitRate": 0.6122448979591837,
+          "hitCI": {
+            "low": 0.4724574648805242,
+            "high": 0.735711856260395
+          },
+          "meanMae": -0.13281153409501512,
+          "medianMae": -0.10195364191502809,
+          "risk10": 0.5102040816326531,
+          "risk20": 0.2653061224489796,
+          "meanMfe": 0.19889935736663905,
+          "medianReturn": 0.0917654971396471,
+          "meanReturn": 0.13701637938994957,
+          "medianHitDays": 18,
+          "medianTargetDistance": 0.15965364057119458
+        },
+        "h120": {
+          "n": 47,
+          "excluded": 2,
+          "tickers": 16,
+          "hits": 31,
+          "hitRate": 0.6595744680851063,
+          "hitCI": {
+            "low": 0.5167065950530297,
+            "high": 0.7783273928623781
+          },
+          "meanMae": -0.15644764804470684,
+          "medianMae": -0.11958514712381463,
+          "risk10": 0.5531914893617021,
+          "risk20": 0.2765957446808511,
+          "meanMfe": 0.2074105665671633,
+          "medianReturn": 0.08979053677859028,
+          "meanReturn": 0.11977670904772347,
+          "medianHitDays": 21,
+          "medianTargetDistance": 0.15965364057119458
+        }
+      },
+      {
+        "label": "45–64 · 보통",
+        "signals": 5,
+        "h60": {
+          "n": 5,
+          "excluded": 0,
+          "tickers": 4,
+          "hits": 3,
+          "hitRate": 0.6,
+          "hitCI": {
+            "low": 0.23071993220883708,
+            "high": 0.8823817688407467
+          },
+          "meanMae": -0.14391262823872472,
+          "medianMae": -0.059394685054289464,
+          "risk10": 0.4,
+          "risk20": 0.2,
+          "meanMfe": 0.11112144572058007,
+          "medianReturn": 0.0519034725681109,
+          "meanReturn": 0.08339851885195375,
+          "medianHitDays": 30,
+          "medianTargetDistance": 0.2079360121402669
+        },
+        "h120": {
+          "n": 5,
+          "excluded": 0,
+          "tickers": 4,
+          "hits": 4,
+          "hitRate": 0.8,
+          "hitCI": {
+            "low": 0.3755282641185388,
+            "high": 0.9637768390302125
+          },
+          "meanMae": -0.14441837690162312,
+          "medianMae": -0.06192342836878151,
+          "risk10": 0.4,
+          "risk20": 0.2,
+          "meanMfe": 0.13834657661063243,
+          "medianReturn": 0.0519034725681109,
+          "meanReturn": 0.10978629048038387,
+          "medianHitDays": 32.5,
+          "medianTargetDistance": 0.2079360121402669
+        }
+      },
+      {
+        "label": "65–79 · 높음",
+        "signals": 0,
+        "h60": {
+          "n": 0,
+          "excluded": 0,
+          "tickers": 0,
+          "hits": 0,
+          "hitRate": null,
+          "hitCI": {
+            "low": null,
+            "high": null
+          },
+          "meanMae": null,
+          "medianMae": null,
+          "risk10": null,
+          "risk20": null,
+          "meanMfe": null,
+          "medianReturn": null,
+          "meanReturn": null,
+          "medianHitDays": null,
+          "medianTargetDistance": null
+        },
+        "h120": {
+          "n": 0,
+          "excluded": 0,
+          "tickers": 0,
+          "hits": 0,
+          "hitRate": null,
+          "hitCI": {
+            "low": null,
+            "high": null
+          },
+          "meanMae": null,
+          "medianMae": null,
+          "risk10": null,
+          "risk20": null,
+          "meanMfe": null,
+          "medianReturn": null,
+          "meanReturn": null,
+          "medianHitDays": null,
+          "medianTargetDistance": null
+        }
+      },
+      {
+        "label": "80–100 · 매우 높음",
+        "signals": 0,
+        "h60": {
+          "n": 0,
+          "excluded": 0,
+          "tickers": 0,
+          "hits": 0,
+          "hitRate": null,
+          "hitCI": {
+            "low": null,
+            "high": null
+          },
+          "meanMae": null,
+          "medianMae": null,
+          "risk10": null,
+          "risk20": null,
+          "meanMfe": null,
+          "medianReturn": null,
+          "meanReturn": null,
+          "medianHitDays": null,
+          "medianTargetDistance": null
+        },
+        "h120": {
+          "n": 0,
+          "excluded": 0,
+          "tickers": 0,
+          "hits": 0,
+          "hitRate": null,
+          "hitCI": {
+            "low": null,
+            "high": null
+          },
+          "meanMae": null,
+          "medianMae": null,
+          "risk10": null,
+          "risk20": null,
+          "meanMfe": null,
+          "medianReturn": null,
+          "meanReturn": null,
+          "medianHitDays": null,
+          "medianTargetDistance": null
+        }
+      }
+    ],
+    "sellTable": [
+      {
+        "label": "0–44 · 낮음",
+        "signals": 48,
+        "h60": {
+          "n": 48,
+          "excluded": 0,
+          "tickers": 16,
+          "hits": 30,
+          "hitRate": 0.625,
+          "hitCI": {
+            "low": 0.48362506125249566,
+            "high": 0.7478492759593187
+          },
+          "meanMae": -0.12704831762922256,
+          "medianMae": -0.09442265995039101,
+          "risk10": 0.4791666666666667,
+          "risk20": 0.20833333333333334,
+          "meanMfe": 0.19783356568633403,
+          "medianReturn": 0.08931975910990253,
+          "meanReturn": 0.14585017066068273,
+          "medianHitDays": 18,
+          "medianTargetDistance": 0.16308595707953177
+        },
+        "h120": {
+          "n": 46,
+          "excluded": 2,
+          "tickers": 16,
+          "hits": 32,
+          "hitRate": 0.6956521739130435,
+          "hitCI": {
+            "low": 0.5519408125976183,
+            "high": 0.8092032919255109
+          },
+          "meanMae": -0.14259812425714127,
+          "medianMae": -0.11023856592395698,
+          "risk10": 0.5217391304347826,
+          "risk20": 0.21739130434782608,
+          "meanMfe": 0.20879215716821933,
+          "medianReturn": 0.08931975910990253,
+          "meanReturn": 0.13118296543513427,
+          "medianHitDays": 24.5,
+          "medianTargetDistance": 0.16308595707953177
+        }
+      },
+      {
+        "label": "45–64 · 보통",
+        "signals": 6,
+        "h60": {
+          "n": 6,
+          "excluded": 0,
+          "tickers": 5,
+          "hits": 3,
+          "hitRate": 0.5,
+          "hitCI": {
+            "low": 0.18761280689940868,
+            "high": 0.8123871931005913
+          },
+          "meanMae": -0.18816817760778007,
+          "medianMae": -0.22254740723276611,
+          "risk10": 0.6666666666666666,
+          "risk20": 0.6666666666666666,
+          "meanMfe": 0.13427743110402954,
+          "medianReturn": 0.012769468482673962,
+          "meanReturn": 0.021664498775754843,
+          "medianHitDays": 33,
+          "medianTargetDistance": 0.16350016774997744
+        },
+        "h120": {
+          "n": 6,
+          "excluded": 0,
+          "tickers": 5,
+          "hits": 3,
+          "hitRate": 0.5,
+          "hitCI": {
+            "low": 0.18761280689940868,
+            "high": 0.8123871931005913
+          },
+          "meanMae": -0.2526029377968064,
+          "medianMae": -0.23339031909873026,
+          "risk10": 0.6666666666666666,
+          "risk20": 0.6666666666666666,
+          "meanMfe": 0.13926504699529138,
+          "medianReturn": 0.029536539805568363,
+          "meanReturn": 0.02400339460479134,
+          "medianHitDays": 33,
+          "medianTargetDistance": 0.16350016774997744
+        }
+      },
+      {
+        "label": "65–79 · 높음",
+        "signals": 0,
+        "h60": {
+          "n": 0,
+          "excluded": 0,
+          "tickers": 0,
+          "hits": 0,
+          "hitRate": null,
+          "hitCI": {
+            "low": null,
+            "high": null
+          },
+          "meanMae": null,
+          "medianMae": null,
+          "risk10": null,
+          "risk20": null,
+          "meanMfe": null,
+          "medianReturn": null,
+          "meanReturn": null,
+          "medianHitDays": null,
+          "medianTargetDistance": null
+        },
+        "h120": {
+          "n": 0,
+          "excluded": 0,
+          "tickers": 0,
+          "hits": 0,
+          "hitRate": null,
+          "hitCI": {
+            "low": null,
+            "high": null
+          },
+          "meanMae": null,
+          "medianMae": null,
+          "risk10": null,
+          "risk20": null,
+          "meanMfe": null,
+          "medianReturn": null,
+          "meanReturn": null,
+          "medianHitDays": null,
+          "medianTargetDistance": null
+        }
+      },
+      {
+        "label": "80–100 · 매우 높음",
+        "signals": 0,
+        "h60": {
+          "n": 0,
+          "excluded": 0,
+          "tickers": 0,
+          "hits": 0,
+          "hitRate": null,
+          "hitCI": {
+            "low": null,
+            "high": null
+          },
+          "meanMae": null,
+          "medianMae": null,
+          "risk10": null,
+          "risk20": null,
+          "meanMfe": null,
+          "medianReturn": null,
+          "meanReturn": null,
+          "medianHitDays": null,
+          "medianTargetDistance": null
+        },
+        "h120": {
+          "n": 0,
+          "excluded": 0,
+          "tickers": 0,
+          "hits": 0,
+          "hitRate": null,
+          "hitCI": {
+            "low": null,
+            "high": null
+          },
+          "meanMae": null,
+          "medianMae": null,
+          "risk10": null,
+          "risk20": null,
+          "meanMfe": null,
+          "medianReturn": null,
+          "meanReturn": null,
+          "medianHitDays": null,
+          "medianTargetDistance": null
+        }
+      }
+    ],
+    "diagnosticTable": [
+      {
+        "label": "0–44 · 낮음",
+        "signals": 112,
+        "h60": {
+          "n": 112,
+          "excluded": 0,
+          "tickers": 16,
+          "hits": 54,
+          "hitRate": 0.48214285714285715,
+          "hitCI": {
+            "low": 0.39173830204135623,
+            "high": 0.5737317881507682
+          },
+          "meanMae": -0.12329589685269689,
+          "medianMae": -0.0911879299247092,
+          "risk10": 0.4732142857142857,
+          "risk20": 0.22321428571428573,
+          "meanMfe": 0.13589516181213016,
+          "medianReturn": 0.061245169118119724,
+          "meanReturn": 0.07437785540191401,
+          "medianHitDays": 18,
+          "medianTargetDistance": 0.14719596096457166
+        },
+        "h120": {
+          "n": 112,
+          "excluded": 0,
+          "tickers": 16,
+          "hits": 79,
+          "hitRate": 0.7053571428571429,
+          "hitCI": {
+            "low": 0.6152493563162676,
+            "high": 0.7818446064743015
+          },
+          "meanMae": -0.14171230438139606,
+          "medianMae": -0.10655283283278799,
+          "risk10": 0.5267857142857143,
+          "risk20": 0.30357142857142855,
+          "meanMfe": 0.1581818212617531,
+          "medianReturn": 0.08576533888637516,
+          "meanReturn": 0.09981841926210175,
+          "medianHitDays": 31,
+          "medianTargetDistance": 0.14719596096457166
+        }
+      },
+      {
+        "label": "45–64 · 보통",
+        "signals": 13,
+        "h60": {
+          "n": 13,
+          "excluded": 0,
+          "tickers": 9,
+          "hits": 7,
+          "hitRate": 0.5384615384615384,
+          "hitCI": {
+            "low": 0.2914343243183205,
+            "high": 0.7679424569851186
+          },
+          "meanMae": -0.09295958789572698,
+          "medianMae": -0.059394685054289464,
+          "risk10": 0.3076923076923077,
+          "risk20": 0.07692307692307693,
+          "meanMfe": 0.14909627529783814,
+          "medianReturn": 0.07495089289808776,
+          "meanReturn": 0.12608039816291755,
+          "medianHitDays": 32,
+          "medianTargetDistance": 0.14376898399371973
+        },
+        "h120": {
+          "n": 13,
+          "excluded": 0,
+          "tickers": 9,
+          "hits": 10,
+          "hitRate": 0.7692307692307693,
+          "hitCI": {
+            "low": 0.49743126004873084,
+            "high": 0.918206209075343
+          },
+          "meanMae": -0.09839795510510492,
+          "medianMae": -0.06192342836878151,
+          "risk10": 0.38461538461538464,
+          "risk20": 0.07692307692307693,
+          "meanMfe": 0.16914238294844947,
+          "medianReturn": 0.12424334863647624,
+          "meanReturn": 0.13815749822783327,
+          "medianHitDays": 46,
+          "medianTargetDistance": 0.14376898399371973
+        }
+      },
+      {
+        "label": "65–79 · 높음",
+        "signals": 0,
+        "h60": {
+          "n": 0,
+          "excluded": 0,
+          "tickers": 0,
+          "hits": 0,
+          "hitRate": null,
+          "hitCI": {
+            "low": null,
+            "high": null
+          },
+          "meanMae": null,
+          "medianMae": null,
+          "risk10": null,
+          "risk20": null,
+          "meanMfe": null,
+          "medianReturn": null,
+          "meanReturn": null,
+          "medianHitDays": null,
+          "medianTargetDistance": null
+        },
+        "h120": {
+          "n": 0,
+          "excluded": 0,
+          "tickers": 0,
+          "hits": 0,
+          "hitRate": null,
+          "hitCI": {
+            "low": null,
+            "high": null
+          },
+          "meanMae": null,
+          "medianMae": null,
+          "risk10": null,
+          "risk20": null,
+          "meanMfe": null,
+          "medianReturn": null,
+          "meanReturn": null,
+          "medianHitDays": null,
+          "medianTargetDistance": null
+        }
+      },
+      {
+        "label": "80–100 · 매우 높음",
+        "signals": 0,
+        "h60": {
+          "n": 0,
+          "excluded": 0,
+          "tickers": 0,
+          "hits": 0,
+          "hitRate": null,
+          "hitCI": {
+            "low": null,
+            "high": null
+          },
+          "meanMae": null,
+          "medianMae": null,
+          "risk10": null,
+          "risk20": null,
+          "meanMfe": null,
+          "medianReturn": null,
+          "meanReturn": null,
+          "medianHitDays": null,
+          "medianTargetDistance": null
+        },
+        "h120": {
+          "n": 0,
+          "excluded": 0,
+          "tickers": 0,
+          "hits": 0,
+          "hitRate": null,
+          "hitCI": {
+            "low": null,
+            "high": null
+          },
+          "meanMae": null,
+          "medianMae": null,
+          "risk10": null,
+          "risk20": null,
+          "meanMfe": null,
+          "medianReturn": null,
+          "meanReturn": null,
+          "medianHitDays": null,
+          "medianTargetDistance": null
+        }
+      }
+    ],
+    "tests": [
+      {
+        "horizon": 60,
+        "correlation": {
+          "n": 54,
+          "success": -0.1806651357618182,
+          "adverseMagnitude": -0.010041823547804963
+        },
+        "contrast": {
+          "lowN": 49,
+          "highN": 5,
+          "hitDifference": -0.01224489795918371,
+          "maeImprovement": -0.011101094143709606
+        },
+        "bootstrap": {
+          "replicates": 2000,
+          "unit": "ticker (cross-ticker time correlation remains)",
+          "intervals": {
+            "hitDifference": {
+              "valid": 1978,
+              "low": -0.5096586879432624,
+              "high": 0.5455952380952384
+            },
+            "maeImprovement": {
+              "valid": 1978,
+              "low": -0.16662882068314067,
+              "high": 0.13892596899808096
+            },
+            "successRho": {
+              "valid": 2000,
+              "low": -0.42147670129613096,
+              "high": 0.03610367052237956
+            },
+            "adverseRho": {
+              "valid": 2000,
+              "low": -0.232027223822451,
+              "high": 0.2417577099491307
+            }
+          }
+        },
+        "diagnosticCorrelation": {
+          "n": 125,
+          "success": -0.2227514174102591,
+          "adverseMagnitude": 0.1476080811256089
+        },
+        "diagnosticContrast": {
+          "lowN": 112,
+          "highN": 13,
+          "hitDifference": 0.056318681318681285,
+          "maeImprovement": 0.030336308956969912
+        },
+        "diagnosticBootstrap": {
+          "replicates": 2000,
+          "unit": "ticker (cross-ticker time correlation remains)",
+          "intervals": {
+            "hitDifference": {
+              "valid": 2000,
+              "low": -0.2295557851239669,
+              "high": 0.35968567251461975
+            },
+            "maeImprovement": {
+              "valid": 2000,
+              "low": -0.07155346345059788,
+              "high": 0.08710523438426952
+            },
+            "successRho": {
+              "valid": 2000,
+              "low": -0.36358130297731245,
+              "high": -0.07242763622833841
+            },
+            "adverseRho": {
+              "valid": 2000,
+              "low": -0.02582726890544416,
+              "high": 0.3140251831964041
+            }
+          }
+        }
+      },
+      {
+        "horizon": 120,
+        "correlation": {
+          "n": 52,
+          "success": -0.04789215922544909,
+          "adverseMagnitude": -0.07753841459430874
+        },
+        "contrast": {
+          "lowN": 47,
+          "highN": 5,
+          "hitDifference": 0.1404255319148937,
+          "maeImprovement": 0.01202927114308372
+        },
+        "bootstrap": {
+          "replicates": 2000,
+          "unit": "ticker (cross-ticker time correlation remains)",
+          "intervals": {
+            "hitDifference": {
+              "valid": 1978,
+              "low": -0.46261726078799253,
+              "high": 0.5
+            },
+            "maeImprovement": {
+              "valid": 1978,
+              "low": -0.1458205427234023,
+              "high": 0.17227267890313513
+            },
+            "successRho": {
+              "valid": 2000,
+              "low": -0.347744417206526,
+              "high": 0.18107776563646938
+            },
+            "adverseRho": {
+              "valid": 2000,
+              "low": -0.2714752688989448,
+              "high": 0.15006250535765148
+            }
+          }
+        },
+        "diagnosticCorrelation": {
+          "n": 125,
+          "success": -0.08776295156835473,
+          "adverseMagnitude": 0.16435047211928452
+        },
+        "diagnosticContrast": {
+          "lowN": 112,
+          "highN": 13,
+          "hitDifference": 0.06387362637362637,
+          "maeImprovement": 0.043314349276291145
+        },
+        "diagnosticBootstrap": {
+          "replicates": 2000,
+          "unit": "ticker (cross-ticker time correlation remains)",
+          "intervals": {
+            "hitDifference": {
+              "valid": 2000,
+              "low": -0.14360046457607437,
+              "high": 0.28828828828828834
+            },
+            "maeImprovement": {
+              "valid": 2000,
+              "low": -0.05550768125896159,
+              "high": 0.10304076584248659
+            },
+            "successRho": {
+              "valid": 2000,
+              "low": -0.2462383677997068,
+              "high": 0.06260303315302738
+            },
+            "adverseRho": {
+              "valid": 2000,
+              "low": -0.02527201320291148,
+              "high": 0.3431466334557219
+            }
+          }
+        }
+      }
+    ],
+    "byTicker": [
+      {
+        "ticker": "NVDA",
+        "bands": [
+          {
+            "label": "0–44 · 낮음",
+            "signals": 3,
+            "h60": {
+              "n": 3,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 2,
+              "hitRate": 0.6666666666666666,
+              "hitCI": {
+                "low": 0.2076549551264879,
+                "high": 0.9385096847238394
+              },
+              "meanMae": -0.19967896539068108,
+              "medianMae": -0.10195364191502809,
+              "risk10": 0.6666666666666666,
+              "risk20": 0.3333333333333333,
+              "meanMfe": 0.26517822905575,
+              "medianReturn": 0.15849456646767535,
+              "meanReturn": 0.13177022246880885,
+              "medianHitDays": 28,
+              "medianTargetDistance": 0.15965364057119458
+            },
+            "h120": {
+              "n": 3,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 2,
+              "hitRate": 0.6666666666666666,
+              "hitCI": {
+                "low": 0.2076549551264879,
+                "high": 0.9385096847238394
+              },
+              "meanMae": -0.22463484864865876,
+              "medianMae": -0.10195364191502809,
+              "risk10": 0.6666666666666666,
+              "risk20": 0.3333333333333333,
+              "meanMfe": 0.26517822905575,
+              "medianReturn": 0.15849456646767535,
+              "meanReturn": 0.10159850384966929,
+              "medianHitDays": 28,
+              "medianTargetDistance": 0.15965364057119458
+            }
+          },
+          {
+            "label": "45–64 · 보통",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "65–79 · 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "80–100 · 매우 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          }
+        ],
+        "contrast120": {
+          "lowN": 3,
+          "highN": 0,
+          "hitDifference": null,
+          "maeImprovement": null
+        },
+        "correlation120": {
+          "n": 3,
+          "success": 0,
+          "adverseMagnitude": -0.5
+        }
+      },
+      {
+        "ticker": "AAPL",
+        "bands": [
+          {
+            "label": "0–44 · 낮음",
+            "signals": 2,
+            "h60": {
+              "n": 2,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 2,
+              "hitRate": 1,
+              "hitCI": {
+                "low": 0.34237195288961925,
+                "high": 1
+              },
+              "meanMae": -0.0354101743794748,
+              "medianMae": -0.0354101743794748,
+              "risk10": 0,
+              "risk20": 0,
+              "meanMfe": 0.09224968891533902,
+              "medianReturn": 0.09115798507834227,
+              "meanReturn": 0.09115798507834227,
+              "medianHitDays": 5.5,
+              "medianTargetDistance": 0.09224968891533902
+            },
+            "h120": {
+              "n": 1,
+              "excluded": 1,
+              "tickers": 1,
+              "hits": 1,
+              "hitRate": 1,
+              "hitCI": {
+                "low": 0.20654329147389294,
+                "high": 1
+              },
+              "meanMae": -0.0684934734631717,
+              "medianMae": -0.0684934734631717,
+              "risk10": 0,
+              "risk20": 0,
+              "meanMfe": 0.12557825036477044,
+              "medianReturn": 0.12445323462227709,
+              "meanReturn": 0.12445323462227709,
+              "medianHitDays": 9,
+              "medianTargetDistance": 0.12557825036477044
+            }
+          },
+          {
+            "label": "45–64 · 보통",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "65–79 · 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "80–100 · 매우 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          }
+        ],
+        "contrast120": {
+          "lowN": 1,
+          "highN": 0,
+          "hitDifference": null,
+          "maeImprovement": null
+        },
+        "correlation120": {
+          "n": 1,
+          "success": null,
+          "adverseMagnitude": null
+        }
+      },
+      {
+        "ticker": "GOOG",
+        "bands": [
+          {
+            "label": "0–44 · 낮음",
+            "signals": 2,
+            "h60": {
+              "n": 2,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 0,
+              "hitRate": 0,
+              "hitCI": {
+                "low": 0,
+                "high": 0.6576280471103807
+              },
+              "meanMae": -0.1652102635150997,
+              "medianMae": -0.1652102635150997,
+              "risk10": 1,
+              "risk20": 0.5,
+              "meanMfe": 0.10260362110752475,
+              "medianReturn": 0.08308402463165065,
+              "meanReturn": 0.08308402463165065,
+              "medianHitDays": null,
+              "medianTargetDistance": 0.17281320074812212
+            },
+            "h120": {
+              "n": 2,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 2,
+              "hitRate": 1,
+              "hitCI": {
+                "low": 0.34237195288961925,
+                "high": 1
+              },
+              "meanMae": -0.1652102635150997,
+              "medianMae": -0.1652102635150997,
+              "risk10": 1,
+              "risk20": 0.5,
+              "meanMfe": 0.17281320074812212,
+              "medianReturn": 0.17164097366091768,
+              "meanReturn": 0.17164097366091768,
+              "medianHitDays": 99,
+              "medianTargetDistance": 0.17281320074812212
+            }
+          },
+          {
+            "label": "45–64 · 보통",
+            "signals": 1,
+            "h60": {
+              "n": 1,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 1,
+              "hitRate": 1,
+              "hitCI": {
+                "low": 0.20654329147389294,
+                "high": 1
+              },
+              "meanMae": -0.018906562336368005,
+              "medianMae": -0.018906562336368005,
+              "risk10": 0,
+              "risk20": 0,
+              "meanMfe": 0.2079360121402669,
+              "medianReturn": 0.20672867979429976,
+              "meanReturn": 0.20672867979429976,
+              "medianHitDays": 30,
+              "medianTargetDistance": 0.2079360121402669
+            },
+            "h120": {
+              "n": 1,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 1,
+              "hitRate": 1,
+              "hitCI": {
+                "low": 0.20654329147389294,
+                "high": 1
+              },
+              "meanMae": -0.018906562336368005,
+              "medianMae": -0.018906562336368005,
+              "risk10": 0,
+              "risk20": 0,
+              "meanMfe": 0.2079360121402669,
+              "medianReturn": 0.20672867979429976,
+              "meanReturn": 0.20672867979429976,
+              "medianHitDays": 30,
+              "medianTargetDistance": 0.2079360121402669
+            }
+          },
+          {
+            "label": "65–79 · 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "80–100 · 매우 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          }
+        ],
+        "contrast120": {
+          "lowN": 2,
+          "highN": 1,
+          "hitDifference": 0,
+          "maeImprovement": 0.1463037011787317
+        },
+        "correlation120": {
+          "n": 3,
+          "success": null,
+          "adverseMagnitude": -1
+        }
+      },
+      {
+        "ticker": "MSFT",
+        "bands": [
+          {
+            "label": "0–44 · 낮음",
+            "signals": 2,
+            "h60": {
+              "n": 2,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 1,
+              "hitRate": 0.5,
+              "hitCI": {
+                "low": 0.09452865480086614,
+                "high": 0.9054713451991339
+              },
+              "meanMae": -0.14971201491720648,
+              "medianMae": -0.14971201491720648,
+              "risk10": 0.5,
+              "risk20": 0.5,
+              "meanMfe": 0.026433891779151564,
+              "medianReturn": -0.04209327673571328,
+              "meanReturn": -0.04209327673571328,
+              "medianHitDays": 18,
+              "medianTargetDistance": 0.04301882569959237
+            },
+            "h120": {
+              "n": 2,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 1,
+              "hitRate": 0.5,
+              "hitCI": {
+                "low": 0.09452865480086614,
+                "high": 0.9054713451991339
+              },
+              "meanMae": -0.16132125918231638,
+              "medianMae": -0.16132125918231638,
+              "risk10": 0.5,
+              "risk20": 0.5,
+              "meanMfe": 0.026433891779151564,
+              "medianReturn": -0.0781270309604622,
+              "meanReturn": -0.0781270309604622,
+              "medianHitDays": 18,
+              "medianTargetDistance": 0.04301882569959237
+            }
+          },
+          {
+            "label": "45–64 · 보통",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "65–79 · 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "80–100 · 매우 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          }
+        ],
+        "contrast120": {
+          "lowN": 2,
+          "highN": 0,
+          "hitDifference": null,
+          "maeImprovement": null
+        },
+        "correlation120": {
+          "n": 2,
+          "success": null,
+          "adverseMagnitude": null
+        }
+      },
+      {
+        "ticker": "AMZN",
+        "bands": [
+          {
+            "label": "0–44 · 낮음",
+            "signals": 1,
+            "h60": {
+              "n": 1,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 0,
+              "hitRate": 0,
+              "hitCI": {
+                "low": 0,
+                "high": 0.7934567085261071
+              },
+              "meanMae": -0.011185922631108625,
+              "medianMae": -0.011185922631108625,
+              "risk10": 0,
+              "risk20": 0,
+              "meanMfe": 0.4312707813545169,
+              "medianReturn": 0.34848068785816944,
+              "meanReturn": 0.34848068785816944,
+              "medianHitDays": null,
+              "medianTargetDistance": 0.5148386642644514
+            },
+            "h120": {
+              "n": 1,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 0,
+              "hitRate": 0,
+              "hitCI": {
+                "low": 0,
+                "high": 0.7934567085261071
+              },
+              "meanMae": -0.16147081943840902,
+              "medianMae": -0.16147081943840902,
+              "risk10": 1,
+              "risk20": 0,
+              "meanMfe": 0.4312707813545169,
+              "medianReturn": -0.039196535143231515,
+              "meanReturn": -0.039196535143231515,
+              "medianHitDays": null,
+              "medianTargetDistance": 0.5148386642644514
+            }
+          },
+          {
+            "label": "45–64 · 보통",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "65–79 · 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "80–100 · 매우 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          }
+        ],
+        "contrast120": {
+          "lowN": 1,
+          "highN": 0,
+          "hitDifference": null,
+          "maeImprovement": null
+        },
+        "correlation120": {
+          "n": 1,
+          "success": null,
+          "adverseMagnitude": null
+        }
+      },
+      {
+        "ticker": "AVGO",
+        "bands": [
+          {
+            "label": "0–44 · 낮음",
+            "signals": 2,
+            "h60": {
+              "n": 2,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 2,
+              "hitRate": 1,
+              "hitCI": {
+                "low": 0.34237195288961925,
+                "high": 1
+              },
+              "meanMae": -0.2203714277336271,
+              "medianMae": -0.2203714277336271,
+              "risk10": 0.5,
+              "risk20": 0.5,
+              "meanMfe": 0.18877302027907772,
+              "medianReturn": 0.18758484134826414,
+              "meanReturn": 0.18758484134826414,
+              "medianHitDays": 36.5,
+              "medianTargetDistance": 0.18781203165426819
+            },
+            "h120": {
+              "n": 2,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 2,
+              "hitRate": 1,
+              "hitCI": {
+                "low": 0.34237195288961925,
+                "high": 1
+              },
+              "meanMae": -0.2203714277336271,
+              "medianMae": -0.2203714277336271,
+              "risk10": 0.5,
+              "risk20": 0.5,
+              "meanMfe": 0.18877302027907772,
+              "medianReturn": 0.18758484134826414,
+              "meanReturn": 0.18758484134826414,
+              "medianHitDays": 36.5,
+              "medianTargetDistance": 0.18781203165426819
+            }
+          },
+          {
+            "label": "45–64 · 보통",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "65–79 · 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "80–100 · 매우 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          }
+        ],
+        "contrast120": {
+          "lowN": 2,
+          "highN": 0,
+          "hitDifference": null,
+          "maeImprovement": null
+        },
+        "correlation120": {
+          "n": 2,
+          "success": null,
+          "adverseMagnitude": null
+        }
+      },
+      {
+        "ticker": "META",
+        "bands": [
+          {
+            "label": "0–44 · 낮음",
+            "signals": 2,
+            "h60": {
+              "n": 2,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 1,
+              "hitRate": 0.5,
+              "hitCI": {
+                "low": 0.09452865480086614,
+                "high": 0.9054713451991339
+              },
+              "meanMae": -0.15158943114278806,
+              "medianMae": -0.15158943114278806,
+              "risk10": 1,
+              "risk20": 0,
+              "meanMfe": 0.23261847503288147,
+              "medianReturn": 0.10476518116503908,
+              "meanReturn": 0.10476518116503908,
+              "medianHitDays": 37,
+              "medianTargetDistance": 0.348964450737982
+            },
+            "h120": {
+              "n": 2,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 1,
+              "hitRate": 0.5,
+              "hitCI": {
+                "low": 0.09452865480086614,
+                "high": 0.9054713451991339
+              },
+              "meanMae": -0.19036032799905972,
+              "medianMae": -0.19036032799905972,
+              "risk10": 1,
+              "risk20": 0,
+              "meanMfe": 0.23261847503288147,
+              "medianReturn": 0.03423328803264414,
+              "meanReturn": 0.03423328803264414,
+              "medianHitDays": 37,
+              "medianTargetDistance": 0.348964450737982
+            }
+          },
+          {
+            "label": "45–64 · 보통",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "65–79 · 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "80–100 · 매우 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          }
+        ],
+        "contrast120": {
+          "lowN": 2,
+          "highN": 0,
+          "hitDifference": null,
+          "maeImprovement": null
+        },
+        "correlation120": {
+          "n": 2,
+          "success": null,
+          "adverseMagnitude": null
+        }
+      },
+      {
+        "ticker": "TSLA",
+        "bands": [
+          {
+            "label": "0–44 · 낮음",
+            "signals": 6,
+            "h60": {
+              "n": 6,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 5,
+              "hitRate": 0.8333333333333334,
+              "hitCI": {
+                "low": 0.43649056343635395,
+                "high": 0.9699474141282697
+              },
+              "meanMae": -0.1487270585375113,
+              "medianMae": -0.08586877845052815,
+              "risk10": 0.3333333333333333,
+              "risk20": 0.3333333333333333,
+              "meanMfe": 0.4633239051722131,
+              "medianReturn": 0.20193548809112083,
+              "meanReturn": 0.4471872706698085,
+              "medianHitDays": 34,
+              "medianTargetDistance": 0.2912678405485961
+            },
+            "h120": {
+              "n": 5,
+              "excluded": 1,
+              "tickers": 1,
+              "hits": 4,
+              "hitRate": 0.8,
+              "hitCI": {
+                "low": 0.3755282641185388,
+                "high": 0.9637768390302125
+              },
+              "meanMae": -0.17061440572888456,
+              "medianMae": -0.08739672046672997,
+              "risk10": 0.4,
+              "risk20": 0.4,
+              "meanMfe": 0.5187564281421395,
+              "medianReturn": 0.21415304261559265,
+              "meanReturn": 0.45936949932474763,
+              "medianHitDays": 40.5,
+              "medianTargetDistance": 0.3675257173096671
+            }
+          },
+          {
+            "label": "45–64 · 보통",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "65–79 · 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "80–100 · 매우 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          }
+        ],
+        "contrast120": {
+          "lowN": 5,
+          "highN": 0,
+          "hitDifference": null,
+          "maeImprovement": null
+        },
+        "correlation120": {
+          "n": 5,
+          "success": -0.7071067811865475,
+          "adverseMagnitude": 0.4
+        }
+      },
+      {
+        "ticker": "BRK-B",
+        "bands": [
+          {
+            "label": "0–44 · 낮음",
+            "signals": 1,
+            "h60": {
+              "n": 1,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 1,
+              "hitRate": 1,
+              "hitCI": {
+                "low": 0.20654329147389294,
+                "high": 1
+              },
+              "meanMae": -0.023349082518404618,
+              "medianMae": -0.023349082518404618,
+              "risk10": 0,
+              "risk20": 0,
+              "meanMfe": 0.1186906658608946,
+              "medianReturn": 0.1175725342608338,
+              "meanReturn": 0.1175725342608338,
+              "medianHitDays": 21,
+              "medianTargetDistance": 0.1186906658608946
+            },
+            "h120": {
+              "n": 1,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 1,
+              "hitRate": 1,
+              "hitCI": {
+                "low": 0.20654329147389294,
+                "high": 1
+              },
+              "meanMae": -0.023349082518404618,
+              "medianMae": -0.023349082518404618,
+              "risk10": 0,
+              "risk20": 0,
+              "meanMfe": 0.1186906658608946,
+              "medianReturn": 0.1175725342608338,
+              "meanReturn": 0.1175725342608338,
+              "medianHitDays": 21,
+              "medianTargetDistance": 0.1186906658608946
+            }
+          },
+          {
+            "label": "45–64 · 보통",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "65–79 · 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "80–100 · 매우 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          }
+        ],
+        "contrast120": {
+          "lowN": 1,
+          "highN": 0,
+          "hitDifference": null,
+          "maeImprovement": null
+        },
+        "correlation120": {
+          "n": 1,
+          "success": null,
+          "adverseMagnitude": null
+        }
+      },
+      {
+        "ticker": "AMD",
+        "bands": [
+          {
+            "label": "0–44 · 낮음",
+            "signals": 4,
+            "h60": {
+              "n": 4,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 2,
+              "hitRate": 0.5,
+              "hitCI": {
+                "low": 0.15003570882017148,
+                "high": 0.8499642911798285
+              },
+              "meanMae": -0.1831105390923901,
+              "medianMae": -0.22520278764433466,
+              "risk10": 0.75,
+              "risk20": 0.5,
+              "meanMfe": 0.0723321171673405,
+              "medianReturn": -0.011554648361743747,
+              "meanReturn": -0.039037402281286854,
+              "medianHitDays": 26.5,
+              "medianTargetDistance": 0.11613536653847256
+            },
+            "h120": {
+              "n": 4,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 2,
+              "hitRate": 0.5,
+              "hitCI": {
+                "low": 0.15003570882017148,
+                "high": 0.8499642911798285
+              },
+              "meanMae": -0.268591945996159,
+              "medianMae": -0.27748054818737994,
+              "risk10": 0.75,
+              "risk20": 0.5,
+              "meanMfe": 0.0723321171673405,
+              "medianReturn": -0.018893965809014035,
+              "meanReturn": -0.07650273669168484,
+              "medianHitDays": 26.5,
+              "medianTargetDistance": 0.11613536653847256
+            }
+          },
+          {
+            "label": "45–64 · 보통",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "65–79 · 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "80–100 · 매우 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          }
+        ],
+        "contrast120": {
+          "lowN": 4,
+          "highN": 0,
+          "hitDifference": null,
+          "maeImprovement": null
+        },
+        "correlation120": {
+          "n": 4,
+          "success": 0.23570226039551587,
+          "adverseMagnitude": -0.10540925533894598
+        }
+      },
+      {
+        "ticker": "MU",
+        "bands": [
+          {
+            "label": "0–44 · 낮음",
+            "signals": 4,
+            "h60": {
+              "n": 4,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 2,
+              "hitRate": 0.5,
+              "hitCI": {
+                "low": 0.15003570882017148,
+                "high": 0.8499642911798285
+              },
+              "meanMae": -0.08807968752322892,
+              "medianMae": -0.0887357473848226,
+              "risk10": 0.5,
+              "risk20": 0,
+              "meanMfe": 0.24011039486056313,
+              "medianReturn": 0.10576975688762025,
+              "meanReturn": 0.18915296710765028,
+              "medianHitDays": 20,
+              "medianTargetDistance": 0.14042104680266676
+            },
+            "h120": {
+              "n": 4,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 2,
+              "hitRate": 0.5,
+              "hitCI": {
+                "low": 0.15003570882017148,
+                "high": 0.8499642911798285
+              },
+              "meanMae": -0.08951533108758536,
+              "medianMae": -0.0887357473848226,
+              "risk10": 0.5,
+              "risk20": 0,
+              "meanMfe": 0.24011039486056313,
+              "medianReturn": 0.08222385301997448,
+              "meanReturn": 0.11485915963435925,
+              "medianHitDays": 20,
+              "medianTargetDistance": 0.14042104680266676
+            }
+          },
+          {
+            "label": "45–64 · 보통",
+            "signals": 1,
+            "h60": {
+              "n": 1,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 1,
+              "hitRate": 1,
+              "hitCI": {
+                "low": 0.20654329147389294,
+                "high": 1
+              },
+              "meanMae": -0.014054054054054022,
+              "medianMae": -0.014054054054054022,
+              "risk10": 0,
+              "risk20": 0,
+              "meanMfe": 0.051341441441441704,
+              "medianReturn": 0.0502906254080171,
+              "meanReturn": 0.0502906254080171,
+              "medianHitDays": 2,
+              "medianTargetDistance": 0.051341441441441704
+            },
+            "h120": {
+              "n": 1,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 1,
+              "hitRate": 1,
+              "hitCI": {
+                "low": 0.20654329147389294,
+                "high": 1
+              },
+              "meanMae": -0.014054054054054022,
+              "medianMae": -0.014054054054054022,
+              "risk10": 0,
+              "risk20": 0,
+              "meanMfe": 0.051341441441441704,
+              "medianReturn": 0.0502906254080171,
+              "meanReturn": 0.0502906254080171,
+              "medianHitDays": 2,
+              "medianTargetDistance": 0.051341441441441704
+            }
+          },
+          {
+            "label": "65–79 · 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "80–100 · 매우 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          }
+        ],
+        "contrast120": {
+          "lowN": 4,
+          "highN": 1,
+          "hitDifference": 0.5,
+          "maeImprovement": 0.07546127703353134
+        },
+        "correlation120": {
+          "n": 5,
+          "success": 0,
+          "adverseMagnitude": -0.6
+        }
+      },
+      {
+        "ticker": "TSM",
+        "bands": [
+          {
+            "label": "0–44 · 낮음",
+            "signals": 3,
+            "h60": {
+              "n": 3,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 2,
+              "hitRate": 0.6666666666666666,
+              "hitCI": {
+                "low": 0.2076549551264879,
+                "high": 0.9385096847238394
+              },
+              "meanMae": -0.09910038894659175,
+              "medianMae": -0.039130625148673825,
+              "risk10": 0.3333333333333333,
+              "risk20": 0.3333333333333333,
+              "meanMfe": 0.07594663543892925,
+              "medianReturn": 0.06635727927617818,
+              "meanReturn": -0.003551984204518891,
+              "medianHitDays": 6,
+              "medianTargetDistance": 0.08718986988757504
+            },
+            "h120": {
+              "n": 3,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 2,
+              "hitRate": 0.6666666666666666,
+              "hitCI": {
+                "low": 0.2076549551264879,
+                "high": 0.9385096847238394
+              },
+              "meanMae": -0.11989530802055197,
+              "medianMae": -0.039130625148673825,
+              "risk10": 0.3333333333333333,
+              "risk20": 0.3333333333333333,
+              "meanMfe": 0.07594663543892925,
+              "medianReturn": 0.06635727927617818,
+              "meanReturn": -0.04537314833392048,
+              "medianHitDays": 6,
+              "medianTargetDistance": 0.08718986988757504
+            }
+          },
+          {
+            "label": "45–64 · 보통",
+            "signals": 1,
+            "h60": {
+              "n": 1,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 0,
+              "hitRate": 0,
+              "hitCI": {
+                "low": 0,
+                "high": 0.7934567085261071
+              },
+              "meanMae": -0.059394685054289464,
+              "medianMae": -0.059394685054289464,
+              "risk10": 0,
+              "risk20": 0,
+              "meanMfe": 0.09677701412692574,
+              "medianReturn": 0.023814300268393707,
+              "meanReturn": 0.023814300268393707,
+              "medianHitDays": null,
+              "medianTargetDistance": 0.23991260553170757
+            },
+            "h120": {
+              "n": 1,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 0,
+              "hitRate": 0,
+              "hitCI": {
+                "low": 0,
+                "high": 0.7934567085261071
+              },
+              "meanMae": -0.06192342836878151,
+              "medianMae": -0.06192342836878151,
+              "risk10": 0,
+              "risk20": 0,
+              "meanMfe": 0.09677701412692574,
+              "medianReturn": -0.041431756985160995,
+              "meanReturn": -0.041431756985160995,
+              "medianHitDays": null,
+              "medianTargetDistance": 0.23991260553170757
+            }
+          },
+          {
+            "label": "65–79 · 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "80–100 · 매우 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          }
+        ],
+        "contrast120": {
+          "lowN": 3,
+          "highN": 1,
+          "hitDifference": -0.6666666666666666,
+          "maeImprovement": 0.05797187965177046
+        },
+        "correlation120": {
+          "n": 4,
+          "success": -0.8944271909999159,
+          "adverseMagnitude": 0.6
+        }
+      },
+      {
+        "ticker": "ASML",
+        "bands": [
+          {
+            "label": "0–44 · 낮음",
+            "signals": 2,
+            "h60": {
+              "n": 2,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 0,
+              "hitRate": 0,
+              "hitCI": {
+                "low": 0,
+                "high": 0.6576280471103807
+              },
+              "meanMae": -0.19483157674195078,
+              "medianMae": -0.19483157674195078,
+              "risk10": 1,
+              "risk20": 0.5,
+              "meanMfe": 0.10803500544498279,
+              "medianReturn": -0.15144093479344123,
+              "meanReturn": -0.15144093479344123,
+              "medianHitDays": null,
+              "medianTargetDistance": 0.19708395570468518
+            },
+            "h120": {
+              "n": 2,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 0,
+              "hitRate": 0,
+              "hitCI": {
+                "low": 0,
+                "high": 0.6576280471103807
+              },
+              "meanMae": -0.26945080404453714,
+              "medianMae": -0.26945080404453714,
+              "risk10": 1,
+              "risk20": 0.5,
+              "meanMfe": 0.10803500544498279,
+              "medianReturn": -0.10106334708611908,
+              "meanReturn": -0.10106334708611908,
+              "medianHitDays": null,
+              "medianTargetDistance": 0.19708395570468518
+            }
+          },
+          {
+            "label": "45–64 · 보통",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "65–79 · 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "80–100 · 매우 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          }
+        ],
+        "contrast120": {
+          "lowN": 2,
+          "highN": 0,
+          "hitDifference": null,
+          "maeImprovement": null
+        },
+        "correlation120": {
+          "n": 2,
+          "success": null,
+          "adverseMagnitude": null
+        }
+      },
+      {
+        "ticker": "LMT",
+        "bands": [
+          {
+            "label": "0–44 · 낮음",
+            "signals": 3,
+            "h60": {
+              "n": 3,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 1,
+              "hitRate": 0.3333333333333333,
+              "hitCI": {
+                "low": 0.0614903152761605,
+                "high": 0.7923450448735121
+              },
+              "meanMae": -0.1872386091669028,
+              "medianMae": -0.13641975308641974,
+              "risk10": 1,
+              "risk20": 0.3333333333333333,
+              "meanMfe": 0.04919755808904713,
+              "medianReturn": -0.0015964422085740226,
+              "meanReturn": -0.013485980289461796,
+              "medianHitDays": 60,
+              "medianTargetDistance": 0.08402279278893965
+            },
+            "h120": {
+              "n": 3,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 1,
+              "hitRate": 0.3333333333333333,
+              "hitCI": {
+                "low": 0.0614903152761605,
+                "high": 0.7923450448735121
+              },
+              "meanMae": -0.18780102343302077,
+              "medianMae": -0.1381069958847737,
+              "risk10": 1,
+              "risk20": 0.3333333333333333,
+              "meanMfe": 0.04919755808904713,
+              "medianReturn": -0.05353666158045667,
+              "meanReturn": -0.019219751324412337,
+              "medianHitDays": 60,
+              "medianTargetDistance": 0.08402279278893965
+            }
+          },
+          {
+            "label": "45–64 · 보통",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "65–79 · 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "80–100 · 매우 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          }
+        ],
+        "contrast120": {
+          "lowN": 3,
+          "highN": 0,
+          "hitDifference": null,
+          "maeImprovement": null
+        },
+        "correlation120": {
+          "n": 3,
+          "success": 0,
+          "adverseMagnitude": -0.5
+        }
+      },
+      {
+        "ticker": "DNN",
+        "bands": [
+          {
+            "label": "0–44 · 낮음",
+            "signals": 10,
+            "h60": {
+              "n": 10,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 9,
+              "hitRate": 0.9,
+              "hitCI": {
+                "low": 0.5958436145024278,
+                "high": 0.9821242504842788
+              },
+              "meanMae": -0.09290463687322388,
+              "medianMae": -0.07834236829020985,
+              "risk10": 0.3,
+              "risk20": 0.1,
+              "meanMfe": 0.1882247842940607,
+              "medianReturn": 0.1227083626572415,
+              "meanReturn": 0.163927519370858,
+              "medianHitDays": 13,
+              "medianTargetDistance": 0.16723866126840603
+            },
+            "h120": {
+              "n": 10,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 10,
+              "hitRate": 1,
+              "hitCI": {
+                "low": 0.7224598312333834,
+                "high": 1
+              },
+              "meanMae": -0.09290463687322388,
+              "medianMae": -0.07834236829020985,
+              "risk10": 0.3,
+              "risk20": 0.1,
+              "meanMfe": 0.19292123878739745,
+              "medianReturn": 0.16607200593480453,
+              "meanReturn": 0.1917289137111483,
+              "medianHitDays": 13.5,
+              "medianTargetDistance": 0.16723866126840603
+            }
+          },
+          {
+            "label": "45–64 · 보통",
+            "signals": 2,
+            "h60": {
+              "n": 2,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 1,
+              "hitRate": 0.5,
+              "hitCI": {
+                "low": 0.09452865480086614,
+                "high": 0.9054713451991339
+              },
+              "meanMae": -0.31360391987445607,
+              "medianMae": -0.31360391987445607,
+              "risk10": 1,
+              "risk20": 0.5,
+              "meanMfe": 0.099776380447133,
+              "medianReturn": 0.0680794943945291,
+              "meanReturn": 0.0680794943945291,
+              "medianHitDays": 35,
+              "medianTargetDistance": 0.1498251369916357
+            },
+            "h120": {
+              "n": 2,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 2,
+              "hitRate": 1,
+              "hitCI": {
+                "low": 0.34237195288961925,
+                "high": 1
+              },
+              "meanMae": -0.31360391987445607,
+              "medianMae": -0.31360391987445607,
+              "risk10": 1,
+              "risk20": 0.5,
+              "meanMfe": 0.1678392076722639,
+              "medianReturn": 0.16667195209238173,
+              "meanReturn": 0.16667195209238173,
+              "medianHitDays": 50,
+              "medianTargetDistance": 0.1498251369916357
+            }
+          },
+          {
+            "label": "65–79 · 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "80–100 · 매우 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          }
+        ],
+        "contrast120": {
+          "lowN": 10,
+          "highN": 2,
+          "hitDifference": 0,
+          "maeImprovement": -0.2206992830012322
+        },
+        "correlation120": {
+          "n": 12,
+          "success": null,
+          "adverseMagnitude": 0.1093516945300032
+        }
+      },
+      {
+        "ticker": "O",
+        "bands": [
+          {
+            "label": "0–44 · 낮음",
+            "signals": 2,
+            "h60": {
+              "n": 2,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 0,
+              "hitRate": 0,
+              "hitCI": {
+                "low": 0,
+                "high": 0.6576280471103807
+              },
+              "meanMae": -0.13737843585681198,
+              "medianMae": -0.13737843585681198,
+              "risk10": 0.5,
+              "risk20": 0.5,
+              "meanMfe": 0.3058755343976538,
+              "medianReturn": 0.2172879378214379,
+              "meanReturn": 0.2172879378214379,
+              "medianHitDays": null,
+              "medianTargetDistance": 0.472037974874703
+            },
+            "h120": {
+              "n": 2,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 0,
+              "hitRate": 0,
+              "hitCI": {
+                "low": 0,
+                "high": 0.6576280471103807
+              },
+              "meanMae": -0.13737843585681198,
+              "medianMae": -0.13737843585681198,
+              "risk10": 0.5,
+              "risk20": 0.5,
+              "meanMfe": 0.3358389500302985,
+              "medianReturn": 0.2597797517163537,
+              "meanReturn": 0.2597797517163537,
+              "medianHitDays": null,
+              "medianTargetDistance": 0.472037974874703
+            }
+          },
+          {
+            "label": "45–64 · 보통",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "65–79 · 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "80–100 · 매우 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          }
+        ],
+        "contrast120": {
+          "lowN": 2,
+          "highN": 0,
+          "hitDifference": null,
+          "maeImprovement": null
+        },
+        "correlation120": {
+          "n": 2,
+          "success": null,
+          "adverseMagnitude": null
+        }
+      }
+    ],
+    "periods": [
+      {
+        "label": "2020–2022",
+        "bands": [
+          {
+            "label": "0–44 · 낮음",
+            "signals": 34,
+            "h60": {
+              "n": 34,
+              "excluded": 0,
+              "tickers": 16,
+              "hits": 20,
+              "hitRate": 0.5882352941176471,
+              "hitCI": {
+                "low": 0.42221304146519273,
+                "high": 0.7363426221431113
+              },
+              "meanMae": -0.1402749680149209,
+              "medianMae": -0.1006529703207546,
+              "risk10": 0.5,
+              "risk20": 0.29411764705882354,
+              "meanMfe": 0.2234265206197678,
+              "medianReturn": 0.09077801695911869,
+              "meanReturn": 0.15600580485660467,
+              "medianHitDays": 19.5,
+              "medianTargetDistance": 0.16308595707953177
+            },
+            "h120": {
+              "n": 34,
+              "excluded": 0,
+              "tickers": 16,
+              "hits": 23,
+              "hitRate": 0.6764705882352942,
+              "hitCI": {
+                "low": 0.5084258404811939,
+                "high": 0.8086854867354143
+              },
+              "meanMae": -0.15916001394836618,
+              "medianMae": -0.11023856592395698,
+              "risk10": 0.5294117647058824,
+              "risk20": 0.29411764705882354,
+              "meanMfe": 0.2298201923883643,
+              "medianReturn": 0.09077801695911869,
+              "meanReturn": 0.13915352694000957,
+              "medianHitDays": 28,
+              "medianTargetDistance": 0.16308595707953177
+            }
+          },
+          {
+            "label": "45–64 · 보통",
+            "signals": 4,
+            "h60": {
+              "n": 4,
+              "excluded": 0,
+              "tickers": 3,
+              "hits": 2,
+              "hitRate": 0.5,
+              "hitCI": {
+                "low": 0.15003570882017148,
+                "high": 0.8499642911798285
+              },
+              "meanMae": -0.1763772717848924,
+              "medianMae": -0.09199236187804061,
+              "risk10": 0.5,
+              "risk20": 0.25,
+              "meanMfe": 0.12606644679036466,
+              "medianReturn": 0.0680794943945291,
+              "meanReturn": 0.09167549221293791,
+              "medianHitDays": 32.5,
+              "medianTargetDistance": 0.22392430883598724
+            },
+            "h120": {
+              "n": 4,
+              "excluded": 0,
+              "tickers": 3,
+              "hits": 3,
+              "hitRate": 0.75,
+              "hitCI": {
+                "low": 0.3006360524426366,
+                "high": 0.9544139373553637
+              },
+              "meanMae": -0.17700945761351541,
+              "medianMae": -0.09325673353528663,
+              "risk10": 0.5,
+              "risk20": 0.25,
+              "meanMfe": 0.16009786040293011,
+              "medianReturn": 0.12931607618120533,
+              "meanReturn": 0.12466020674847555,
+              "medianHitDays": 35,
+              "medianTargetDistance": 0.22392430883598724
+            }
+          },
+          {
+            "label": "65–79 · 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "80–100 · 매우 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          }
+        ],
+        "contrast120": {
+          "lowN": 34,
+          "highN": 4,
+          "hitDifference": 0.07352941176470584,
+          "maeImprovement": -0.017849443665149234
+        }
+      },
+      {
+        "label": "2023–2025",
+        "bands": [
+          {
+            "label": "0–44 · 낮음",
+            "signals": 15,
+            "h60": {
+              "n": 15,
+              "excluded": 0,
+              "tickers": 9,
+              "hits": 10,
+              "hitRate": 0.6666666666666666,
+              "hitCI": {
+                "low": 0.41713125151212976,
+                "high": 0.8482389930530876
+              },
+              "meanMae": -0.11589441720989546,
+              "medianMae": -0.13641975308641974,
+              "risk10": 0.5333333333333333,
+              "risk20": 0.2,
+              "meanMfe": 0.14330445399288042,
+              "medianReturn": 0.10078291061855338,
+              "meanReturn": 0.09397368166553148,
+              "medianHitDays": 13.5,
+              "medianTargetDistance": 0.14497219053051924
+            },
+            "h120": {
+              "n": 13,
+              "excluded": 2,
+              "tickers": 8,
+              "hits": 8,
+              "hitRate": 0.6153846153846154,
+              "hitCI": {
+                "low": 0.35522480972268555,
+                "high": 0.8229055341876319
+              },
+              "meanMae": -0.14935376798898256,
+              "medianMae": -0.14960629921259838,
+              "risk10": 0.6153846153846154,
+              "risk20": 0.23076923076923078,
+              "meanMfe": 0.1488007759578684,
+              "medianReturn": 0.07465716926135868,
+              "meanReturn": 0.06909887763712921,
+              "medianHitDays": 13.5,
+              "medianTargetDistance": 0.14497219053051924
+            }
+          },
+          {
+            "label": "45–64 · 보통",
+            "signals": 1,
+            "h60": {
+              "n": 1,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 1,
+              "hitRate": 1,
+              "hitCI": {
+                "low": 0.20654329147389294,
+                "high": 1
+              },
+              "meanMae": -0.014054054054054022,
+              "medianMae": -0.014054054054054022,
+              "risk10": 0,
+              "risk20": 0,
+              "meanMfe": 0.051341441441441704,
+              "medianReturn": 0.0502906254080171,
+              "meanReturn": 0.0502906254080171,
+              "medianHitDays": 2,
+              "medianTargetDistance": 0.051341441441441704
+            },
+            "h120": {
+              "n": 1,
+              "excluded": 0,
+              "tickers": 1,
+              "hits": 1,
+              "hitRate": 1,
+              "hitCI": {
+                "low": 0.20654329147389294,
+                "high": 1
+              },
+              "meanMae": -0.014054054054054022,
+              "medianMae": -0.014054054054054022,
+              "risk10": 0,
+              "risk20": 0,
+              "meanMfe": 0.051341441441441704,
+              "medianReturn": 0.0502906254080171,
+              "meanReturn": 0.0502906254080171,
+              "medianHitDays": 2,
+              "medianTargetDistance": 0.051341441441441704
+            }
+          },
+          {
+            "label": "65–79 · 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          },
+          {
+            "label": "80–100 · 매우 높음",
+            "signals": 0,
+            "h60": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            },
+            "h120": {
+              "n": 0,
+              "excluded": 0,
+              "tickers": 0,
+              "hits": 0,
+              "hitRate": null,
+              "hitCI": {
+                "low": null,
+                "high": null
+              },
+              "meanMae": null,
+              "medianMae": null,
+              "risk10": null,
+              "risk20": null,
+              "meanMfe": null,
+              "medianReturn": null,
+              "meanReturn": null,
+              "medianHitDays": null,
+              "medianTargetDistance": null
+            }
+          }
+        ],
+        "contrast120": {
+          "lowN": 13,
+          "highN": 1,
+          "hitDifference": 0.3846153846153846,
+          "maeImprovement": 0.13529971393492854
+        }
+      }
+    ],
+    "leaveOneOut": [
+      {
+        "excluded": "NVDA",
+        "contrast120": {
+          "lowN": 44,
+          "highN": 5,
+          "hitDifference": 0.14090909090909098,
+          "maeImprovement": 0.007380143829177899
+        },
+        "correlation120": {
+          "n": 49,
+          "success": -0.05393928521269625,
+          "adverseMagnitude": -0.060556585088637906
+        }
+      },
+      {
+        "excluded": "AAPL",
+        "contrast120": {
+          "lowN": 46,
+          "highN": 5,
+          "hitDifference": 0.14782608695652177,
+          "maeImprovement": 0.013941318416595322
+        },
+        "correlation120": {
+          "n": 51,
+          "success": -0.03962657403190954,
+          "adverseMagnitude": -0.08026842628808109
+        }
+      },
+      {
+        "excluded": "GOOG",
+        "contrast120": {
+          "lowN": 45,
+          "highN": 4,
+          "hitDifference": 0.10555555555555551,
+          "maeImprovement": -0.019738132074691966
+        },
+        "correlation120": {
+          "n": 49,
+          "success": -0.1017801274379956,
+          "adverseMagnitude": -0.06166288888393695
+        }
+      },
+      {
+        "excluded": "MSFT",
+        "contrast120": {
+          "lowN": 45,
+          "highN": 5,
+          "hitDifference": 0.13333333333333341,
+          "maeImprovement": 0.011812666203634414
+        },
+        "correlation120": {
+          "n": 50,
+          "success": 0.007443156040301082,
+          "adverseMagnitude": -0.10206215367593803
+        }
+      },
+      {
+        "excluded": "AMZN",
+        "contrast120": {
+          "lowN": 46,
+          "highN": 5,
+          "hitDifference": 0.12608695652173918,
+          "maeImprovement": 0.011920071764959739
+        },
+        "correlation120": {
+          "n": 51,
+          "success": -0.05464755547756472,
+          "adverseMagnitude": -0.07919683655601477
+        }
+      },
+      {
+        "excluded": "AVGO",
+        "contrast120": {
+          "lowN": 45,
+          "highN": 5,
+          "hitDifference": 0.15555555555555556,
+          "maeImprovement": 0.009188214268020578
+        },
+        "correlation120": {
+          "n": 50,
+          "success": -0.03077950396454634,
+          "adverseMagnitude": -0.09468612361014576
+        }
+      },
+      {
+        "excluded": "META",
+        "contrast120": {
+          "lowN": 45,
+          "highN": 5,
+          "hitDifference": 0.13333333333333341,
+          "maeImprovement": 0.010522040922890247
+        },
+        "correlation120": {
+          "n": 50,
+          "success": -0.05507669892761009,
+          "adverseMagnitude": -0.10008441473721394
+        }
+      },
+      {
+        "excluded": "TSLA",
+        "contrast120": {
+          "lowN": 42,
+          "highN": 5,
+          "hitDifference": 0.15714285714285714,
+          "maeImprovement": 0.01034275237115781
+        },
+        "correlation120": {
+          "n": 47,
+          "success": 0.019897288404028067,
+          "adverseMagnitude": -0.10953130108443918
+        }
+      },
+      {
+        "excluded": "BRK-B",
+        "contrast120": {
+          "lowN": 46,
+          "highN": 5,
+          "hitDifference": 0.14782608695652177,
+          "maeImprovement": 0.014922718219742476
+        },
+        "correlation120": {
+          "n": 51,
+          "success": -0.05520919733342262,
+          "adverseMagnitude": -0.06510269366769542
+        }
+      },
+      {
+        "excluded": "AMD",
+        "contrast120": {
+          "lowN": 43,
+          "highN": 5,
+          "hitDifference": 0.12558139534883728,
+          "maeImprovement": 0.001597243426669559
+        },
+        "correlation120": {
+          "n": 48,
+          "success": -0.07152751998919425,
+          "adverseMagnitude": -0.05890524459441506
+        }
+      },
+      {
+        "excluded": "MU",
+        "contrast120": {
+          "lowN": 43,
+          "highN": 4,
+          "hitDifference": 0.07558139534883723,
+          "maeImprovement": -0.01433554752628563
+        },
+        "correlation120": {
+          "n": 47,
+          "success": -0.050584561967142366,
+          "adverseMagnitude": -0.0060841496427620646
+        }
+      },
+      {
+        "excluded": "TSM",
+        "contrast120": {
+          "lowN": 44,
+          "highN": 4,
+          "hitDifference": 0.34090909090909094,
+          "maeImprovement": -0.006102260988479796
+        },
+        "correlation120": {
+          "n": 48,
+          "success": 0.00487740807641655,
+          "adverseMagnitude": -0.06233866135701827
+        }
+      },
+      {
+        "excluded": "ASML",
+        "contrast120": {
+          "lowN": 45,
+          "highN": 5,
+          "hitDifference": 0.11111111111111116,
+          "maeImprovement": 0.007006908654202393
+        },
+        "correlation120": {
+          "n": 50,
+          "success": -0.03786770563342864,
+          "adverseMagnitude": -0.07792218834482893
+        }
+      },
+      {
+        "excluded": "LMT",
+        "contrast120": {
+          "lowN": 44,
+          "highN": 5,
+          "hitDifference": 0.11818181818181828,
+          "maeImprovement": 0.009891541002971432
+        },
+        "correlation120": {
+          "n": 49,
+          "success": -0.08471768059459141,
+          "adverseMagnitude": -0.041822270934678545
+        }
+      },
+      {
+        "excluded": "DNN",
+        "contrast120": {
+          "lowN": 37,
+          "highN": 3,
+          "hitDifference": 0.09909909909909909,
+          "maeImprovement": 0.14199341992807582
+        },
+        "correlation120": {
+          "n": 40,
+          "success": -0.13605520470469862,
+          "adverseMagnitude": -0.10910646092855088
+        }
+      },
+      {
+        "excluded": "O",
+        "contrast120": {
+          "lowN": 45,
+          "highN": 5,
+          "hitDifference": 0.11111111111111116,
+          "maeImprovement": 0.012876791684767935
+        },
+        "correlation120": {
+          "n": 50,
+          "success": -0.05606041301543908,
+          "adverseMagnitude": -0.11917844589841221
+        }
+      }
+    ],
+    "fineBins": [
+      {
+        "label": "0–24",
+        "h120": {
+          "n": 21,
+          "excluded": 2,
+          "tickers": 11,
+          "hits": 15,
+          "hitRate": 0.7142857142857143,
+          "hitCI": {
+            "low": 0.500432261771624,
+            "high": 0.8618632425437179
+          },
+          "meanMae": -0.16504289985233303,
+          "medianMae": -0.11852348993288586,
+          "risk10": 0.5714285714285714,
+          "risk20": 0.2857142857142857,
+          "meanMfe": 0.20539702589080852,
+          "medianReturn": 0.08979053677859028,
+          "meanReturn": 0.14546170255170457,
+          "medianHitDays": 18,
+          "medianTargetDistance": 0.14497219053051924
+        }
+      },
+      {
+        "label": "25–44",
+        "h120": {
+          "n": 26,
+          "excluded": 0,
+          "tickers": 15,
+          "hits": 16,
+          "hitRate": 0.6153846153846154,
+          "hitCI": {
+            "low": 0.42534520039420076,
+            "high": 0.7757164048816557
+          },
+          "meanMae": -0.14950532927700882,
+          "medianMae": -0.12182679209869746,
+          "risk10": 0.5384615384615384,
+          "risk20": 0.2692307692307692,
+          "meanMfe": 0.20903688788268066,
+          "medianReturn": 0.09030723929043094,
+          "meanReturn": 0.09903113737143107,
+          "medianHitDays": 24.5,
+          "medianTargetDistance": 0.18413270671985382
+        }
+      },
+      {
+        "label": "45–64",
+        "h120": {
+          "n": 5,
+          "excluded": 0,
+          "tickers": 4,
+          "hits": 4,
+          "hitRate": 0.8,
+          "hitCI": {
+            "low": 0.3755282641185388,
+            "high": 0.9637768390302125
+          },
+          "meanMae": -0.14441837690162312,
+          "medianMae": -0.06192342836878151,
+          "risk10": 0.4,
+          "risk20": 0.2,
+          "meanMfe": 0.13834657661063243,
+          "medianReturn": 0.0519034725681109,
+          "meanReturn": 0.10978629048038387,
+          "medianHitDays": 32.5,
+          "medianTargetDistance": 0.2079360121402669
+        }
+      },
+      {
+        "label": "65–79",
+        "h120": {
+          "n": 0,
+          "excluded": 0,
+          "tickers": 0,
+          "hits": 0,
+          "hitRate": null,
+          "hitCI": {
+            "low": null,
+            "high": null
+          },
+          "meanMae": null,
+          "medianMae": null,
+          "risk10": null,
+          "risk20": null,
+          "meanMfe": null,
+          "medianReturn": null,
+          "meanReturn": null,
+          "medianHitDays": null,
+          "medianTargetDistance": null
+        }
+      },
+      {
+        "label": "80–100",
+        "h120": {
+          "n": 0,
+          "excluded": 0,
+          "tickers": 0,
+          "hits": 0,
+          "hitRate": null,
+          "hitCI": {
+            "low": null,
+            "high": null
+          },
+          "meanMae": null,
+          "medianMae": null,
+          "risk10": null,
+          "risk20": null,
+          "meanMfe": null,
+          "medianReturn": null,
+          "meanReturn": null,
+          "medianHitDays": null,
+          "medianTargetDistance": null
+        }
+      }
+    ],
+    "structureCounts": [
+      {
+        "label": "0–44 · 낮음",
+        "days": 21829
+      },
+      {
+        "label": "45–64 · 보통",
+        "days": 2295
+      },
+      {
+        "label": "65–79 · 높음",
+        "days": 4
+      },
+      {
+        "label": "80–100 · 매우 높음",
+        "days": 0
+      }
+    ],
+    "preservation": {
+      "files": 187,
+      "changed": [],
+      "operatingAlgorithmChanges": 0,
+      "previousTradeReplay": [
+        {
+          "ticker": "NVDA",
+          "identical": true,
+          "trades": 3
+        },
+        {
+          "ticker": "AAPL",
+          "identical": true,
+          "trades": 2
+        },
+        {
+          "ticker": "GOOG",
+          "identical": true,
+          "trades": 3
+        },
+        {
+          "ticker": "MSFT",
+          "identical": true,
+          "trades": 2
+        },
+        {
+          "ticker": "AMZN",
+          "identical": true,
+          "trades": 1
+        },
+        {
+          "ticker": "AVGO",
+          "identical": true,
+          "trades": 2
+        },
+        {
+          "ticker": "META",
+          "identical": true,
+          "trades": 2
+        },
+        {
+          "ticker": "TSLA",
+          "identical": true,
+          "trades": 6
+        },
+        {
+          "ticker": "BRK-B",
+          "identical": true,
+          "trades": 1
+        },
+        {
+          "ticker": "AMD",
+          "identical": true,
+          "trades": 4
+        },
+        {
+          "ticker": "MU",
+          "identical": true,
+          "trades": 5
+        },
+        {
+          "ticker": "TSM",
+          "identical": true,
+          "trades": 4
+        },
+        {
+          "ticker": "ASML",
+          "identical": true,
+          "trades": 2
+        },
+        {
+          "ticker": "LMT",
+          "identical": true,
+          "trades": 3
+        },
+        {
+          "ticker": "DNN",
+          "identical": true,
+          "trades": 12
+        },
+        {
+          "ticker": "O",
+          "identical": true,
+          "trades": 2
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "가격 근거 점수와 기회점수는 다른 값이다. 기회점수70/배점/MA 방향성/ATR/TRIM/Fixed는 변경하지 않았다.",
+    "현재 관심종목과 TOSS 수정주가 이력을 사용하므로 생존·선택 편향이 남는다. 2015 워밍업/완료연도5개 조건으로 평가기간은 2020~2025다.",
+    "과거 시점별 EPS/PER가 없어 기회점수는 가격기반30/20/15를 100점으로 환산한 동일 기준이다.",
+    "주분석은 실제 전략 진입 시점만 사용. 같은 종목 보유 중 추가진입 없음. 당일 확정가격으로 당일 매수하지 않는다.",
+    "60/120일 관찰기간을 모두 확보한 진입만 각각 비교한다. 조기 성공만 선택적으로 포함하지 않는다.",
+    "MAE는 실제 체결가 대비 진입일부터 최초 Fixed 목표 도달 또는 관찰기한까지 최저가. 목표 도달 봉 저가는 보수적으로 포함한다. 시가 목표 초과 종료에는 이후 저가 미포함.",
+    "진입 당일 목표 종료는 인정하지 않는다. 일봉 내 정확한 순서는 알 수 없다. 수익률은 미도달도 기한말 종가 청산 가정으로 포함하고 편도0.05% 비용을 반영한다.",
+    "Wilson95%는 독립표본 가정 참고치. 종목단위 bootstrap2000회도 시장 전체 동시 변동을 완전히 보정하지 못한다. 인과효과 또는 수익보장이 아니다.",
+    "보조 관찰표본은 기회점수와 무관하게 최초 차일 체결 가능 신호 이후121거래일 간격으로 추출한다. 운영 전략 성과에 합산하지 않는다.",
+    "종목·기간·목표까지 거리 및 가격대 폭 차이가 점수와 결과의 관계를 교란할 수 있다. 점수구간을 결과에 맞춰 최적화하지 않았다."
+  ],
+  "independentValidation": {
+    "status": "PASS",
+    "independentHorizonChecks": 356,
+    "primaryEntries": 54,
+    "diagnosticNonOverlappingEntries": 125,
+    "rankCorrelationChecks": 4,
+    "protectedFilesUnchanged": 187
+  },
+  "supabase": {
+    "id": "phase5_5-2026-10-31T13-38-56-907Z",
+    "storedAt": "2026-10-31T13:48:00.116Z",
+    "insertedRuns": 1,
+    "insertedSections": 11,
+    "preserved": {
+      "backtest_runs": 28,
+      "backtest_sections": 203
+    },
+    "readBack": "PASS",
+    "existingRecordHashes": "UNCHANGED"
+  },
+  "finalPreservation": {
+    "checkedExistingFiles": 187,
+    "changed": [
+      "src/App.tsx"
+    ],
+    "changePurpose": "Report interpretation and methodology presentation only. Existing reports retain their original fallback. No operating calculation or prior result changes."
+  },
+  "checks": {
+    "typecheck": "PASS",
+    "tests": "25 files / 142 tests PASS",
+    "buildVercel": "PASS; existing bundle size warning",
+    "browser": "5.5 interpretation, methodology and 120-day table verified against result JSON"
+  },
+  "resultDirectory": "backtest/results/phase5_5-2026-10-31T13-38-56-907Z",
+  "deployment": "Not pushed or deployed. GitHub Desktop push workflow retained."
+}

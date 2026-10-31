@@ -1,0 +1,2527 @@
+{
+  "id": "phase5_6-2026-10-31T14-03-35-678Z",
+  "title": "5.6차 · 즉시 진입 vs 회복 확인",
+  "period": [
+    "2020-01-01",
+    "2025-12-31"
+  ],
+  "source": "backtest/results/phase5_5-2026-10-31T13-38-56-907Z",
+  "sourceFileSha256": "78307149e71e12841b0df607316683d9467f1173624645afd05735108868f177",
+  "universe": "16종목 / A 54건 · B 35건",
+  "rules": [
+    "A는 전날 score>=70 및 매수 midpoint 지정가를 다음 거래일에 적용하는 기존 기준이다. 시가가 midpoint 이하이면 시가, 그 외 장중 도달이면 midpoint 체결한다.",
+    "B는 같은 midpoint 체결 가능 접촉일의 종가가 최초 매수구간 상단보다 높을 때만 다음 거래일 시가 진입한다. 접촉일 회복이 없으면 폐기하고 다음 날 새 신호를 평가한다. 여러 날 회복을 기다리는 방식은 이번에 시험하지 않는다.",
+    "B의 Fixed 목표는 접촉 이전 신호의 차익관리 midpoint로 동결한다. 확인일 또는 진입일에 목표를 갱신하지 않으며 다음 시가가 목표 이상이면 취소한다. 확인 시 점수를 다시 필터링하지 않는다.",
+    "A/B 모두 종목별 단일 포지션, 보유 중 추가진입 및 종료일 재진입 금지, 진입 당일 목표 종료 불인정. 일봉 내 순서를 알 수 없어 장중 목표 종료 봉의 저가는 보수적으로 MAE에 포함한다.",
+    "현재 관심목록 실제 TOSS 수정주가 캐시를 사용했다. 2015부터 이력 및 직전5개 완료연도 조건으로 실제 비교는 2020~2025의 동일16종목이다. 2016~2019 평가를 만들어내지 않았다.",
+    "과거 EPS/PER가 없어 가격기반30/20/15를100으로 환산한 점수70이다. 전체 재무 포함 운영 기회점수의 검증으로 확대 해석할 수 없다. MA 방향성/ATR/TRIM/MDD/Dual은 그대로다.",
+    "완결 거래 수익률과 기간말 미종료 평가손익을 구분한다. 누적성과는 종목별 동일 최초자본 독립슬리브 평균, 공통자금 재배분 없음. 편도0.05% 비용. 일봉 외 체결 슬리피지·세금·별도 현금배당은 미반영이다.",
+    "60/120거래일은 관찰창 전체가 확보된 진입만 포함한다. 조기 성공한 늦은 진입도 제외한다. 각 기한 수익률은 미도달 거래의 기한말 종가 가상청산 및 왕복 비용 포함이다. 실제 전략에는 시간청산을 추가하지 않았다.",
+    "기회 손실표는 BASE의 독립 포지션 각각에 회복 조건을 대입한 반사실 비교다. B 전체 재시뮬레이션과 포지션 상태가 달라 단순 차감하지 않는다. 한 번 놓친 최초 진입을 이후 신호로 대체할 수 있다.",
+    "기간별 거래지표는 진입연도로 나누며, 기간별 전략MDD는 기존 보유분을 포함한 해당 달력기간 equity다. LOSO는 신호를 고정하고 종목만 제외한다.",
+    "종목단위 bootstrap도 같은 시장시기의 상관을 모두 제거하지 못한다. 기존에 살펴본 표본이므로 새로운 외부검증은 아니며, 회복 확인 효과는 가설 검증이다. 결과에 맞춰 대기기간이나 임계값을 조정하지 않았다."
+  ],
+  "A": {
+    "entries": 54,
+    "closed": 53,
+    "open": 1,
+    "targetRate": 0.9814814814814815,
+    "medianReturn": 0.1672647376655525,
+    "meanReturn": 0.23400493938463973,
+    "cumulative": 1.3844512355656544,
+    "equityMdd": -0.12434240340817715,
+    "meanMae": -0.17258147869722237,
+    "medianMae": -0.11023856592395698,
+    "meanMfe": 0.23202639188378987,
+    "medianDays": 38,
+    "openRate": 0.018518518518518517,
+    "medianMfe": 0.16404311344937172,
+    "meanDays": 110.26415094339623,
+    "medianTargetDistance": 0.16308595707953177,
+    "h60": {
+      "n": 54,
+      "excluded": 0,
+      "hits": 33,
+      "hitRate": 0.6111111111111112,
+      "hitCI": {
+        "low": 0.47788056581508337,
+        "high": 0.7295825749002496
+      },
+      "meanMae": -0.13383941318239564,
+      "medianMae": -0.1006529703207546,
+      "meanMfe": 0.1907717729549669,
+      "medianReturn": 0.08931975910990253,
+      "meanReturn": 0.1320517626734685,
+      "risk10": 0.5,
+      "risk20": 0.25925925925925924,
+      "medianHitDays": 18
+    },
+    "h120": {
+      "n": 52,
+      "excluded": 2,
+      "hits": 35,
+      "hitRate": 0.6730769230769231,
+      "hitCI": {
+        "low": 0.5375593513988892,
+        "high": 0.7847809826889593
+      },
+      "meanMae": -0.1552909873578719,
+      "medianMae": -0.11905431852835024,
+      "meanMfe": 0.2007697983021122,
+      "medianReturn": 0.08931975910990253,
+      "meanReturn": 0.118816091877787,
+      "risk10": 0.5384615384615384,
+      "risk20": 0.2692307692307692,
+      "medianHitDays": 28
+    },
+    "exposure": {
+      "meanActiveTickerFraction": 0.2526525198938992,
+      "meanInvestedCapitalFraction": 0.2360308944005025,
+      "days": 1508
+    }
+  },
+  "B": {
+    "entries": 35,
+    "closed": 35,
+    "open": 0,
+    "targetRate": 1,
+    "medianReturn": 0.15398039403686314,
+    "meanReturn": 0.23091012195703106,
+    "cumulative": 0.5949772145891967,
+    "equityMdd": -0.07741350238384992,
+    "meanMae": -0.1792996927629882,
+    "medianMae": -0.1428362420315602,
+    "meanMfe": 0.23288956559859061,
+    "medianDays": 52,
+    "openRate": 0,
+    "medianMfe": 0.15513495170973624,
+    "meanDays": 106.8,
+    "medianTargetDistance": 0.15513495170973624,
+    "h60": {
+      "n": 35,
+      "excluded": 0,
+      "hits": 20,
+      "hitRate": 0.5714285714285714,
+      "hitCI": {
+        "low": 0.4085712925897337,
+        "high": 0.7201566691832108
+      },
+      "meanMae": -0.14712793626754805,
+      "medianMae": -0.11464369616288184,
+      "meanMfe": 0.17918723556831584,
+      "medianReturn": 0.06442245772976896,
+      "meanReturn": 0.13536486053019395,
+      "risk10": 0.6,
+      "risk20": 0.2571428571428571,
+      "medianHitDays": 20.5
+    },
+    "h120": {
+      "n": 33,
+      "excluded": 2,
+      "hits": 22,
+      "hitRate": 0.6666666666666666,
+      "hitCI": {
+        "low": 0.4960758179994997,
+        "high": 0.8024997053219629
+      },
+      "meanMae": -0.1741428127023199,
+      "medianMae": -0.1428362420315602,
+      "meanMfe": 0.19282143940498658,
+      "medianReturn": 0.03773277955023979,
+      "meanReturn": 0.12119331544008159,
+      "risk10": 0.6666666666666666,
+      "risk20": 0.2727272727272727,
+      "medianHitDays": 28.5
+    },
+    "exposure": {
+      "meanActiveTickerFraction": 0.1549237400530504,
+      "meanInvestedCapitalFraction": 0.14745561751172165,
+      "days": 1508
+    }
+  },
+  "opportunitySummary": {
+    "baseEntries": 54,
+    "eligible": 15,
+    "noSameDayRecovery": 39,
+    "gapTarget": 0,
+    "noNextSession": 0,
+    "actualSameSetupB": 15,
+    "excludedBaseMetrics": {
+      "entries": 39,
+      "closed": 38,
+      "open": 1,
+      "targetRate": 0.9743589743589743,
+      "medianReturn": 0.14429772374189542,
+      "meanReturn": 0.19379098943212478,
+      "cumulative": null,
+      "equityMdd": null,
+      "meanMae": -0.16124212766615953,
+      "medianMae": -0.0993522987264811,
+      "meanMfe": 0.1915685319091377,
+      "medianDays": 34.5,
+      "openRate": 0.02564102564102564,
+      "medianMfe": 0.14497219053051924,
+      "meanDays": 101.76315789473684,
+      "medianTargetDistance": 0.14497219053051924,
+      "h60": {
+        "n": 39,
+        "excluded": 0,
+        "hits": 26,
+        "hitRate": 0.6666666666666666,
+        "hitCI": {
+          "low": 0.5097710432024052,
+          "high": 0.7936723389308484
+        },
+        "meanMae": -0.11915760255145379,
+        "medianMae": -0.0993522987264811,
+        "meanMfe": 0.16071425826338365,
+        "medianReturn": 0.07465716926135868,
+        "meanReturn": 0.10305927617500221,
+        "risk10": 0.48717948717948717,
+        "risk20": 0.20512820512820512,
+        "medianHitDays": 18
+      },
+      "h120": {
+        "n": 38,
+        "excluded": 1,
+        "hits": 26,
+        "hitRate": 0.6842105263157895,
+        "hitCI": {
+          "low": 0.5254394356005149,
+          "high": 0.8091557997633335
+        },
+        "meanMae": -0.13795884178076467,
+        "medianMae": -0.1006529703207546,
+        "meanMfe": 0.16264997931697742,
+        "medianReturn": 0.07050722426876843,
+        "meanReturn": 0.08525507245078354,
+        "risk10": 0.5,
+        "risk20": 0.21052631578947367,
+        "medianHitDays": 18
+      }
+    },
+    "meanEntryPremium": 0.033831006506543124,
+    "medianEntryPremium": 0.023622047244094446,
+    "paired120": {
+      "n": 14,
+      "meanMaeImprovement": -0.016756097379513463,
+      "meanReturnDifference": -0.04431404046776599,
+      "hitDifference": 0
+    }
+  },
+  "periods": [
+    {
+      "label": "2020–2021",
+      "A": {
+        "entries": 20,
+        "closed": 20,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.20262148508616418,
+        "meanReturn": 0.3263335608865883,
+        "cumulative": 0.40997179404910944,
+        "equityMdd": -0.07591654264761205,
+        "meanMae": -0.12652386399913945,
+        "medianMae": -0.06857457178313225,
+        "meanMfe": 0.3276605579460044,
+        "medianDays": 38,
+        "openRate": 0,
+        "medianMfe": 0.20382470818279852,
+        "meanDays": 93.25,
+        "medianTargetDistance": 0.19297791870071535,
+        "h60": {
+          "n": 20,
+          "excluded": 0,
+          "hits": 14,
+          "hitRate": 0.7,
+          "hitCI": {
+            "low": 0.4810232237710206,
+            "high": 0.854524726031006
+          },
+          "meanMae": -0.12388347617296736,
+          "medianMae": -0.06857457178313225,
+          "meanMfe": 0.28489180981333373,
+          "medianReturn": 0.125152986961106,
+          "meanReturn": 0.26300591308853566,
+          "risk10": 0.35,
+          "risk20": 0.2,
+          "medianHitDays": 29
+        },
+        "h120": {
+          "n": 20,
+          "excluded": 0,
+          "hits": 16,
+          "hitRate": 0.8,
+          "hitCI": {
+            "low": 0.5839782779742401,
+            "high": 0.9193436467288
+          },
+          "meanMae": -0.12400991333869194,
+          "medianMae": -0.06857457178313225,
+          "meanMfe": 0.29676517045838297,
+          "medianReturn": 0.17608275927643224,
+          "meanReturn": 0.2676848825862129,
+          "risk10": 0.35,
+          "risk20": 0.2,
+          "medianHitDays": 33.5
+        }
+      },
+      "B": {
+        "entries": 10,
+        "closed": 10,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.2320575606904678,
+        "meanReturn": 0.30042393673170886,
+        "cumulative": 0.16031494667430612,
+        "equityMdd": -0.06674468313877269,
+        "meanMae": -0.20019312898096947,
+        "medianMae": -0.1621527730900002,
+        "meanMfe": 0.30183879488425847,
+        "medianDays": 75,
+        "openRate": 0,
+        "medianMfe": 0.23329023458810694,
+        "meanDays": 161.8,
+        "medianTargetDistance": 0.2156456833060556,
+        "h60": {
+          "n": 10,
+          "excluded": 0,
+          "hits": 4,
+          "hitRate": 0.4,
+          "hitCI": {
+            "low": 0.16817758120350967,
+            "high": 0.6873304525498135
+          },
+          "meanMae": -0.1948901993531294,
+          "medianMae": -0.13687216750399134,
+          "meanMfe": 0.22295230771071192,
+          "medianReturn": 0.13080289964328395,
+          "meanReturn": 0.17075394805396418,
+          "risk10": 0.6,
+          "risk20": 0.3,
+          "medianHitDays": 33.5
+        },
+        "h120": {
+          "n": 10,
+          "excluded": 0,
+          "hits": 6,
+          "hitRate": 0.6,
+          "hitCI": {
+            "low": 0.3126695474501864,
+            "high": 0.8318224187964902
+          },
+          "meanMae": -0.1951370078637677,
+          "medianMae": -0.13687216750399134,
+          "meanMfe": 0.24360343829145165,
+          "medianReturn": 0.21988285473516433,
+          "meanReturn": 0.1846262529060934,
+          "risk10": 0.6,
+          "risk20": 0.3,
+          "medianHitDays": 47.5
+        }
+      }
+    },
+    {
+      "label": "2022",
+      "A": {
+        "entries": 18,
+        "closed": 18,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.16287965206661392,
+        "meanReturn": 0.18769626649279658,
+        "cumulative": -0.037513351963521124,
+        "equityMdd": -0.12434240340817726,
+        "meanMae": -0.24831309293169243,
+        "medianMae": -0.18241393284540375,
+        "meanMfe": 0.18888455690449513,
+        "medianDays": 101.5,
+        "openRate": 0,
+        "medianMfe": 0.16404311344937172,
+        "meanDays": 159.55555555555554,
+        "medianTargetDistance": 0.16308595707953177,
+        "h60": {
+          "n": 18,
+          "excluded": 0,
+          "hits": 8,
+          "hitRate": 0.4444444444444444,
+          "hitCI": {
+            "low": 0.24559231101389126,
+            "high": 0.6628393057174837
+          },
+          "meanMae": -0.16651047089930737,
+          "medianMae": -0.12432923788768602,
+          "meanMfe": 0.13349618288704945,
+          "medianReturn": 0.03452554723087986,
+          "meanReturn": 0.022821170678088816,
+          "risk10": 0.6666666666666666,
+          "risk20": 0.3888888888888889,
+          "medianHitDays": 18
+        },
+        "h120": {
+          "n": 18,
+          "excluded": 0,
+          "hits": 10,
+          "hitRate": 0.5555555555555556,
+          "hitCI": {
+            "low": 0.3371606942825164,
+            "high": 0.7544076889861088
+          },
+          "meanMae": -0.20218222432914848,
+          "medianMae": -0.16073540971920447,
+          "meanMfe": 0.13994303186935814,
+          "medianReturn": 0.02741819055975958,
+          "meanReturn": -0.006879828265001738,
+          "risk10": 0.7222222222222222,
+          "risk20": 0.3888888888888889,
+          "medianHitDays": 23.5
+        }
+      },
+      "B": {
+        "entries": 14,
+        "closed": 14,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.12502708596916767,
+        "meanReturn": 0.24460087518372634,
+        "cumulative": 0.029249992256997315,
+        "equityMdd": -0.07060080209019903,
+        "meanMae": -0.17980352104580768,
+        "medianMae": -0.12085921346199202,
+        "meanMfe": 0.24584609867065346,
+        "medianDays": 40,
+        "openRate": 0,
+        "medianMfe": 0.12615267585007728,
+        "meanDays": 95.35714285714286,
+        "medianTargetDistance": 0.12522586633039878,
+        "h60": {
+          "n": 14,
+          "excluded": 0,
+          "hits": 9,
+          "hitRate": 0.6428571428571429,
+          "hitCI": {
+            "low": 0.3876400468214042,
+            "high": 0.8365550926279727
+          },
+          "meanMae": -0.13539644780039437,
+          "medianMae": -0.10612754110416561,
+          "meanMfe": 0.20096326902154196,
+          "medianReturn": 0.08840322653248878,
+          "meanReturn": 0.15605243412169964,
+          "risk10": 0.5714285714285714,
+          "risk20": 0.2857142857142857,
+          "medianHitDays": 11
+        },
+        "h120": {
+          "n": 14,
+          "excluded": 0,
+          "hits": 10,
+          "hitRate": 0.7142857142857143,
+          "hitCI": {
+            "low": 0.4535045882751561,
+            "high": 0.882788120898909
+          },
+          "meanMae": -0.16619107215621165,
+          "medianMae": -0.12085921346199202,
+          "meanMfe": 0.20403294229231012,
+          "medianReturn": 0.048718064551638074,
+          "meanReturn": 0.11113714115879834,
+          "risk10": 0.6428571428571429,
+          "risk20": 0.2857142857142857,
+          "medianHitDays": 13.5
+        }
+      }
+    },
+    {
+      "label": "2023–2025",
+      "A": {
+        "entries": 16,
+        "closed": 15,
+        "open": 1,
+        "targetRate": 0.9375,
+        "medianReturn": 0.14382779053998407,
+        "meanReturn": 0.16647051818558714,
+        "cumulative": 0.7570467084766213,
+        "equityMdd": -0.09297993734606169,
+        "meanMae": -0.1449554310560473,
+        "medianMae": -0.11385049701074867,
+        "meanMfe": 0.1610182486577285,
+        "medianDays": 33,
+        "openRate": 0.0625,
+        "medianMfe": 0.14123977149557143,
+        "meanDays": 73.8,
+        "medianTargetDistance": 0.14123977149557143,
+        "h60": {
+          "n": 16,
+          "excluded": 0,
+          "hits": 11,
+          "hitRate": 0.6875,
+          "hitCI": {
+            "low": 0.4440393186673406,
+            "high": 0.8583556494803894
+          },
+          "meanMae": -0.10952939451265536,
+          "medianMae": -0.10725722394765935,
+          "meanMfe": 0.13755676570841552,
+          "medianReturn": 0.08772003993995603,
+          "meanReturn": 0.09124349064943685,
+          "risk10": 0.5,
+          "risk20": 0.1875,
+          "medianHitDays": 13
+        },
+        "h120": {
+          "n": 14,
+          "excluded": 2,
+          "hits": 9,
+          "hitRate": 0.6428571428571429,
+          "hitCI": {
+            "low": 0.3876400468214042,
+            "high": 0.8365550926279727
+          },
+          "meanMae": -0.13968950270791622,
+          "medianMae": -0.14385664754868605,
+          "meanMfe": 0.14183939492098077,
+          "medianReturn": 0.06720085162150558,
+          "meanReturn": 0.06775543104933548,
+          "risk10": 0.5714285714285714,
+          "risk20": 0.21428571428571427,
+          "medianHitDays": 13
+        }
+      },
+      "B": {
+        "entries": 11,
+        "closed": 11,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.12252351857707189,
+        "meanReturn": 0.15029114987334796,
+        "cumulative": 0.3355425348525558,
+        "equityMdd": -0.07741350238384992,
+        "meanMae": -0.15966442384123514,
+        "medianMae": -0.15579206339063212,
+        "meanMfe": 0.15371831506535774,
+        "medianDays": 30,
+        "openRate": 0,
+        "medianMfe": 0.12364660363817936,
+        "meanDays": 71.36363636363636,
+        "medianTargetDistance": 0.12364660363817936,
+        "h60": {
+          "n": 11,
+          "excluded": 0,
+          "hits": 7,
+          "hitRate": 0.6363636363636364,
+          "hitCI": {
+            "low": 0.35379677689163724,
+            "high": 0.8483377638586862
+          },
+          "meanMae": -0.11863868242066972,
+          "medianMae": -0.1428362420315602,
+          "meanMfe": 0.1116858546802132,
+          "medianReturn": 0.029749753209217245,
+          "meanReturn": 0.07686332366485005,
+          "risk10": 0.6363636363636364,
+          "risk20": 0.18181818181818182,
+          "medianHitDays": 25
+        },
+        "h120": {
+          "n": 9,
+          "excluded": 2,
+          "hits": 6,
+          "hitRate": 0.6666666666666666,
+          "hitCI": {
+            "low": 0.35419734749908977,
+            "high": 0.879418401317257
+          },
+          "meanMae": -0.16318530337243523,
+          "medianMae": -0.16923076923076918,
+          "meanMfe": 0.11895688059529991,
+          "medianReturn": 0.023013154742841158,
+          "meanReturn": 0.06635521158206463,
+          "risk10": 0.7777777777777778,
+          "risk20": 0.2222222222222222,
+          "medianHitDays": 27
+        }
+      }
+    }
+  ],
+  "byTicker": [
+    {
+      "ticker": "NVDA",
+      "A": {
+        "entries": 3,
+        "closed": 3,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.15849456646767535,
+        "meanReturn": 0.2913842113505156,
+        "cumulative": 1.0507994434054542,
+        "equityMdd": -0.543661572792123,
+        "meanMae": -0.24362626225236692,
+        "medianMae": -0.10195364191502809,
+        "meanMfe": 0.29267624157697925,
+        "medianDays": 38,
+        "openRate": 0,
+        "medianMfe": 0.15965364057119458,
+        "meanDays": 98.66666666666667,
+        "medianTargetDistance": 0.15965364057119458,
+        "h60": {
+          "n": 3,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 0.6666666666666666,
+          "hitCI": {
+            "low": 0.2076549551264879,
+            "high": 0.9385096847238394
+          },
+          "meanMae": -0.19967896539068108,
+          "medianMae": -0.10195364191502809,
+          "meanMfe": 0.26517822905575,
+          "medianReturn": 0.15849456646767535,
+          "meanReturn": 0.13177022246880885,
+          "risk10": 0.6666666666666666,
+          "risk20": 0.3333333333333333,
+          "medianHitDays": 28
+        },
+        "h120": {
+          "n": 3,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 0.6666666666666666,
+          "hitCI": {
+            "low": 0.2076549551264879,
+            "high": 0.9385096847238394
+          },
+          "meanMae": -0.22463484864865876,
+          "medianMae": -0.10195364191502809,
+          "meanMfe": 0.26517822905575,
+          "medianReturn": 0.15849456646767535,
+          "meanReturn": 0.10159850384966929,
+          "risk10": 0.6666666666666666,
+          "risk20": 0.3333333333333333,
+          "medianHitDays": 28
+        }
+      },
+      "B": {
+        "entries": 3,
+        "closed": 3,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.3681692410421167,
+        "meanReturn": 0.35574483863723017,
+        "cumulative": 1.4195529197231456,
+        "equityMdd": -0.42695998366680266,
+        "meanMae": -0.20896649881977125,
+        "medianMae": -0.1294633447156529,
+        "meanMfe": 0.3571012616873923,
+        "medianDays": 37,
+        "openRate": 0,
+        "medianMfe": 0.36953809470999244,
+        "meanDays": 89,
+        "medianTargetDistance": 0.36953809470999244,
+        "h60": {
+          "n": 3,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 0.6666666666666666,
+          "hitCI": {
+            "low": 0.2076549551264879,
+            "high": 0.9385096847238394
+          },
+          "meanMae": -0.14904265127254565,
+          "medianMae": -0.1294633447156529,
+          "meanMfe": 0.26321841077615055,
+          "medianReturn": 0.11979781577530457,
+          "meanReturn": 0.25449591086644757,
+          "risk10": 0.6666666666666666,
+          "risk20": 0.3333333333333333,
+          "medianHitDays": 26.5
+        },
+        "h120": {
+          "n": 3,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 0.6666666666666666,
+          "hitCI": {
+            "low": 0.2076549551264879,
+            "high": 0.9385096847238394
+          },
+          "meanMae": -0.20896649881977125,
+          "medianMae": -0.1294633447156529,
+          "meanMfe": 0.26321841077615055,
+          "medianReturn": 0.11979781577530457,
+          "meanReturn": 0.1551350427071296,
+          "risk10": 0.6666666666666666,
+          "risk20": 0.3333333333333333,
+          "medianHitDays": 26.5
+        }
+      },
+      "counts": {
+        "eligibleSignals": 25,
+        "midpointTouches": 11,
+        "confirmed": 3,
+        "noRecovery": 8,
+        "gapAtOrAboveTarget": 0,
+        "invalidTouchTarget": 0,
+        "pendingAtEnd": 0
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "A": {
+        "entries": 2,
+        "closed": 2,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.09115798507834227,
+        "meanReturn": 0.09115798507834227,
+        "cumulative": 0.1895171747580353,
+        "equityMdd": -0.05319928761669257,
+        "meanMae": -0.0354101743794748,
+        "medianMae": -0.0354101743794748,
+        "meanMfe": 0.09224968891533902,
+        "medianDays": 5.5,
+        "openRate": 0,
+        "medianMfe": 0.09224968891533902,
+        "meanDays": 5.5,
+        "medianTargetDistance": 0.09224968891533902,
+        "h60": {
+          "n": 2,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 1,
+          "hitCI": {
+            "low": 0.34237195288961925,
+            "high": 1
+          },
+          "meanMae": -0.0354101743794748,
+          "medianMae": -0.0354101743794748,
+          "meanMfe": 0.09224968891533902,
+          "medianReturn": 0.09115798507834227,
+          "meanReturn": 0.09115798507834227,
+          "risk10": 0,
+          "risk20": 0,
+          "medianHitDays": 5.5
+        },
+        "h120": {
+          "n": 1,
+          "excluded": 1,
+          "hits": 1,
+          "hitRate": 1,
+          "hitCI": {
+            "low": 0.20654329147389294,
+            "high": 1
+          },
+          "meanMae": -0.0684934734631717,
+          "medianMae": -0.0684934734631717,
+          "meanMfe": 0.12557825036477044,
+          "medianReturn": 0.12445323462227709,
+          "meanReturn": 0.12445323462227709,
+          "risk10": 0,
+          "risk20": 0,
+          "medianHitDays": 9
+        }
+      },
+      "B": {
+        "entries": 1,
+        "closed": 1,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.05133751708216683,
+        "meanReturn": 0.05133751708216683,
+        "cumulative": 0.05133751708216683,
+        "equityMdd": -0.0028584527795100234,
+        "meanMae": -0.0060963618485743165,
+        "medianMae": -0.0060963618485743165,
+        "meanMfe": 0.05238938053097342,
+        "medianDays": 1,
+        "openRate": 0,
+        "medianMfe": 0.05238938053097342,
+        "meanDays": 1,
+        "medianTargetDistance": 0.05238938053097342,
+        "h60": {
+          "n": 1,
+          "excluded": 0,
+          "hits": 1,
+          "hitRate": 1,
+          "hitCI": {
+            "low": 0.20654329147389294,
+            "high": 1
+          },
+          "meanMae": -0.0060963618485743165,
+          "medianMae": -0.0060963618485743165,
+          "meanMfe": 0.05238938053097342,
+          "medianReturn": 0.05133751708216683,
+          "meanReturn": 0.05133751708216683,
+          "risk10": 0,
+          "risk20": 0,
+          "medianHitDays": 1
+        },
+        "h120": {
+          "n": 0,
+          "excluded": 1,
+          "hits": 0,
+          "hitRate": null,
+          "hitCI": {
+            "low": null,
+            "high": null
+          },
+          "meanMae": null,
+          "medianMae": null,
+          "meanMfe": null,
+          "medianReturn": null,
+          "meanReturn": null,
+          "risk10": null,
+          "risk20": null,
+          "medianHitDays": null
+        }
+      },
+      "counts": {
+        "eligibleSignals": 94,
+        "midpointTouches": 4,
+        "confirmed": 1,
+        "noRecovery": 3,
+        "gapAtOrAboveTarget": 0,
+        "invalidTouchTarget": 0,
+        "pendingAtEnd": 0
+      }
+    },
+    {
+      "ticker": "GOOG",
+      "A": {
+        "entries": 3,
+        "closed": 3,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.1985142903780286,
+        "meanReturn": 0.18333687570537838,
+        "cumulative": 0.6556563611276678,
+        "equityMdd": -0.1862200691615129,
+        "meanMae": -0.11644236312218914,
+        "medianMae": -0.12406843707358028,
+        "meanMfe": 0.1845208045455037,
+        "medianDays": 87,
+        "openRate": 0,
+        "medianMfe": 0.19971340422533013,
+        "meanDays": 76,
+        "medianTargetDistance": 0.19971340422533013,
+        "h60": {
+          "n": 3,
+          "excluded": 0,
+          "hits": 1,
+          "hitRate": 0.3333333333333333,
+          "hitCI": {
+            "low": 0.0614903152761605,
+            "high": 0.7923450448735121
+          },
+          "meanMae": -0.11644236312218914,
+          "medianMae": -0.12406843707358028,
+          "meanMfe": 0.1377144181184388,
+          "medianReturn": 0.1258527392999349,
+          "meanReturn": 0.12429890968586703,
+          "risk10": 0.6666666666666666,
+          "risk20": 0.3333333333333333,
+          "medianHitDays": 30
+        },
+        "h120": {
+          "n": 3,
+          "excluded": 0,
+          "hits": 3,
+          "hitRate": 1,
+          "hitCI": {
+            "low": 0.43849391955098227,
+            "high": 1
+          },
+          "meanMae": -0.11644236312218914,
+          "medianMae": -0.12406843707358028,
+          "meanMfe": 0.1845208045455037,
+          "medianReturn": 0.1985142903780286,
+          "meanReturn": 0.18333687570537838,
+          "risk10": 0.6666666666666666,
+          "risk20": 0.3333333333333333,
+          "medianHitDays": 87
+        }
+      },
+      "B": {
+        "entries": 1,
+        "closed": 1,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.2698702892808138,
+        "meanReturn": 0.2698702892808138,
+        "cumulative": 0.269870289280814,
+        "equityMdd": -0.17476706316044321,
+        "meanMae": -0.15910063884510084,
+        "medianMae": -0.15910063884510084,
+        "meanMfe": 0.2711407948228657,
+        "medianDays": 86,
+        "openRate": 0,
+        "medianMfe": 0.2711407948228657,
+        "meanDays": 86,
+        "medianTargetDistance": 0.2711407948228657,
+        "h60": {
+          "n": 1,
+          "excluded": 0,
+          "hits": 0,
+          "hitRate": 0,
+          "hitCI": {
+            "low": 0,
+            "high": 0.7934567085261071
+          },
+          "meanMae": -0.15910063884510084,
+          "medianMae": -0.15910063884510084,
+          "meanMfe": 0.20015929644072017,
+          "medianReturn": 0.19052877941681312,
+          "meanReturn": 0.19052877941681312,
+          "risk10": 1,
+          "risk20": 0,
+          "medianHitDays": null
+        },
+        "h120": {
+          "n": 1,
+          "excluded": 0,
+          "hits": 1,
+          "hitRate": 1,
+          "hitCI": {
+            "low": 0.20654329147389294,
+            "high": 1
+          },
+          "meanMae": -0.15910063884510084,
+          "medianMae": -0.15910063884510084,
+          "meanMfe": 0.2711407948228657,
+          "medianReturn": 0.2698702892808138,
+          "meanReturn": 0.2698702892808138,
+          "risk10": 1,
+          "risk20": 0,
+          "medianHitDays": 86
+        }
+      },
+      "counts": {
+        "eligibleSignals": 139,
+        "midpointTouches": 4,
+        "confirmed": 1,
+        "noRecovery": 3,
+        "gapAtOrAboveTarget": 0,
+        "invalidTouchTarget": 0,
+        "pendingAtEnd": 0
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "A": {
+        "entries": 2,
+        "closed": 2,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.042951401709800274,
+        "meanReturn": 0.042951401709800274,
+        "cumulative": 0.08773788128480997,
+        "equityMdd": -0.29071681454570797,
+        "meanMae": -0.1962135797845419,
+        "medianMae": -0.1962135797845419,
+        "meanMfe": 0.04399487484807907,
+        "medianDays": 148.5,
+        "openRate": 0,
+        "medianMfe": 0.04399487484807907,
+        "meanDays": 148.5,
+        "medianTargetDistance": 0.04301882569959237,
+        "h60": {
+          "n": 2,
+          "excluded": 0,
+          "hits": 1,
+          "hitRate": 0.5,
+          "hitCI": {
+            "low": 0.09452865480086614,
+            "high": 0.9054713451991339
+          },
+          "meanMae": -0.14971201491720648,
+          "medianMae": -0.14971201491720648,
+          "meanMfe": 0.026433891779151564,
+          "medianReturn": -0.04209327673571328,
+          "meanReturn": -0.04209327673571328,
+          "risk10": 0.5,
+          "risk20": 0.5,
+          "medianHitDays": 18
+        },
+        "h120": {
+          "n": 2,
+          "excluded": 0,
+          "hits": 1,
+          "hitRate": 0.5,
+          "hitCI": {
+            "low": 0.09452865480086614,
+            "high": 0.9054713451991339
+          },
+          "meanMae": -0.16132125918231638,
+          "medianMae": -0.16132125918231638,
+          "meanMfe": 0.026433891779151564,
+          "medianReturn": -0.0781270309604622,
+          "meanReturn": -0.0781270309604622,
+          "risk10": 0.5,
+          "risk20": 0.5,
+          "medianHitDays": 18
+        }
+      },
+      "B": {
+        "entries": 1,
+        "closed": 1,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.02045340468679524,
+        "meanReturn": 0.02045340468679524,
+        "cumulative": 0.020453404686795462,
+        "equityMdd": -0.0038922836674901706,
+        "meanMae": -0.009283884063758241,
+        "medianMae": -0.009283884063758241,
+        "meanMfe": 0.02147436857342533,
+        "medianDays": 3,
+        "openRate": 0,
+        "medianMfe": 0.02147436857342533,
+        "meanDays": 3,
+        "medianTargetDistance": 0.02147436857342533,
+        "h60": {
+          "n": 1,
+          "excluded": 0,
+          "hits": 1,
+          "hitRate": 1,
+          "hitCI": {
+            "low": 0.20654329147389294,
+            "high": 1
+          },
+          "meanMae": -0.009283884063758241,
+          "medianMae": -0.009283884063758241,
+          "meanMfe": 0.02147436857342533,
+          "medianReturn": 0.02045340468679524,
+          "meanReturn": 0.02045340468679524,
+          "risk10": 0,
+          "risk20": 0,
+          "medianHitDays": 3
+        },
+        "h120": {
+          "n": 1,
+          "excluded": 0,
+          "hits": 1,
+          "hitRate": 1,
+          "hitCI": {
+            "low": 0.20654329147389294,
+            "high": 1
+          },
+          "meanMae": -0.009283884063758241,
+          "medianMae": -0.009283884063758241,
+          "meanMfe": 0.02147436857342533,
+          "medianReturn": 0.02045340468679524,
+          "meanReturn": 0.02045340468679524,
+          "risk10": 0,
+          "risk20": 0,
+          "medianHitDays": 3
+        }
+      },
+      "counts": {
+        "eligibleSignals": 99,
+        "midpointTouches": 10,
+        "confirmed": 1,
+        "noRecovery": 9,
+        "gapAtOrAboveTarget": 0,
+        "invalidTouchTarget": 0,
+        "pendingAtEnd": 0
+      }
+    },
+    {
+      "ticker": "AMZN",
+      "A": {
+        "entries": 1,
+        "closed": 1,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.5133245826409987,
+        "meanReturn": 0.5133245826409987,
+        "cumulative": 0.5133245826409989,
+        "equityMdd": -0.4348666942947922,
+        "meanMae": -0.20482786569080758,
+        "medianMae": -0.20482786569080758,
+        "meanMfe": 0.5148386642644514,
+        "medianDays": 396,
+        "openRate": 0,
+        "medianMfe": 0.5148386642644514,
+        "meanDays": 396,
+        "medianTargetDistance": 0.5148386642644514,
+        "h60": {
+          "n": 1,
+          "excluded": 0,
+          "hits": 0,
+          "hitRate": 0,
+          "hitCI": {
+            "low": 0,
+            "high": 0.7934567085261071
+          },
+          "meanMae": -0.011185922631108625,
+          "medianMae": -0.011185922631108625,
+          "meanMfe": 0.4312707813545169,
+          "medianReturn": 0.34848068785816944,
+          "meanReturn": 0.34848068785816944,
+          "risk10": 0,
+          "risk20": 0,
+          "medianHitDays": null
+        },
+        "h120": {
+          "n": 1,
+          "excluded": 0,
+          "hits": 0,
+          "hitRate": 0,
+          "hitCI": {
+            "low": 0,
+            "high": 0.7934567085261071
+          },
+          "meanMae": -0.16147081943840902,
+          "medianMae": -0.16147081943840902,
+          "meanMfe": 0.4312707813545169,
+          "medianReturn": -0.039196535143231515,
+          "meanReturn": -0.039196535143231515,
+          "risk10": 1,
+          "risk20": 0,
+          "medianHitDays": null
+        }
+      },
+      "B": {
+        "entries": 1,
+        "closed": 1,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.4950751339547137,
+        "meanReturn": 0.4950751339547137,
+        "cumulative": 0.4950751339547135,
+        "equityMdd": -0.4348666942947922,
+        "meanMae": -0.21441698703879675,
+        "medianMae": -0.21441698703879675,
+        "meanMfe": 0.4965709570001908,
+        "medianDays": 395,
+        "openRate": 0,
+        "medianMfe": 0.4965709570001908,
+        "meanDays": 395,
+        "medianTargetDistance": 0.4965709570001908,
+        "h60": {
+          "n": 1,
+          "excluded": 0,
+          "hits": 0,
+          "hitRate": 0,
+          "hitCI": {
+            "low": 0,
+            "high": 0.7934567085261071
+          },
+          "meanMae": -0.02147015836110966,
+          "medianMae": -0.02147015836110966,
+          "meanMfe": 0.41401083396443017,
+          "medianReturn": 0.2839342492845207,
+          "meanReturn": 0.2839342492845207,
+          "risk10": 0,
+          "risk20": 0,
+          "medianHitDays": null
+        },
+        "h120": {
+          "n": 1,
+          "excluded": 0,
+          "hits": 0,
+          "hitRate": 0,
+          "hitCI": {
+            "low": 0,
+            "high": 0.7934567085261071
+          },
+          "meanMae": -0.1715827910723502,
+          "medianMae": -0.1715827910723502,
+          "meanMfe": 0.41401083396443017,
+          "medianReturn": -0.04644606947747709,
+          "meanReturn": -0.04644606947747709,
+          "risk10": 1,
+          "risk20": 0,
+          "medianHitDays": null
+        }
+      },
+      "counts": {
+        "eligibleSignals": 13,
+        "midpointTouches": 1,
+        "confirmed": 1,
+        "noRecovery": 0,
+        "gapAtOrAboveTarget": 0,
+        "invalidTouchTarget": 0,
+        "pendingAtEnd": 0
+      }
+    },
+    {
+      "ticker": "AVGO",
+      "A": {
+        "entries": 2,
+        "closed": 2,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.18758484134826414,
+        "meanReturn": 0.18758484134826414,
+        "cumulative": 0.4084430759047435,
+        "equityMdd": -0.3614682388740966,
+        "meanMae": -0.2203714277336271,
+        "medianMae": -0.2203714277336271,
+        "meanMfe": 0.18877302027907772,
+        "medianDays": 36.5,
+        "openRate": 0,
+        "medianMfe": 0.18877302027907772,
+        "meanDays": 36.5,
+        "medianTargetDistance": 0.18781203165426819,
+        "h60": {
+          "n": 2,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 1,
+          "hitCI": {
+            "low": 0.34237195288961925,
+            "high": 1
+          },
+          "meanMae": -0.2203714277336271,
+          "medianMae": -0.2203714277336271,
+          "meanMfe": 0.18877302027907772,
+          "medianReturn": 0.18758484134826414,
+          "meanReturn": 0.18758484134826414,
+          "risk10": 0.5,
+          "risk20": 0.5,
+          "medianHitDays": 36.5
+        },
+        "h120": {
+          "n": 2,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 1,
+          "hitCI": {
+            "low": 0.34237195288961925,
+            "high": 1
+          },
+          "meanMae": -0.2203714277336271,
+          "medianMae": -0.2203714277336271,
+          "meanMfe": 0.18877302027907772,
+          "medianReturn": 0.18758484134826414,
+          "meanReturn": 0.18758484134826414,
+          "risk10": 0.5,
+          "risk20": 0.5,
+          "medianHitDays": 36.5
+        }
+      },
+      "B": {
+        "entries": 2,
+        "closed": 2,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.10224357538247053,
+        "meanReturn": 0.10224357538247053,
+        "cumulative": 0.20815646805100085,
+        "equityMdd": -0.33911254550761494,
+        "meanMae": -0.19349839854177064,
+        "medianMae": -0.19349839854177064,
+        "meanMfe": 0.11015159005717245,
+        "medianDays": 29.5,
+        "openRate": 0,
+        "medianMfe": 0.11015159005717245,
+        "meanDays": 29.5,
+        "medianTargetDistance": 0.1024218522102841,
+        "h60": {
+          "n": 2,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 1,
+          "hitCI": {
+            "low": 0.34237195288961925,
+            "high": 1
+          },
+          "meanMae": -0.19349839854177064,
+          "medianMae": -0.19349839854177064,
+          "meanMfe": 0.11015159005717245,
+          "medianReturn": 0.10224357538247053,
+          "meanReturn": 0.10224357538247053,
+          "risk10": 0.5,
+          "risk20": 0.5,
+          "medianHitDays": 29.5
+        },
+        "h120": {
+          "n": 2,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 1,
+          "hitCI": {
+            "low": 0.34237195288961925,
+            "high": 1
+          },
+          "meanMae": -0.19349839854177064,
+          "medianMae": -0.19349839854177064,
+          "meanMfe": 0.11015159005717245,
+          "medianReturn": 0.10224357538247053,
+          "meanReturn": 0.10224357538247053,
+          "risk10": 0.5,
+          "risk20": 0.5,
+          "medianHitDays": 29.5
+        }
+      },
+      "counts": {
+        "eligibleSignals": 43,
+        "midpointTouches": 7,
+        "confirmed": 2,
+        "noRecovery": 5,
+        "gapAtOrAboveTarget": 0,
+        "invalidTouchTarget": 0,
+        "pendingAtEnd": 0
+      }
+    },
+    {
+      "ticker": "META",
+      "A": {
+        "entries": 2,
+        "closed": 2,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.36450163482865006,
+        "meanReturn": 0.36450163482865006,
+        "cumulative": 0.8406438255896813,
+        "equityMdd": -0.6198640386506478,
+        "meanMae": -0.3642642287455638,
+        "medianMae": -0.3642642287455638,
+        "meanMfe": 0.36586681905559204,
+        "medianDays": 179.5,
+        "openRate": 0,
+        "medianMfe": 0.36586681905559204,
+        "meanDays": 179.5,
+        "medianTargetDistance": 0.348964450737982,
+        "h60": {
+          "n": 2,
+          "excluded": 0,
+          "hits": 1,
+          "hitRate": 0.5,
+          "hitCI": {
+            "low": 0.09452865480086614,
+            "high": 0.9054713451991339
+          },
+          "meanMae": -0.15158943114278806,
+          "medianMae": -0.15158943114278806,
+          "meanMfe": 0.23261847503288147,
+          "medianReturn": 0.10476518116503908,
+          "meanReturn": 0.10476518116503908,
+          "risk10": 1,
+          "risk20": 0,
+          "medianHitDays": 37
+        },
+        "h120": {
+          "n": 2,
+          "excluded": 0,
+          "hits": 1,
+          "hitRate": 0.5,
+          "hitCI": {
+            "low": 0.09452865480086614,
+            "high": 0.9054713451991339
+          },
+          "meanMae": -0.19036032799905972,
+          "medianMae": -0.19036032799905972,
+          "meanMfe": 0.23261847503288147,
+          "medianReturn": 0.03423328803264414,
+          "meanReturn": 0.03423328803264414,
+          "risk10": 1,
+          "risk20": 0,
+          "medianHitDays": 37
+        }
+      },
+      "B": {
+        "entries": 2,
+        "closed": 2,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.5561874697570289,
+        "meanReturn": 0.5561874697570289,
+        "cumulative": 1.2777856951534177,
+        "equityMdd": -0.08145942787391824,
+        "meanMae": -0.06499017035084209,
+        "medianMae": -0.06499017035084209,
+        "meanMfe": 0.5577444357097622,
+        "medianDays": 33.5,
+        "openRate": 0,
+        "medianMfe": 0.5577444357097622,
+        "meanDays": 33.5,
+        "medianTargetDistance": 0.5577444357097622,
+        "h60": {
+          "n": 2,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 1,
+          "hitCI": {
+            "low": 0.34237195288961925,
+            "high": 1
+          },
+          "meanMae": -0.06499017035084209,
+          "medianMae": -0.06499017035084209,
+          "meanMfe": 0.5577444357097622,
+          "medianReturn": 0.5561874697570289,
+          "meanReturn": 0.5561874697570289,
+          "risk10": 0.5,
+          "risk20": 0,
+          "medianHitDays": 33.5
+        },
+        "h120": {
+          "n": 2,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 1,
+          "hitCI": {
+            "low": 0.34237195288961925,
+            "high": 1
+          },
+          "meanMae": -0.06499017035084209,
+          "medianMae": -0.06499017035084209,
+          "meanMfe": 0.5577444357097622,
+          "medianReturn": 0.5561874697570289,
+          "meanReturn": 0.5561874697570289,
+          "risk10": 0.5,
+          "risk20": 0,
+          "medianHitDays": 33.5
+        }
+      },
+      "counts": {
+        "eligibleSignals": 147,
+        "midpointTouches": 10,
+        "confirmed": 2,
+        "noRecovery": 8,
+        "gapAtOrAboveTarget": 0,
+        "invalidTouchTarget": 0,
+        "pendingAtEnd": 0
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "A": {
+        "entries": 6,
+        "closed": 6,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.29015595881454914,
+        "meanReturn": 0.4916183005289739,
+        "cumulative": 7.511690797615607,
+        "equityMdd": -0.44524273837627015,
+        "meanMae": -0.1487270585375113,
+        "medianMae": -0.08586877845052815,
+        "meanMfe": 0.4931106650117442,
+        "medianDays": 41,
+        "openRate": 0,
+        "medianMfe": 0.29144676017404336,
+        "meanDays": 52.333333333333336,
+        "medianTargetDistance": 0.2912678405485961,
+        "h60": {
+          "n": 6,
+          "excluded": 0,
+          "hits": 5,
+          "hitRate": 0.8333333333333334,
+          "hitCI": {
+            "low": 0.43649056343635395,
+            "high": 0.9699474141282697
+          },
+          "meanMae": -0.1487270585375113,
+          "medianMae": -0.08586877845052815,
+          "meanMfe": 0.4633239051722131,
+          "medianReturn": 0.20193548809112083,
+          "meanReturn": 0.4471872706698085,
+          "risk10": 0.3333333333333333,
+          "risk20": 0.3333333333333333,
+          "medianHitDays": 34
+        },
+        "h120": {
+          "n": 5,
+          "excluded": 1,
+          "hits": 4,
+          "hitRate": 0.8,
+          "hitCI": {
+            "low": 0.3755282641185388,
+            "high": 0.9637768390302125
+          },
+          "meanMae": -0.17061440572888456,
+          "medianMae": -0.08739672046672997,
+          "meanMfe": 0.5187564281421395,
+          "medianReturn": 0.21415304261559265,
+          "meanReturn": 0.45936949932474763,
+          "risk10": 0.4,
+          "risk20": 0.4,
+          "medianHitDays": 40.5
+        }
+      },
+      "B": {
+        "entries": 3,
+        "closed": 3,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.26013407380527576,
+        "meanReturn": 0.27220290523898255,
+        "cumulative": 1.0349025696750127,
+        "equityMdd": -0.44524273837627026,
+        "meanMae": -0.22816075261099614,
+        "medianMae": -0.18783169067475358,
+        "meanMfe": 0.27347574456388385,
+        "medianDays": 30,
+        "openRate": 0,
+        "medianMfe": 0.26139483826130894,
+        "meanDays": 65.33333333333333,
+        "medianTargetDistance": 0.26139483826130894,
+        "h60": {
+          "n": 3,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 0.6666666666666666,
+          "hitCI": {
+            "low": 0.2076549551264879,
+            "high": 0.9385096847238394
+          },
+          "meanMae": -0.22816075261099614,
+          "medianMae": -0.18783169067475358,
+          "meanMfe": 0.21347198109754584,
+          "medianReturn": 0.18340514133038677,
+          "meanReturn": 0.19457232819699777,
+          "risk10": 0.6666666666666666,
+          "risk20": 0.3333333333333333,
+          "medianHitDays": 29.5
+        },
+        "h120": {
+          "n": 2,
+          "excluded": 1,
+          "hits": 1,
+          "hitRate": 0.5,
+          "hitCI": {
+            "low": 0.09452865480086614,
+            "high": 0.9054713451991339
+          },
+          "meanMae": -0.3044361751639335,
+          "medianMae": -0.3044361751639335,
+          "meanMfe": 0.24954871284688995,
+          "medianReturn": 0.10306551065410458,
+          "meanReturn": 0.10306551065410458,
+          "risk10": 1,
+          "risk20": 0.5,
+          "medianHitDays": 29
+        }
+      },
+      "counts": {
+        "eligibleSignals": 231,
+        "midpointTouches": 9,
+        "confirmed": 3,
+        "noRecovery": 6,
+        "gapAtOrAboveTarget": 0,
+        "invalidTouchTarget": 0,
+        "pendingAtEnd": 0
+      }
+    },
+    {
+      "ticker": "BRK-B",
+      "A": {
+        "entries": 1,
+        "closed": 1,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.1175725342608338,
+        "meanReturn": 0.1175725342608338,
+        "cumulative": 0.11757253426083403,
+        "equityMdd": -0.018181273059767245,
+        "meanMae": -0.023349082518404618,
+        "medianMae": -0.023349082518404618,
+        "meanMfe": 0.1186906658608946,
+        "medianDays": 21,
+        "openRate": 0,
+        "medianMfe": 0.1186906658608946,
+        "meanDays": 21,
+        "medianTargetDistance": 0.1186906658608946,
+        "h60": {
+          "n": 1,
+          "excluded": 0,
+          "hits": 1,
+          "hitRate": 1,
+          "hitCI": {
+            "low": 0.20654329147389294,
+            "high": 1
+          },
+          "meanMae": -0.023349082518404618,
+          "medianMae": -0.023349082518404618,
+          "meanMfe": 0.1186906658608946,
+          "medianReturn": 0.1175725342608338,
+          "meanReturn": 0.1175725342608338,
+          "risk10": 0,
+          "risk20": 0,
+          "medianHitDays": 21
+        },
+        "h120": {
+          "n": 1,
+          "excluded": 0,
+          "hits": 1,
+          "hitRate": 1,
+          "hitCI": {
+            "low": 0.20654329147389294,
+            "high": 1
+          },
+          "meanMae": -0.023349082518404618,
+          "medianMae": -0.023349082518404618,
+          "meanMfe": 0.1186906658608946,
+          "medianReturn": 0.1175725342608338,
+          "meanReturn": 0.1175725342608338,
+          "risk10": 0,
+          "risk20": 0,
+          "medianHitDays": 21
+        }
+      },
+      "B": {
+        "entries": 0,
+        "closed": 0,
+        "open": 0,
+        "targetRate": null,
+        "medianReturn": null,
+        "meanReturn": null,
+        "cumulative": 0,
+        "equityMdd": 0,
+        "meanMae": null,
+        "medianMae": null,
+        "meanMfe": null,
+        "medianDays": null,
+        "openRate": null,
+        "medianMfe": null,
+        "meanDays": null,
+        "medianTargetDistance": null,
+        "h60": {
+          "n": 0,
+          "excluded": 0,
+          "hits": 0,
+          "hitRate": null,
+          "hitCI": {
+            "low": null,
+            "high": null
+          },
+          "meanMae": null,
+          "medianMae": null,
+          "meanMfe": null,
+          "medianReturn": null,
+          "meanReturn": null,
+          "risk10": null,
+          "risk20": null,
+          "medianHitDays": null
+        },
+        "h120": {
+          "n": 0,
+          "excluded": 0,
+          "hits": 0,
+          "hitRate": null,
+          "hitCI": {
+            "low": null,
+            "high": null
+          },
+          "meanMae": null,
+          "medianMae": null,
+          "meanMfe": null,
+          "medianReturn": null,
+          "meanReturn": null,
+          "risk10": null,
+          "risk20": null,
+          "medianHitDays": null
+        }
+      },
+      "counts": {
+        "eligibleSignals": 151,
+        "midpointTouches": 4,
+        "confirmed": 0,
+        "noRecovery": 4,
+        "gapAtOrAboveTarget": 0,
+        "invalidTouchTarget": 0,
+        "pendingAtEnd": 0
+      }
+    },
+    {
+      "ticker": "AMD",
+      "A": {
+        "entries": 4,
+        "closed": 4,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.11857666209807904,
+        "meanReturn": 0.11604064896084076,
+        "cumulative": 0.547362785529466,
+        "equityMdd": -0.5464569482730663,
+        "meanMae": -0.30673634454149146,
+        "medianMae": -0.3483066856289297,
+        "meanMfe": 0.11715724790927567,
+        "medianDays": 115.5,
+        "openRate": 0,
+        "medianMfe": 0.11969579832829202,
+        "meanDays": 138.75,
+        "medianTargetDistance": 0.11613536653847256,
+        "h60": {
+          "n": 4,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 0.5,
+          "hitCI": {
+            "low": 0.15003570882017148,
+            "high": 0.8499642911798285
+          },
+          "meanMae": -0.1831105390923901,
+          "medianMae": -0.22520278764433466,
+          "meanMfe": 0.0723321171673405,
+          "medianReturn": -0.011554648361743747,
+          "meanReturn": -0.039037402281286854,
+          "risk10": 0.75,
+          "risk20": 0.5,
+          "medianHitDays": 26.5
+        },
+        "h120": {
+          "n": 4,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 0.5,
+          "hitCI": {
+            "low": 0.15003570882017148,
+            "high": 0.8499642911798285
+          },
+          "meanMae": -0.268591945996159,
+          "medianMae": -0.27748054818737994,
+          "meanMfe": 0.0723321171673405,
+          "medianReturn": -0.018893965809014035,
+          "meanReturn": -0.07650273669168484,
+          "risk10": 0.75,
+          "risk20": 0.5,
+          "medianHitDays": 26.5
+        }
+      },
+      "B": {
+        "entries": 4,
+        "closed": 4,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.08000305468612401,
+        "meanReturn": 0.10430509091141937,
+        "cumulative": 0.4695210174016142,
+        "equityMdd": -0.5464569482730663,
+        "meanMae": -0.2708207696637338,
+        "medianMae": -0.2706240349094583,
+        "meanMfe": 0.10826715975449769,
+        "medianDays": 83,
+        "openRate": 0,
+        "medianMfe": 0.08342635144187416,
+        "meanDays": 121.5,
+        "medianTargetDistance": 0.08015678849279473,
+        "h60": {
+          "n": 4,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 0.5,
+          "hitCI": {
+            "low": 0.15003570882017148,
+            "high": 0.8499642911798285
+          },
+          "meanMae": -0.17191429637167122,
+          "medianMae": -0.19730141538354423,
+          "meanMfe": 0.053701294812115496,
+          "medianReturn": -0.07128266477336104,
+          "meanReturn": -0.07047681146256937,
+          "risk10": 0.75,
+          "risk20": 0.5,
+          "medianHitDays": 13.5
+        },
+        "h120": {
+          "n": 4,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 0.5,
+          "hitCI": {
+            "low": 0.15003570882017148,
+            "high": 0.8499642911798285
+          },
+          "meanMae": -0.23388574754175934,
+          "medianMae": -0.2673208603584548,
+          "meanMfe": 0.053701294812115496,
+          "medianReturn": -0.012874462321669777,
+          "meanReturn": -0.03014614386104611,
+          "risk10": 0.75,
+          "risk20": 0.5,
+          "medianHitDays": 13.5
+        }
+      },
+      "counts": {
+        "eligibleSignals": 104,
+        "midpointTouches": 29,
+        "confirmed": 4,
+        "noRecovery": 25,
+        "gapAtOrAboveTarget": 0,
+        "invalidTouchTarget": 0,
+        "pendingAtEnd": 0
+      }
+    },
+    {
+      "ticker": "MU",
+      "A": {
+        "entries": 5,
+        "closed": 5,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.08979053677859028,
+        "meanReturn": 0.2502839028637011,
+        "cumulative": 1.7021013457365624,
+        "equityMdd": -0.42932721982188515,
+        "meanMae": -0.11798743211652267,
+        "medianMae": -0.05894800483675933,
+        "meanMfe": 0.25153481222124346,
+        "medianDays": 38,
+        "openRate": 0,
+        "medianMfe": 0.09088087248322108,
+        "meanDays": 84,
+        "medianTargetDistance": 0.09088087248322108,
+        "h60": {
+          "n": 5,
+          "excluded": 0,
+          "hits": 3,
+          "hitRate": 0.6,
+          "hitCI": {
+            "low": 0.23071993220883708,
+            "high": 0.8823817688407467
+          },
+          "meanMae": -0.07327456082939394,
+          "medianMae": -0.05894800483675933,
+          "meanMfe": 0.20235660417673884,
+          "medianReturn": 0.08979053677859028,
+          "meanReturn": 0.16138049876772365,
+          "risk10": 0.4,
+          "risk20": 0,
+          "medianHitDays": 2
+        },
+        "h120": {
+          "n": 5,
+          "excluded": 0,
+          "hits": 3,
+          "hitRate": 0.6,
+          "hitCI": {
+            "low": 0.23071993220883708,
+            "high": 0.8823817688407467
+          },
+          "meanMae": -0.0744230756808791,
+          "medianMae": -0.05894800483675933,
+          "meanMfe": 0.20235660417673884,
+          "medianReturn": 0.07465716926135868,
+          "meanReturn": 0.10194545278909081,
+          "risk10": 0.4,
+          "risk20": 0,
+          "medianHitDays": 2
+        }
+      },
+      "B": {
+        "entries": 2,
+        "closed": 2,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.44309731294852084,
+        "meanReturn": 0.44309731294852084,
+        "cumulative": 0.9797622970015327,
+        "equityMdd": -0.42932721982188526,
+        "meanMae": -0.22654240206368936,
+        "medianMae": -0.22654240206368936,
+        "meanMfe": 0.4445411321710805,
+        "medianDays": 187.5,
+        "openRate": 0,
+        "medianMfe": 0.4445411321710805,
+        "meanDays": 187.5,
+        "medianTargetDistance": 0.4445411321710805,
+        "h60": {
+          "n": 2,
+          "excluded": 0,
+          "hits": 0,
+          "hitRate": 0,
+          "hitCI": {
+            "low": 0,
+            "high": 0.6576280471103807
+          },
+          "meanMae": -0.12086047751066115,
+          "medianMae": -0.12086047751066115,
+          "meanMfe": 0.32812741460498396,
+          "medianReturn": 0.21762887790505425,
+          "meanReturn": 0.21762887790505425,
+          "risk10": 0.5,
+          "risk20": 0.5,
+          "medianHitDays": null
+        },
+        "h120": {
+          "n": 2,
+          "excluded": 0,
+          "hits": 0,
+          "hitRate": 0,
+          "hitCI": {
+            "low": 0,
+            "high": 0.6576280471103807
+          },
+          "meanMae": -0.12357507078970259,
+          "medianMae": -0.12357507078970259,
+          "meanMfe": 0.32812741460498396,
+          "medianReturn": 0.09921178432534145,
+          "meanReturn": 0.09921178432534145,
+          "risk10": 0.5,
+          "risk20": 0.5,
+          "medianHitDays": null
+        }
+      },
+      "counts": {
+        "eligibleSignals": 135,
+        "midpointTouches": 6,
+        "confirmed": 2,
+        "noRecovery": 4,
+        "gapAtOrAboveTarget": 0,
+        "invalidTouchTarget": 0,
+        "pendingAtEnd": 0
+      }
+    },
+    {
+      "ticker": "TSM",
+      "A": {
+        "entries": 4,
+        "closed": 4,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.1348452647203452,
+        "meanReturn": 0.143680280322381,
+        "cumulative": 0.6983171424351007,
+        "equityMdd": -0.4061083743842365,
+        "meanMae": -0.12645335224405682,
+        "medianMae": -0.05052702675872767,
+        "meanMfe": 0.14482453272890655,
+        "medianDays": 97,
+        "openRate": 0,
+        "medianMfe": 0.13598067769155098,
+        "meanDays": 161.75,
+        "medianTargetDistance": 0.13460642507559106,
+        "h60": {
+          "n": 4,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 0.5,
+          "hitCI": {
+            "low": 0.15003570882017148,
+            "high": 0.8499642911798285
+          },
+          "meanMae": -0.08917396297351618,
+          "medianMae": -0.049262655101481645,
+          "meanMfe": 0.08115423011092837,
+          "medianReturn": 0.045085789772285945,
+          "meanReturn": 0.003289586913709258,
+          "risk10": 0.25,
+          "risk20": 0.25,
+          "medianHitDays": 6
+        },
+        "h120": {
+          "n": 4,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 0.5,
+          "hitCI": {
+            "low": 0.15003570882017148,
+            "high": 0.8499642911798285
+          },
+          "meanMae": -0.10540233810760935,
+          "medianMae": -0.05052702675872767,
+          "meanMfe": 0.08115423011092837,
+          "medianReturn": 0.012462761145508594,
+          "meanReturn": -0.044387800496730606,
+          "risk10": 0.25,
+          "risk20": 0.25,
+          "medianHitDays": 6
+        }
+      },
+      "B": {
+        "entries": 3,
+        "closed": 3,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.2089606473359067,
+        "meanReturn": 0.25891392124757323,
+        "cumulative": 0.9410697532615142,
+        "equityMdd": -0.13079829568293266,
+        "meanMae": -0.04732781035766975,
+        "medianMae": -0.049591714797849074,
+        "meanMfe": 0.26017346494066723,
+        "medianDays": 52,
+        "openRate": 0,
+        "medianMfe": 0.2101702127659575,
+        "meanDays": 81,
+        "medianTargetDistance": 0.2101702127659575,
+        "h60": {
+          "n": 3,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 0.6666666666666666,
+          "hitCI": {
+            "low": 0.2076549551264879,
+            "high": 0.9385096847238394
+          },
+          "meanMae": -0.046505115322208725,
+          "medianMae": -0.049591714797849074,
+          "meanMfe": 0.21360608905414238,
+          "medianReturn": 0.07699456386126813,
+          "meanReturn": 0.18283401084816295,
+          "risk10": 0,
+          "risk20": 0,
+          "medianHitDays": 29
+        },
+        "h120": {
+          "n": 3,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 0.6666666666666666,
+          "hitCI": {
+            "low": 0.2076549551264879,
+            "high": 0.9385096847238394
+          },
+          "meanMae": -0.04732781035766975,
+          "medianMae": -0.049591714797849074,
+          "meanMfe": 0.21360608905414238,
+          "medianReturn": 0.07699456386126813,
+          "meanReturn": 0.16540464042699057,
+          "risk10": 0,
+          "risk20": 0,
+          "medianHitDays": 29
+        }
+      },
+      "counts": {
+        "eligibleSignals": 112,
+        "midpointTouches": 7,
+        "confirmed": 3,
+        "noRecovery": 4,
+        "gapAtOrAboveTarget": 0,
+        "invalidTouchTarget": 0,
+        "pendingAtEnd": 0
+      }
+    },
+    {
+      "ticker": "ASML",
+      "A": {
+        "entries": 2,
+        "closed": 2,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.20323006274450195,
+        "meanReturn": 0.20323006274450195,
+        "cumulative": 0.446725306387346,
+        "equityMdd": -0.46536650026793014,
+        "meanMae": -0.35035073694417035,
+        "medianMae": -0.35035073694417035,
+        "meanMfe": 0.2044338947232356,
+        "medianDays": 308,
+        "openRate": 0,
+        "medianMfe": 0.2044338947232356,
+        "meanDays": 308,
+        "medianTargetDistance": 0.19708395570468518,
+        "h60": {
+          "n": 2,
+          "excluded": 0,
+          "hits": 0,
+          "hitRate": 0,
+          "hitCI": {
+            "low": 0,
+            "high": 0.6576280471103807
+          },
+          "meanMae": -0.19483157674195078,
+          "medianMae": -0.19483157674195078,
+          "meanMfe": 0.10803500544498279,
+          "medianReturn": -0.15144093479344123,
+          "meanReturn": -0.15144093479344123,
+          "risk10": 1,
+          "risk20": 0.5,
+          "medianHitDays": null
+        },
+        "h120": {
+          "n": 2,
+          "excluded": 0,
+          "hits": 0,
+          "hitRate": 0,
+          "hitCI": {
+            "low": 0,
+            "high": 0.6576280471103807
+          },
+          "meanMae": -0.26945080404453714,
+          "medianMae": -0.26945080404453714,
+          "meanMfe": 0.10803500544498279,
+          "medianReturn": -0.10106334708611908,
+          "meanReturn": -0.10106334708611908,
+          "risk10": 1,
+          "risk20": 0.5,
+          "medianHitDays": null
+        }
+      },
+      "B": {
+        "entries": 1,
+        "closed": 1,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.2927136345436603,
+        "meanReturn": 0.2927136345436603,
+        "cumulative": 0.2927136345436603,
+        "equityMdd": -0.23374818208728565,
+        "meanMae": -0.19390527679852854,
+        "medianMae": -0.19390527679852854,
+        "meanMfe": 0.294006994858361,
+        "medianDays": 228,
+        "openRate": 0,
+        "medianMfe": 0.294006994858361,
+        "meanDays": 228,
+        "medianTargetDistance": 0.29121499087324243,
+        "h60": {
+          "n": 1,
+          "excluded": 0,
+          "hits": 0,
+          "hitRate": 0,
+          "hitCI": {
+            "low": 0,
+            "high": 0.7934567085261071
+          },
+          "meanMae": -0.10063120933019343,
+          "medianMae": -0.10063120933019343,
+          "meanMfe": 0.08836916688728791,
+          "medianReturn": 0.0443937951321971,
+          "meanReturn": 0.0443937951321971,
+          "risk10": 1,
+          "risk20": 0,
+          "medianHitDays": null
+        },
+        "h120": {
+          "n": 1,
+          "excluded": 0,
+          "hits": 0,
+          "hitRate": 0,
+          "hitCI": {
+            "low": 0,
+            "high": 0.7934567085261071
+          },
+          "meanMae": -0.19390527679852854,
+          "medianMae": -0.19390527679852854,
+          "meanMfe": 0.09356668106511368,
+          "medianReturn": -0.0633613411918198,
+          "meanReturn": -0.0633613411918198,
+          "risk10": 1,
+          "risk20": 0,
+          "medianHitDays": null
+        }
+      },
+      "counts": {
+        "eligibleSignals": 166,
+        "midpointTouches": 13,
+        "confirmed": 1,
+        "noRecovery": 12,
+        "gapAtOrAboveTarget": 0,
+        "invalidTouchTarget": 0,
+        "pendingAtEnd": 0
+      }
+    },
+    {
+      "ticker": "LMT",
+      "A": {
+        "entries": 3,
+        "closed": 2,
+        "open": 1,
+        "targetRate": 0.6666666666666666,
+        "medianReturn": 0.0682850684369074,
+        "meanReturn": 0.0682850684369074,
+        "cumulative": 0.13498043659303094,
+        "equityMdd": -0.31149416710195743,
+        "meanMae": -0.21057578366590812,
+        "medianMae": -0.16986416033276475,
+        "meanMfe": 0.06681205696396504,
+        "medianDays": 246,
+        "openRate": 0.3333333333333333,
+        "medianMfe": 0.06172839506172845,
+        "meanDays": 246,
+        "medianTargetDistance": 0.08402279278893965,
+        "h60": {
+          "n": 3,
+          "excluded": 0,
+          "hits": 1,
+          "hitRate": 0.3333333333333333,
+          "hitCI": {
+            "low": 0.0614903152761605,
+            "high": 0.7923450448735121
+          },
+          "meanMae": -0.1872386091669028,
+          "medianMae": -0.13641975308641974,
+          "meanMfe": 0.04919755808904713,
+          "medianReturn": -0.0015964422085740226,
+          "meanReturn": -0.013485980289461796,
+          "risk10": 1,
+          "risk20": 0.3333333333333333,
+          "medianHitDays": 60
+        },
+        "h120": {
+          "n": 3,
+          "excluded": 0,
+          "hits": 1,
+          "hitRate": 0.3333333333333333,
+          "hitCI": {
+            "low": 0.0614903152761605,
+            "high": 0.7923450448735121
+          },
+          "meanMae": -0.18780102343302077,
+          "medianMae": -0.1381069958847737,
+          "meanMfe": 0.04919755808904713,
+          "medianReturn": -0.05353666158045667,
+          "meanReturn": -0.019219751324412337,
+          "risk10": 1,
+          "risk20": 0.3333333333333333,
+          "medianHitDays": 60
+        }
+      },
+      "B": {
+        "entries": 3,
+        "closed": 3,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.03773277955023979,
+        "meanReturn": 0.06651454905481853,
+        "cumulative": 0.20690045626714837,
+        "equityMdd": -0.2976704174314143,
+        "meanMae": -0.21083263061741456,
+        "medianMae": -0.16520490733489956,
+        "meanMfe": 0.0679608760565135,
+        "medianDays": 70,
+        "openRate": 0,
+        "medianMfe": 0.038771031455742566,
+        "meanDays": 187.33333333333334,
+        "medianTargetDistance": 0.03828534852126708,
+        "h60": {
+          "n": 3,
+          "excluded": 0,
+          "hits": 1,
+          "hitRate": 0.3333333333333333,
+          "hitCI": {
+            "low": 0.0614903152761605,
+            "high": 0.7923450448735121
+          },
+          "meanMae": -0.19397889356007533,
+          "medianMae": -0.1428362420315602,
+          "meanMfe": 0.03609226343260219,
+          "medianReturn": -0.0036332525462666743,
+          "meanReturn": -0.0025532818413140923,
+          "risk10": 1,
+          "risk20": 0.3333333333333333,
+          "medianHitDays": 30
+        },
+        "h120": {
+          "n": 3,
+          "excluded": 0,
+          "hits": 2,
+          "hitRate": 0.6666666666666666,
+          "hitCI": {
+            "low": 0.2076549551264879,
+            "high": 0.9385096847238394
+          },
+          "meanMae": -0.19397889356007533,
+          "medianMae": -0.1428362420315602,
+          "meanMfe": 0.046284899375055234,
+          "medianReturn": 0.00783047357735267,
+          "meanReturn": 0.005388722078808546,
+          "risk10": 1,
+          "risk20": 0.3333333333333333,
+          "medianHitDays": 50
+        }
+      },
+      "counts": {
+        "eligibleSignals": 90,
+        "midpointTouches": 9,
+        "confirmed": 3,
+        "noRecovery": 6,
+        "gapAtOrAboveTarget": 0,
+        "invalidTouchTarget": 0,
+        "pendingAtEnd": 0
+      }
+    },
+    {
+      "ticker": "DNN",
+      "A": {
+        "entries": 12,
+        "closed": 12,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.16607200593480453,
+        "meanReturn": 0.1875527534413539,
+        "cumulative": 6.253474538584325,
+        "equityMdd": -0.48665297741273095,
+        "meanMae": -0.1296878507067626,
+        "medianMae": -0.09059752644935959,
+        "meanMfe": 0.18874090026820853,
+        "medianDays": 21,
+        "openRate": 0,
+        "medianMfe": 0.16723866126840603,
+        "meanDays": 29.083333333333332,
+        "medianTargetDistance": 0.16723866126840603,
+        "h60": {
+          "n": 12,
+          "excluded": 0,
+          "hits": 10,
+          "hitRate": 0.8333333333333334,
+          "hitCI": {
+            "low": 0.5519636426153274,
+            "high": 0.9530358523851776
+          },
+          "meanMae": -0.1296878507067626,
+          "medianMae": -0.09059752644935959,
+          "meanMfe": 0.17348338365290608,
+          "medianReturn": 0.0880105066802972,
+          "meanReturn": 0.14795284854146987,
+          "risk10": 0.4166666666666667,
+          "risk20": 0.16666666666666666,
+          "medianHitDays": 13.5
+        },
+        "h120": {
+          "n": 12,
+          "excluded": 0,
+          "hits": 12,
+          "hitRate": 1,
+          "hitCI": {
+            "low": 0.7574992425007574,
+            "high": 1
+          },
+          "meanMae": -0.1296878507067626,
+          "medianMae": -0.09059752644935959,
+          "meanMfe": 0.18874090026820853,
+          "medianReturn": 0.16607200593480453,
+          "meanReturn": 0.1875527534413539,
+          "risk10": 0.4166666666666667,
+          "risk20": 0.16666666666666666,
+          "medianHitDays": 21
+        }
+      },
+      "B": {
+        "entries": 7,
+        "closed": 7,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.0783928438457171,
+        "meanReturn": 0.13829997760715548,
+        "cumulative": 1.3486355540042942,
+        "equityMdd": -0.4874357692948398,
+        "meanMae": -0.19430701347331455,
+        "medianMae": -0.1393442622950819,
+        "meanMfe": 0.1394388470194687,
+        "medianDays": 28,
+        "openRate": 0,
+        "medianMfe": 0.07947177615571777,
+        "meanDays": 35.42857142857143,
+        "medianTargetDistance": 0.07947177615571777,
+        "h60": {
+          "n": 7,
+          "excluded": 0,
+          "hits": 5,
+          "hitRate": 0.7142857142857143,
+          "hitCI": {
+            "low": 0.35892909014821267,
+            "high": 0.9177828342909844
+          },
+          "meanMae": -0.19430701347331455,
+          "medianMae": -0.1393442622950819,
+          "meanMfe": 0.11425188143031331,
+          "medianReturn": 0.011808198464870134,
+          "meanReturn": 0.0755270903375206,
+          "risk10": 0.7142857142857143,
+          "risk20": 0.2857142857142857,
+          "medianHitDays": 11
+        },
+        "h120": {
+          "n": 7,
+          "excluded": 0,
+          "hits": 7,
+          "hitRate": 1,
+          "hitCI": {
+            "low": 0.6456611570247934,
+            "high": 1
+          },
+          "meanMae": -0.19430701347331455,
+          "medianMae": -0.1393442622950819,
+          "meanMfe": 0.1394388470194687,
+          "medianReturn": 0.0783928438457171,
+          "meanReturn": 0.13829997760715548,
+          "risk10": 0.7142857142857143,
+          "risk20": 0.2857142857142857,
+          "medianHitDays": 28
+        }
+      },
+      "counts": {
+        "eligibleSignals": 323,
+        "midpointTouches": 16,
+        "confirmed": 7,
+        "noRecovery": 9,
+        "gapAtOrAboveTarget": 0,
+        "invalidTouchTarget": 0,
+        "pendingAtEnd": 0
+      }
+    },
+    {
+      "ticker": "O",
+      "A": {
+        "entries": 2,
+        "closed": 2,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.4705666725509904,
+        "meanReturn": 0.4705666725509904,
+        "cumulative": 0.9928725371968008,
+        "equityMdd": -0.2529129589292697,
+        "meanMae": -0.13737843585681198,
+        "medianMae": -0.13737843585681198,
+        "meanMfe": 0.472037974874703,
+        "medianDays": 385,
+        "openRate": 0,
+        "medianMfe": 0.472037974874703,
+        "meanDays": 385,
+        "medianTargetDistance": 0.472037974874703,
+        "h60": {
+          "n": 2,
+          "excluded": 0,
+          "hits": 0,
+          "hitRate": 0,
+          "hitCI": {
+            "low": 0,
+            "high": 0.6576280471103807
+          },
+          "meanMae": -0.13737843585681198,
+          "medianMae": -0.13737843585681198,
+          "meanMfe": 0.3058755343976538,
+          "medianReturn": 0.2172879378214379,
+          "meanReturn": 0.2172879378214379,
+          "risk10": 0.5,
+          "risk20": 0.5,
+          "medianHitDays": null
+        },
+        "h120": {
+          "n": 2,
+          "excluded": 0,
+          "hits": 0,
+          "hitRate": 0,
+          "hitCI": {
+            "low": 0,
+            "high": 0.6576280471103807
+          },
+          "meanMae": -0.13737843585681198,
+          "medianMae": -0.13737843585681198,
+          "meanMfe": 0.3358389500302985,
+          "medianReturn": 0.2597797517163537,
+          "meanReturn": 0.2597797517163537,
+          "risk10": 0.5,
+          "risk20": 0.5,
+          "medianHitDays": null
+        }
+      },
+      "B": {
+        "entries": 1,
+        "closed": 1,
+        "open": 0,
+        "targetRate": 1,
+        "medianReturn": 0.503898723340316,
+        "meanReturn": 0.503898723340316,
+        "cumulative": 0.5038987233403158,
+        "equityMdd": -0.25291295892926957,
+        "meanMae": -0.19332890601153296,
+        "medianMae": -0.19332890601153296,
+        "meanMfe": 0.5054033743891806,
+        "medianDays": 522,
+        "openRate": 0,
+        "medianMfe": 0.5054033743891806,
+        "meanDays": 522,
+        "medianTargetDistance": 0.5054033743891806,
+        "h60": {
+          "n": 1,
+          "excluded": 0,
+          "hits": 0,
+          "hitRate": 0,
+          "hitCI": {
+            "low": 0,
+            "high": 0.7934567085261071
+          },
+          "meanMae": -0.19332890601153296,
+          "medianMae": -0.19332890601153296,
+          "meanMfe": 0.3093687354083998,
+          "medianReturn": 0.2601732361419382,
+          "meanReturn": 0.2601732361419382,
+          "risk10": 1,
+          "risk20": 0,
+          "medianHitDays": null
+        },
+        "h120": {
+          "n": 1,
+          "excluded": 0,
+          "hits": 0,
+          "hitRate": 0,
+          "hitCI": {
+            "low": 0,
+            "high": 0.7934567085261071
+          },
+          "meanMae": -0.19332890601153296,
+          "medianMae": -0.19332890601153296,
+          "meanMfe": 0.31156520950031763,
+          "medianReturn": 0.27214596254179924,
+          "meanReturn": 0.27214596254179924,
+          "risk10": 1,
+          "risk20": 0,
+          "medianHitDays": null
+        }
+      },
+      "counts": {
+        "eligibleSignals": 98,
+        "midpointTouches": 5,
+        "confirmed": 1,
+        "noRecovery": 4,
+        "gapAtOrAboveTarget": 0,
+        "invalidTouchTarget": 0,
+        "pendingAtEnd": 0
+      }
+    }
+  ],
+  "uncertainty": {
+    "method": "paired ticker bootstrap; market-wide time dependence remains",
+    "replicates": 2000,
+    "seed": 20261031,
+    "intervals": {
+      "hit120": {
+        "valid": 2000,
+        "low": -0.12931474313863475,
+        "high": 0.13191066997518613
+      },
+      "mae120": {
+        "valid": 2000,
+        "low": -0.05085139716458332,
+        "high": 0.025127138105261373
+      },
+      "medianReturn120": {
+        "valid": 2000,
+        "low": -0.10144007987943593,
+        "high": 0.0505176603588764
+      }
+    }
+  },
+  "conclusion": "운영 반영 보류. 즉시 진입 54건 → 회복 확인 35건, 120거래일 목표 도달률 67.31% → 66.67%, 평균 MAE -17.26% → -17.93%, 전략 MDD -12.43% → -7.74%입니다. 평균 투자금 비중은 23.60% → 14.75%입니다. 자산MDD 개선에는 노출도 차이가 함께 작용할 수 있어 거래별 위험과 구분해야 합니다. 위험·도달률·기회 손실을 함께 판단해야 하며, 이번 결과로 운영값을 바꾸지 않습니다.",
+  "preservation": {
+    "files": 233,
+    "changed": []
+  },
+  "independentVerification": {
+    "status": "PASS",
+    "independentTradeReplays": 89,
+    "models": 2,
+    "allTickerDailyEquityCurves": "MATCH",
+    "horizonSummaries": 4,
+    "originalFilesPreserved": 233
+  },
+  "capitalExposureIndependentCheck": "PASS",
+  "database": {
+    "id": "phase5_6-2026-10-31T14-03-35-678Z",
+    "storedAt": "2026-10-31T14:04:25.703Z",
+    "insertedRuns": 1,
+    "insertedSections": 11,
+    "preserved": {
+      "backtest_runs": 29,
+      "backtest_sections": 214
+    },
+    "readBack": "PASS",
+    "existingRecordHashes": "UNCHANGED"
+  },
+  "checks": {
+    "typecheck": "PASS",
+    "test": "26 files / 148 tests PASS",
+    "build": "PASS; existing >500KB chunk warning",
+    "browser": "5.6 title, interpretation, method and A/B table values verified with a read-only local fixture"
+  },
+  "operatingSourceChanges": 0,
+  "priorResultChanges": 0,
+  "deployment": "No source push or deployment; new report saved in Supabase. GitHub Desktop workflow retained.",
+  "resultDirectory": "backtest/results/phase5_6-2026-10-31T14-03-35-678Z"
+}

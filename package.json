@@ -7,6 +7,7 @@
   },
   "type": "module",
   "scripts": {
+    "backtest:phase5-6": "node backtest/phase5_6.mjs",
     "backtest:phase5-5": "node backtest/phase5_5.mjs",
     "backtest:execution": "node --env-file=.env backtest/revalidate_execution.mjs",
     "dev": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext dev",

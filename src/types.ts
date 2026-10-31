@@ -71,5 +71,5 @@ export type CompanyQualityAxis = { key:'growth'|'profitability'|'health'|'direct
 export type CompanyQualityEvaluation = {
   score:MetricValue; grade:string; completeness:number; status:'ready'|'insufficient'; summary:string; asOf:string|null; source:'SEC';
   axes:CompanyQualityAxis[];
-  metrics:{revenueYoy:MetricValue;epsYoy:MetricValue;operatingMargin:MetricValue;netMargin:MetricValue;roe:MetricValue;debtToEquity:MetricValue;cashToDebt:MetricValue;freeCashFlow:MetricValue;revenueDirection:string;epsDirection:string;operatingIncomeDirection:string;fcfDirection:string};
+  metrics:{revenueYoy:MetricValue;epsYoy:MetricValue;epsChange?:MetricValue;epsComparison?:string;operatingMargin:MetricValue;netMargin:MetricValue;roe:MetricValue;debtToEquity:MetricValue;cashToDebt:MetricValue;freeCashFlow:MetricValue;revenueDirection:string;epsDirection:string;operatingIncomeDirection:string;fcfDirection:string};
 }

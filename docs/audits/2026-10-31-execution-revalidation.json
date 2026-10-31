@@ -1,0 +1,520 @@
+{
+  "date": "2026-10-31",
+  "run": "execution-parity-2026-10-31T13-17-35-678Z",
+  "title": "5.4차 · 운영 산식·차일 체결 정합성 재검증",
+  "actualEvaluationPeriod": "2020-01-02 / first eligible day per ticker through 2025-12-31",
+  "sourcePriceHashesVerified": 31,
+  "formula": "previous five completed annual MDD arithmetic mean, each >=200 bars",
+  "corrected": {
+    "entries": 54,
+    "closed": 53,
+    "open": 1,
+    "targetRate": 0.9814814814814815,
+    "medianReturn": 0.1672647376655525,
+    "meanReturn": 0.23400493938463973,
+    "cumulative": 1.3844512355656544,
+    "equityMdd": -0.12434240340817715,
+    "meanMae": -0.17258147869722237,
+    "medianMae": -0.11023856592395698,
+    "meanMfe": 0.23202639188378987,
+    "medianDays": 38,
+    "openRate": 0.018518518518518517,
+    "target60": {
+      "n": 54,
+      "hits": 33,
+      "rate": 0.6111111111111112,
+      "lower": 0.47788056581508337,
+      "upper": 0.7295825749002496
+    },
+    "target120": {
+      "n": 54,
+      "hits": 37,
+      "rate": 0.6851851851851852,
+      "lower": 0.5525630440832037,
+      "upper": 0.7932088571090179
+    },
+    "submitted": 1063,
+    "unfilled": 1009,
+    "entryDayTargetTouches": 2
+  },
+  "sameDayDiagnostic": {
+    "entries": 58,
+    "closed": 57,
+    "open": 1,
+    "targetRate": 0.9827586206896551,
+    "medianReturn": 0.13246564149321882,
+    "meanReturn": 0.2295566567696084,
+    "cumulative": 1.770813825252116,
+    "equityMdd": -0.09396293209224371,
+    "meanMae": -0.12616809626262576,
+    "medianMae": -0.07854803856971382,
+    "meanMfe": 0.22821644516446116,
+    "medianDays": 25,
+    "openRate": 0.017241379310344827,
+    "target60": {
+      "n": 58,
+      "hits": 42,
+      "rate": 0.7241379310344828,
+      "lower": 0.5979510037164683,
+      "upper": 0.822477963192538
+    },
+    "target120": {
+      "n": 58,
+      "hits": 46,
+      "rate": 0.7931034482758621,
+      "lower": 0.6723053695067633,
+      "upper": 0.8774863564511679
+    },
+    "submitted": 1629,
+    "unfilled": 1571,
+    "entryDayTargetTouches": 5
+  },
+  "confidence": [
+    {
+      "label": "0-44",
+      "entries": 49,
+      "closed": 48,
+      "open": 1,
+      "targetRate": 0.9795918367346939,
+      "medianReturn": 0.16287965206661392,
+      "meanReturn": 0.2411088596963786,
+      "cumulative": null,
+      "equityMdd": null,
+      "meanMae": -0.17545526459473254,
+      "medianMae": -0.11852348993288586,
+      "meanMfe": 0.23866442218911657,
+      "medianDays": 43,
+      "openRate": 0.02040816326530612,
+      "target60": {
+        "n": 49,
+        "hits": 30,
+        "rate": 0.6122448979591837,
+        "lower": 0.4724574648805242,
+        "upper": 0.735711856260395
+      },
+      "target120": {
+        "n": 49,
+        "hits": 33,
+        "rate": 0.673469387755102,
+        "lower": 0.5337894368740628,
+        "upper": 0.7879267867073578
+      }
+    },
+    {
+      "label": "45-64",
+      "entries": 5,
+      "closed": 5,
+      "open": 0,
+      "targetRate": 1,
+      "medianReturn": 0.20672867979429976,
+      "meanReturn": 0.16580730439194716,
+      "cumulative": null,
+      "equityMdd": null,
+      "meanMae": -0.14441837690162312,
+      "medianMae": -0.06192342836878151,
+      "meanMfe": 0.1669736948915888,
+      "medianDays": 35,
+      "openRate": 0,
+      "target60": {
+        "n": 5,
+        "hits": 3,
+        "rate": 0.6,
+        "lower": 0.23071993220883708,
+        "upper": 0.8823817688407467
+      },
+      "target120": {
+        "n": 5,
+        "hits": 4,
+        "rate": 0.8,
+        "lower": 0.3755282641185388,
+        "upper": 0.9637768390302125
+      }
+    },
+    {
+      "label": "65-79",
+      "entries": 0,
+      "closed": 0,
+      "open": 0,
+      "targetRate": null,
+      "medianReturn": null,
+      "meanReturn": null,
+      "cumulative": null,
+      "equityMdd": null,
+      "meanMae": null,
+      "medianMae": null,
+      "meanMfe": null,
+      "medianDays": null,
+      "openRate": null,
+      "target60": {
+        "n": 0,
+        "hits": 0,
+        "rate": null,
+        "lower": null,
+        "upper": null
+      },
+      "target120": {
+        "n": 0,
+        "hits": 0,
+        "rate": null,
+        "lower": null,
+        "upper": null
+      }
+    },
+    {
+      "label": "80+",
+      "entries": 0,
+      "closed": 0,
+      "open": 0,
+      "targetRate": null,
+      "medianReturn": null,
+      "meanReturn": null,
+      "cumulative": null,
+      "equityMdd": null,
+      "meanMae": null,
+      "medianMae": null,
+      "meanMfe": null,
+      "medianDays": null,
+      "openRate": null,
+      "target60": {
+        "n": 0,
+        "hits": 0,
+        "rate": null,
+        "lower": null,
+        "upper": null
+      },
+      "target120": {
+        "n": 0,
+        "hits": 0,
+        "rate": null,
+        "lower": null,
+        "upper": null
+      }
+    }
+  ],
+  "limitations": [
+    "현재 관심종목의 생존·선택 편향이 있으며 전체시장 일반화가 아니다.",
+    "2015 워밍업 이력 기준 5개 완료연도 조건 때문에 실제 평가는 2020년부터 가능하다. 부족 종목은 기준을 완화하지 않고 제외한다.",
+    "과거 EPS/PER의 시점별 자료가 없어 30/20/15 가격 점수만 검증한다. 기업평가 개선의 매매 성과를 검증한 결과는 아니다.",
+    "배당현금흐름 미포함. 종목별 동일 초기자금·현금대기, 거래당 편도0.05% 비용. 전략 MDD는 일별 종가 equity 기준.",
+    "매수 당일 차익 종료를 인정하지 않으며 목표 도달 봉의 저가는 보수적으로 MAE에 포함한다. 장중 순서는 일봉만으로 확정할 수 없다.",
+    "신호는 하루만 유효하며 미체결 시 다음 날 최신 확정 신호로 다시 판단한다. Fixed 목표는 진입 시점의 최신 확정 신호값이다.",
+    "신뢰도별 목표 도달률은 거래 표본 및 보유기간에 종속된다. 60/120일 고정기간과 Wilson95% 구간을 별도로 제시한다.",
+    "기간별 분석은 시간 분리 참고이며 이미 연구에 사용된 기간이라 완전한 미사용 외부검증은 아니다.",
+    "동일 종목·시장 시점의 거래는 서로 상관될 수 있어 Wilson 구간은 참고용이다. 완결 거래 수익률만으로 장기 미종료 위험을 판단하지 않는다."
+  ],
+  "preservation": {
+    "local": {
+      "preserved": 92,
+      "changed": []
+    },
+    "database": {
+      "id": "execution-parity-2026-10-31T13-17-35-678Z",
+      "storedAt": "2026-10-31T13:26:07.952Z",
+      "insertedRuns": 1,
+      "insertedSections": 8,
+      "preserved": {
+        "backtest_runs": 27,
+        "backtest_sections": 195
+      },
+      "readBack": "PASS",
+      "existingRecordHashes": "UNCHANGED"
+    }
+  },
+  "eps": [
+    {
+      "ticker": "AAPL",
+      "before": 78,
+      "after": 78,
+      "epsBefore": 0.286624203821656,
+      "epsYoY": 0.286624203821656,
+      "epsChange": 0.286624203821656,
+      "state": "이익 증가",
+      "saved": true
+    },
+    {
+      "ticker": "AFRM",
+      "before": 87,
+      "after": 87,
+      "epsBefore": 20.04545454545455,
+      "epsYoY": 20.04545454545455,
+      "epsChange": 20.045454545454554,
+      "state": "이익 증가",
+      "saved": true
+    },
+    {
+      "ticker": "AMD",
+      "before": 79,
+      "after": 79,
+      "epsBefore": 1.5555555555555554,
+      "epsYoY": 1.5555555555555554,
+      "epsChange": 1.5555555555555551,
+      "state": "이익 증가",
+      "saved": true
+    },
+    {
+      "ticker": "AMZN",
+      "before": 71,
+      "after": 71,
+      "epsBefore": 2.422619047619048,
+      "epsYoY": 2.422619047619048,
+      "epsChange": 2.422619047619048,
+      "state": "이익 증가",
+      "saved": true
+    },
+    {
+      "ticker": "ASML",
+      "status": "NO_FINANCIAL_QUARTERS"
+    },
+    {
+      "ticker": "AVGO",
+      "before": 93,
+      "after": 93,
+      "epsBefore": 0.8543689320388348,
+      "epsYoY": 0.8543689320388348,
+      "epsChange": 0.8543689320388348,
+      "state": "이익 증가",
+      "saved": true
+    },
+    {
+      "ticker": "BRK-B",
+      "before": 64,
+      "after": 64,
+      "epsBefore": null,
+      "epsYoY": null,
+      "epsChange": null,
+      "state": "데이터 부족",
+      "saved": true
+    },
+    {
+      "ticker": "DNN",
+      "status": "NO_FINANCIAL_QUARTERS"
+    },
+    {
+      "ticker": "GOOG",
+      "before": 79,
+      "after": 79,
+      "epsBefore": 2.9437229437229435,
+      "epsYoY": 2.9437229437229435,
+      "epsChange": 2.943722943722943,
+      "state": "이익 증가",
+      "saved": true
+    },
+    {
+      "ticker": "IONQ",
+      "before": 49,
+      "after": 32,
+      "epsBefore": 6.257142857142858,
+      "epsYoY": null,
+      "epsChange": -6.257142857142857,
+      "state": "적자 확대",
+      "saved": true
+    },
+    {
+      "ticker": "JOBY",
+      "before": 36,
+      "after": 51,
+      "epsBefore": -0.3902439024390244,
+      "epsYoY": null,
+      "epsChange": 0.39024390243902435,
+      "state": "적자 축소",
+      "saved": true
+    },
+    {
+      "ticker": "LAES",
+      "status": "NO_FINANCIAL_QUARTERS"
+    },
+    {
+      "ticker": "LMT",
+      "before": 59,
+      "after": 59,
+      "epsBefore": 4.438356164383562,
+      "epsYoY": 4.438356164383562,
+      "epsChange": 4.438356164383562,
+      "state": "이익 증가",
+      "saved": true
+    },
+    {
+      "ticker": "META",
+      "before": 65,
+      "after": 65,
+      "epsBefore": -0.134453781512605,
+      "epsYoY": -0.134453781512605,
+      "epsChange": -0.13445378151260504,
+      "state": "이익 감소",
+      "saved": true
+    },
+    {
+      "ticker": "MSFT",
+      "before": 85,
+      "after": 85,
+      "epsBefore": 0.31506849315068397,
+      "epsYoY": 0.31506849315068397,
+      "epsChange": 0.31506849315068386,
+      "state": "이익 증가",
+      "saved": true
+    },
+    {
+      "ticker": "MU",
+      "before": 100,
+      "after": 100,
+      "epsBefore": 13.68452380952381,
+      "epsYoY": 13.68452380952381,
+      "epsChange": 13.684523809523812,
+      "state": "이익 증가",
+      "saved": true
+    },
+    {
+      "ticker": "NVDA",
+      "before": 96,
+      "after": 96,
+      "epsBefore": 1.2777777777777777,
+      "epsYoY": 1.2777777777777777,
+      "epsChange": 1.2777777777777777,
+      "state": "이익 증가",
+      "saved": true
+    },
+    {
+      "ticker": "O",
+      "before": 68,
+      "after": 68,
+      "epsBefore": 0.6818181818181819,
+      "epsYoY": 0.6818181818181819,
+      "epsChange": 0.6818181818181818,
+      "state": "이익 증가",
+      "saved": true
+    },
+    {
+      "ticker": "OKLO",
+      "before": 43,
+      "after": 24,
+      "epsBefore": 0.5555555555555558,
+      "epsYoY": null,
+      "epsChange": -0.5555555555555558,
+      "state": "적자 확대",
+      "saved": true
+    },
+    {
+      "ticker": "ONDS",
+      "before": 43,
+      "after": 25,
+      "epsBefore": 1.375,
+      "epsYoY": null,
+      "epsChange": -1.375,
+      "state": "적자 확대",
+      "saved": true
+    },
+    {
+      "ticker": "PLTR",
+      "before": 100,
+      "after": 100,
+      "epsBefore": 2.1538461538461537,
+      "epsYoY": 2.1538461538461537,
+      "epsChange": 2.1538461538461537,
+      "state": "이익 증가",
+      "saved": true
+    },
+    {
+      "ticker": "QBTS",
+      "before": 27,
+      "after": 42,
+      "epsBefore": -0.7636363636363637,
+      "epsYoY": null,
+      "epsChange": 0.7636363636363637,
+      "state": "적자 축소",
+      "saved": true
+    },
+    {
+      "ticker": "QUBT",
+      "before": 29,
+      "after": 46,
+      "epsBefore": -0.8076923076923077,
+      "epsYoY": null,
+      "epsChange": 0.8076923076923077,
+      "state": "적자 축소",
+      "saved": true
+    },
+    {
+      "ticker": "RCAT",
+      "before": 45,
+      "after": 29,
+      "epsBefore": 0.7333333333333334,
+      "epsYoY": null,
+      "epsChange": -0.7333333333333335,
+      "state": "적자 확대",
+      "saved": true
+    },
+    {
+      "ticker": "RGTI",
+      "before": null,
+      "after": null,
+      "epsBefore": 0.23076923076923084,
+      "epsYoY": null,
+      "epsChange": -0.23076923076923075,
+      "state": "적자 확대",
+      "saved": true
+    },
+    {
+      "ticker": "RKLB",
+      "before": 39,
+      "after": 54,
+      "epsBefore": -0.3846153846153846,
+      "epsYoY": null,
+      "epsChange": 0.38461538461538464,
+      "state": "적자 축소",
+      "saved": true
+    },
+    {
+      "ticker": "RZLV",
+      "status": "NO_FINANCIAL_QUARTERS"
+    },
+    {
+      "ticker": "SMR",
+      "before": 17,
+      "after": 17,
+      "epsBefore": 0,
+      "epsYoY": null,
+      "epsChange": 0,
+      "state": "적자 유지",
+      "saved": true
+    },
+    {
+      "ticker": "TSLA",
+      "before": 29,
+      "after": 29,
+      "epsBefore": -0.030303030303030276,
+      "epsYoY": -0.030303030303030276,
+      "epsChange": -0.030303030303030328,
+      "state": "이익 감소",
+      "saved": true
+    },
+    {
+      "ticker": "TSM",
+      "status": "NO_FINANCIAL_QUARTERS"
+    },
+    {
+      "ticker": "UMAC",
+      "before": 28,
+      "after": 45,
+      "epsBefore": null,
+      "epsYoY": null,
+      "epsChange": 0.5,
+      "state": "적자 축소",
+      "saved": true
+    },
+    {
+      "ticker": "SPCX",
+      "status": "NO_FINANCIAL_QUARTERS"
+    }
+  ],
+  "validation": {
+    "typecheck": "PASS",
+    "tests": "24 files / 136 tests PASS",
+    "buildVercel": "PASS, existing >500kB bundle warning",
+    "browser": "Local read-only real-data fixture: IONQ 32 and loss-widening -625.71%, new 5.4 report visible"
+  },
+  "productionDeployment": "Pending GitHub Desktop push; no direct production deployment",
+  "resultFiles": {
+    "summary": "backtest/results/execution-parity-2026-10-31T13-17-35-678Z/summary.json",
+    "full": "backtest/results/execution-parity-2026-10-31T13-17-35-678Z/full.json"
+  }
+}

@@ -2,7 +2,7 @@ import { representativeMdd, priceAnalysisIssue, mddDataNotice } from './represen
 import type { HistoricalPrice, MetricValue, StockSnapshot } from '../types'
 import { opportunityScore } from './fundamentalsAnalysis'
 import { ANALYSIS_THRESHOLDS as T } from './analysisConstants'
-import { calculateMovingAverageSeries, normalizeHistoricalPrices } from './metricsCalculator'
+import { calculateMetrics, calculateMovingAverageSeries, normalizeHistoricalPrices } from './metricsCalculator'
 
 export type MaKey='ma20'|'ma60'|'ma120'|'ma200'
 export type MaDirection='상승 중'|'횡보'|'하락 중'|'데이터 부족'
@@ -117,15 +117,15 @@ function scoreZone(zone:PriceZone,allReasons:ZoneReason[],points:HistoricalPrice
   return{...zone,confidence,confidenceLabel:confidenceLabel(confidence),confidenceCompleteness:available,reaction,volumeProfilePrice:profileOverlap?profile:null,maCluster}
 }
 
-export function calculatePriceZones(stock:StockSnapshot,asOf?:string){
+export function calculatePriceZones(stock:StockSnapshot,asOf?:string,referenceDate=asOf){
   if(!valid(stock.price)||priceAnalysisIssue(stock))return{buyZone:null,sellZone:null}
   const points=normalizeHistoricalPrices(stock.priceHistory).filter(point=>!asOf||point.date<=asOf);if(!points.length)return{buyZone:null,sellZone:null}
-  const historical=Boolean(asOf),series=calculateMovingAverageSeries(points),lastSeries=series.at(-1),price=historical?priceOf(points.at(-1)!):stock.price,latestDate=points.at(-1)?.date??null,atr=averageTrueRange(points),tolerance=clusterTolerance(atr,price),method:PriceZone['method']=atr?'ATR':'현재가 비율'
+  const historical=Boolean(asOf),historicalMetrics=historical?calculateMetrics(points,priceOf(points.at(-1)!),Number(asOf!.slice(0,4)),stock.historyComplete):null,price=historical?priceOf(points.at(-1)!):stock.price,latestDate=points.at(-1)?.date??null,atr=averageTrueRange(points),tolerance=clusterTolerance(atr,price),method:PriceZone['method']=atr?'ATR':'현재가 비율'
   const recent=points.slice(-60),swingLow=recent.length?Math.min(...recent.map(point=>point.low??priceOf(point))):null,swingHigh=recent.length?Math.max(...recent.map(point=>point.high??priceOf(point))):null
-  const trailing=points.slice(-252),derivedHigh=Math.max(...trailing.map(point=>point.high??priceOf(point))),derivedLow=Math.min(...trailing.map(point=>point.low??priceOf(point))),high52=historical?derivedHigh:stock.high52,low52=historical?derivedLow:stock.low52,ath=historical?Math.max(...points.map(priceOf)):stock.ath
-  const mddMean=representativeMdd(stock,asOf).value,mddPrice=valid(high52)&&mddMean!==null?high52*(1-mddMean):null
+  const high52=historicalMetrics?historicalMetrics.high52:stock.high52,low52=historicalMetrics?historicalMetrics.low52:stock.low52,ath=historicalMetrics?historicalMetrics.ath:stock.ath
+  const mddMean=representativeMdd(stock,referenceDate).value,mddPrice=valid(high52)&&mddMean!==null?high52*(1-mddMean):null
   const reason=(name:string,value:MetricValue,source='앱 계산'):ZoneReason[]=>valid(value)?[{name,price:value,date:latestDate,source}]:[]
-  const mas={ma60:historical?lastSeries?.ma60??null:stock.ma60,ma120:historical?lastSeries?.ma120??null:stock.ma120,ma200:historical?lastSeries?.ma200??null:stock.ma200},duplicateTolerance=Math.max(T.duplicateEventPercent,Math.min(.01,atr?atr/price*T.duplicateEventAtrMultiplier:0))
+  const mas={ma60:historicalMetrics?historicalMetrics.ma60:stock.ma60,ma120:historicalMetrics?historicalMetrics.ma120:stock.ma120,ma200:historicalMetrics?historicalMetrics.ma200:stock.ma200},duplicateTolerance=Math.max(T.duplicateEventPercent,Math.min(.01,atr?atr/price*T.duplicateEventAtrMultiplier:0))
   // MA60/120/200은 현재가 이하일 때만 매수 후보로 사용한다. 현재가 위 MA는 차익관리 후보 전용이다.
   const buyReasons=[...reason('최근 스윙 저점',swingLow),...reason('52주 저점',low52),...reason('MDD 기준가격',mddPrice),...reason('MA60',valid(mas.ma60)&&mas.ma60<=price?mas.ma60:null),...reason('MA120',valid(mas.ma120)&&mas.ma120<=price?mas.ma120:null),...reason('MA200',valid(mas.ma200)&&mas.ma200<=price?mas.ma200:null)]
   const sellReasons=[...reason('최근 스윙 고점',swingHigh),...reason('52주 고점',high52),...reason('ATH',ath),...reason('MA60',valid(mas.ma60)&&mas.ma60>price?mas.ma60:null),...reason('MA120',valid(mas.ma120)&&mas.ma120>price?mas.ma120:null),...reason('MA200',valid(mas.ma200)&&mas.ma200>price?mas.ma200:null)]

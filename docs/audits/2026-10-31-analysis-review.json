@@ -1,0 +1,161 @@
+{
+  "auditedAt": "2026-10-31",
+  "source": "Actual Supabase snapshots, TOSS adjusted candles, local code, saved phase4_7 results",
+  "mdd": {
+    "formula": "Arithmetic mean of close-based annual drawdown magnitudes from exactly the previous five completed years",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "minimumAnnualBars": 200,
+    "ready": 21,
+    "partial": 10,
+    "unsupported": [
+      "SPCX"
+    ],
+    "savedPhase4_7": [
+      {
+        "formula": "medianCurrent",
+        "zones": 12064,
+        "buyMeanWidth": 0.02096901550705531,
+        "buyMedianWidth": 0.018287243252995078,
+        "overlapRate": 8.289124668435013e-05,
+        "buyAboveCurrentRate": 0.02437002652519894,
+        "trimApplied": 1732,
+        "mddCandidateIncluded": 5767,
+        "mddCandidateIncludedRate": 0.4780338196286472,
+        "mddOutlier": 291,
+        "mddOutlierRate": 0.024121352785145888,
+        "mddMean": 0.23162904027280146,
+        "mddMedian": 0.1971322413522425,
+        "mddStd": 0.08806385290424744,
+        "entries": 32,
+        "closed": 29,
+        "targetRate": 0.90625,
+        "medianReturn": 0.22314005041612206,
+        "meanReturn": 0.31745490564568163,
+        "cumulative": 2.194120428956077,
+        "equityMdd": -0.4325405437242631,
+        "meanMae": -0.1861570908391622,
+        "medianMae": -0.13445609748500625,
+        "meanMfe": 0.3218793234252059,
+        "medianMfe": 0.2354988340880525,
+        "medianDays": 88,
+        "openRate": 0.09375
+      },
+      {
+        "formula": "mean",
+        "zones": 12064,
+        "buyMeanWidth": 0.018537184623804298,
+        "buyMedianWidth": 0.014916989085885086,
+        "overlapRate": 0.000663129973474801,
+        "buyAboveCurrentRate": 0.011936339522546418,
+        "trimApplied": 1641,
+        "mddCandidateIncluded": 4059,
+        "mddCandidateIncludedRate": 0.3364555702917772,
+        "mddOutlier": 250,
+        "mddOutlierRate": 0.020722811671087533,
+        "mddMean": 0.26972862243104695,
+        "mddMedian": 0.24654699276706604,
+        "mddStd": 0.09030355021047178,
+        "entries": 26,
+        "closed": 25,
+        "targetRate": 0.9615384615384616,
+        "medianReturn": 0.32271882601865,
+        "meanReturn": 0.3826608126180561,
+        "cumulative": 2.05673565566791,
+        "equityMdd": -0.3782625538637895,
+        "meanMae": -0.163377021960732,
+        "medianMae": -0.054226388861506936,
+        "meanMfe": 0.40171041324331885,
+        "medianMfe": 0.3184316645777875,
+        "medianDays": 54,
+        "openRate": 0.038461538461538464
+      }
+    ],
+    "assessment": "Saved Mean results favor median return, target rate and risk metrics, but fewer trades and lower cumulative return. A/B also changes current-year inclusion. Fill timing and engine differences prevent a conclusive claim of live superiority."
+  },
+  "fixes": [
+    "Persisted31 annual metadata summaries;21 complete references",
+    "Unified MDD score, synthetic candidate and proximity references",
+    "Completed-year display now uses acquired annual MDD",
+    "Zero-width zones render a point and one reference price",
+    "SPCX score/zones disabled with explicit last stored date",
+    "Daily incremental collector merges yearly summaries without downloading full history again"
+  ],
+  "unchanged": [
+    "Historical OHLCV",
+    "Backtest results",
+    "Holding Fixed snapshots",
+    "Score weights",
+    "ATR/TRIM",
+    "Company quality formula"
+  ],
+  "findings": [
+    {
+      "priority": "P1",
+      "component": "Company EPS YoY",
+      "status": "Found; scoring not changed in this task",
+      "evidence": "latest/prior-1 reverses improvement when prior EPS is negative. Stored IONQ -0.70 to -5.08 yields +625.71%; UMAC -0.32 to -0.16 yields -50%.",
+      "source": "src/services/companyQualityAnalysis.ts:yoy,growthScore",
+      "next": "Separate loss narrowing/widening and profit/loss transitions; validate source units before recalculating company evaluations."
+    },
+    {
+      "priority": "P1",
+      "component": "Backtest entry timing and fills",
+      "status": "Found; old runners/results unchanged",
+      "evidence": "phase4_4 and phase5_0 include same-day close/high/low when calculating signals, then enter on same-day zone contact. The signal can require prices not known at fill time. Zone contact also does not prove the midpoint traded inside the bar.",
+      "source": "backtest/phase4_4.mjs:simulate; backtest/phase5_0.mjs:simulate",
+      "next": "Use completed t-day signals and t+1 or later fills; verify midpoint availability and gap execution. Do not treat saved performance as verified live performance."
+    },
+    {
+      "priority": "P1",
+      "component": "Production/backtest zone parity",
+      "status": "MDD reference now aligned; other differences remain",
+      "evidence": "Production midpoint=(low+high)/2; phase4_4 and phase5_0 mid=median(candidate prices). Production creates a fallback band for a single candidate, backtest uses low=high. Tie-breaking differs due to candidate order. Production 52-week window is calendar-based, backtest uses252 bars.",
+      "next": "Reuse a common zone engine in future validation; do not claim the entire strategy is identical after the MDD fix."
+    },
+    {
+      "priority": "P2",
+      "component": "Opportunity score comparability",
+      "status": "Weights unchanged; missing MDD notice added",
+      "evidence": "No current stock has the required three completed EPS/PER snapshot quarters. 21 stocks normalize price components from65 to100;10 normalize the remaining35 to100 without MDD. SPCX is suppressed. Relative drawdown depends on the peer universe.",
+      "next": "Always show input coverage and separate partial scores from backtested score70 evidence; this is not a buy probability."
+    },
+    {
+      "priority": "P2",
+      "component": "Company quality coverage and industry fit",
+      "status": "Found; scoring unchanged",
+      "evidence": "Common margin/ROE targets and QoQ trends applied across industries.25/32 have scores;7 do not. BRK-B financial asOf2026-03-31, coverage52%. Stored BRK-B EPS59657.3 and PER0.01 require class/unit validation, not an assumed correction.",
+      "next": "Prioritize source freshness, units, negative-EPS handling and data completeness before adjusting industry weights."
+    },
+    {
+      "priority": "P2",
+      "component": "Zone confidence interpretation",
+      "status": "Review finding",
+      "evidence": "Confidence is an internal weighted indicator, not calibrated success probability. Reaction counts test a current zone against past bars, not an independent forward backtest. Midpoint profit space excludes fees and target probability.",
+      "next": "Use zones as reference price structure rather than executable buy/sell instructions."
+    }
+  ],
+  "structure": {
+    "analyzable": 31,
+    "overlapCount": 0,
+    "zeroWidthBuy": 11,
+    "zeroWidthSell": 5
+  },
+  "verification": {
+    "fullYearSummaryVsLocalRecomputeMismatches": 0,
+    "typecheck": "PASS",
+    "tests": "127 passed",
+    "buildVercel": "PASS; large chunk warning remains",
+    "browser": "Local actual-data fixture: completed MDD, AAPL single-price dot, SPCX analysis suppression checked; zero console errors. Responsive layout checked.",
+    "deployment": "GitHub Desktop push pending"
+  },
+  "references": [
+    "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+    "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-47"
+  ]
+}

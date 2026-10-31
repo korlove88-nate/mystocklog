@@ -47,13 +47,13 @@ describe('metricsCalculator', () => {
   })
 
   it('classifies MDD proximity from the median of annual MDD values',()=>{
-    expect(calculateMddProximity(-.18,[-.2,-.25,-.3])).toEqual({ratio:.72,level:'interest'})
-    expect(calculateMddProximity(-.225,[-.2,-.25,-.3])?.level).toBe('near')
-    expect(calculateMddProximity(-.25,[-.2,-.25,-.3])?.level).toBe('mdd')
-    expect(calculateMddProximity(-.1,[-.2,-.25,-.3])?.level).toBe('normal')
-    expect(calculateMddProximity(-.18,[-.2,null,-.3])).toBeNull()
+    expect(calculateMddProximity(-.18,.25)).toEqual({ratio:.72,level:'interest'})
+    expect(calculateMddProximity(-.225,.25)?.level).toBe('near')
+    expect(calculateMddProximity(-.25,.25)?.level).toBe('mdd')
+    expect(calculateMddProximity(-.1,.25)?.level).toBe('normal')
+    expect(calculateMddProximity(-.18,null)).toBeNull()
   })
-  it('uses the median of five annual MDD values',()=>{expect(calculateMddProximity(-.2,[-.1,-.15,-.2,-.25,-.3])?.ratio).toBeCloseTo(1)})
+  it('uses the supplied completed-year mean without recalculating a median',()=>{expect(calculateMddProximity(-.2,.2)?.ratio).toBeCloseTo(1)})
 
   it('classifies price stability using recent lows, MA20 and MA60 only',()=>{
     const falling=series([...Array.from({length:20},(_,index)=>120-index),...Array.from({length:5},(_,index)=>95-index)])

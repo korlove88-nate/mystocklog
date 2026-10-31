@@ -1,3 +1,4 @@
+import { representativeMdd, priceAnalysisIssue } from './representativeMdd'
 import type { FundamentalHistoryPoint, MetricValue, PriceStability, StockSnapshot } from '../types'
 
 export type EpsDirection='상승'|'보합'|'하락'
@@ -19,9 +20,9 @@ export function analyzeQuarterlyFundamentals(points:FundamentalHistoryPoint[],cu
 const clamp=(value:number,min=0,max=1)=>Math.max(min,Math.min(max,value))
 export function opportunityScore(stock:StockSnapshot,peers:StockSnapshot[],analysis=analyzeQuarterlyFundamentals(stock.fundamentalsHistory??[],stock.pe)){
   const items:{key:string;label:string;score:number|null;max:number;status:string}[]=[]
-  const mddValues=Object.values(stock.mdd).filter((value):value is number=>typeof value==='number'),reference=mddValues.length?[...mddValues].sort((a,b)=>Math.abs(a)-Math.abs(b))[Math.floor(mddValues.length/2)]:null,mddRatio=typeof stock.drawdown52==='number'&&reference?Math.abs(stock.drawdown52)/Math.abs(reference):null
-  items.push({key:'mdd',label:'가격 위치',score:mddRatio===null?null:30*clamp(mddRatio),max:30,status:mddRatio===null?'데이터 없음':mddRatio>=.8?'MDD 근접':mddRatio>=.5?'MDD 관찰':'MDD 여유'})
-  const ranked=peers.filter(peer=>typeof peer.drawdown52==='number').sort((a,b)=>a.drawdown52!-b.drawdown52!),rank=ranked.findIndex(peer=>peer.ticker===stock.ticker),relative=rank<0?null:ranked.length===1?20:20*(ranked.length-1-rank)/(ranked.length-1)
+  const reference=representativeMdd(stock).value,mddRatio=typeof stock.drawdown52==='number'&&reference?Math.abs(stock.drawdown52)/reference:null
+  items.push({key:'mdd',label:'가격 위치',score:mddRatio===null?null:30*clamp(mddRatio),max:30,status:mddRatio===null?'완료연도 MDD 부족':mddRatio>=.8?'MDD 근접':mddRatio>=.5?'MDD 관찰':'MDD 여유'})
+  const ranked=peers.filter(peer=>!priceAnalysisIssue(peer)&&typeof peer.drawdown52==='number').sort((a,b)=>a.drawdown52!-b.drawdown52!),rank=ranked.findIndex(peer=>peer.ticker===stock.ticker),relative=rank<0?null:ranked.length===1?20:20*(ranked.length-1-rank)/(ranked.length-1)
   items.push({key:'relative',label:'상대 낙폭',score:relative,max:20,status:rank<0?'데이터 없음':`그룹 ${rank+1}위`})
   const epsScore=analysis.ready?analysis.epsDirection==='상승'?20:analysis.epsDirection==='보합'?10:0:null
   items.push({key:'eps',label:'EPS 추세',score:epsScore,max:20,status:analysis.ready?analysis.epsDirection!:`분기 데이터 ${analysis.completed.length}/3`})
@@ -30,5 +31,5 @@ export function opportunityScore(stock:StockSnapshot,peers:StockSnapshot[],analy
   const stabilityScores:Record<PriceStability,number>={'하락 지속':0,'관찰':5,'안정 시도':11,'안정':15},stability=stock.priceStability??null
   items.push({key:'stability',label:'가격 안정성',score:stability?stabilityScores[stability]:null,max:15,status:stability??'데이터 없음'})
   const available=items.filter(item=>item.score!==null),earned=available.reduce((sum,item)=>sum+item.score!,0),maximum=available.reduce((sum,item)=>sum+item.max,0),score=maximum?Math.round(earned/maximum*100):null,completeness=maximum
-  return{score,completeness,status:score===null?'데이터 축적 중':score>=80?'조건 충족 높음':score>=60?'관찰 우선':'조건 충족 낮음',items}
+  return{score:priceAnalysisIssue(stock)?null:score,completeness:priceAnalysisIssue(stock)?0:completeness,status:priceAnalysisIssue(stock)?'데이터 부족 · 분석 불가':reference===null?'부분 점수 · 완료연도 MDD 부족':score===null?'데이터 축적 중':score>=80?'조건 충족 높음':score>=60?'관찰 우선':'조건 충족 낮음',items}
 }

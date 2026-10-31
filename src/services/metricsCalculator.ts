@@ -40,12 +40,9 @@ export function calculateMovingAverage(prices: HistoricalPrice[], period: number
 export type MddProximityLevel = 'normal'|'interest'|'near'|'mdd'
 export type MddProximity = { ratio:number; level:MddProximityLevel } | null
 
-export function calculateMddProximity(drawdown52:MetricValue,mddValues:MetricValue[]):MddProximity{
-  if(!valid(drawdown52)||mddValues.length<3||mddValues.length%2===0||mddValues.some(value=>!valid(value)))return null
-  const sorted=(mddValues as number[]).map(Math.abs).sort((a,b)=>a-b)
-  const median=sorted[Math.floor(sorted.length/2)]
-  if(!valid(median)||median<=0)return null
-  const ratio=Math.abs(drawdown52)/median
+export function calculateMddProximity(drawdown52:MetricValue,reference:MetricValue):MddProximity{
+  if(!valid(drawdown52)||!valid(reference)||reference<=0)return null
+  const ratio=Math.abs(drawdown52)/reference
   return{ratio,level:ratio>=1?'mdd':ratio>=.85?'near':ratio>=.7?'interest':'normal'}
 }
 

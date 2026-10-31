@@ -1,3 +1,4 @@
+import { summarizeCompletedMdd, mergeAnnualMdd } from '../src/services/completedMdd.mjs'
 /** Mac mini incremental confirmed candles. No web server, Sites, or backtest writes. */
 import { appendFile, mkdir, rmdir } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
@@ -91,7 +92,7 @@ export async function main({ check = false } = {}) {
         const last = merged.history.at(-1), previous = merged.history.at(-2)
         await upsert('daily_prices', merged.added.map(point => ({ ticker, market_date: point.date, open: point.open, high: point.high, low: point.low, close: point.close, volume: point.volume, source: 'TOSS' })), 'ticker,market_date', true)
         const stamp = new Date().toISOString()
-        const payload = { ...row.payload, historicalPrices: merged.history, quote: { ...row.payload.quote, ticker, price: last.close, previousClose: previous?.close ?? null, changePercent: previous?.close ? last.close / previous.close - 1 : null, marketDate: last.date }, updatedAt: stamp, refreshCycle: completedDate, stale: false, storageSource: 'supabase' }
+        const payload = { ...row.payload, historicalPrices: merged.history, completedAnnualMdds: mergeAnnualMdd(row.payload.completedAnnualMdds, summarizeCompletedMdd(merged.history, Number(completedDate.slice(0,4)))), quote: { ...row.payload.quote, ticker, price: last.close, previousClose: previous?.close ?? null, changePercent: previous?.close ? last.close / previous.close - 1 : null, marketDate: last.date }, updatedAt: stamp, refreshCycle: completedDate, stale: false, storageSource: 'supabase' }
         await upsert('market_snapshots', [{ ...row, payload, market_date: last.date, updated_at: stamp, refresh_cycle: completedDate }], 'symbol')
         report.updated.push({ ticker, added: merged.added.length, marketDate: last.date, historicalRevisionsNotApplied: merged.revisions })
         await log(`${ticker} · ${merged.added.length}개 일봉 보충 · ${last.date}`)

@@ -11,6 +11,7 @@ export interface MarketDataProvider {
 }
 
 export type MarketDataPayload = {
+  completedAnnualMdds?: import('./completedMdd.mjs').AnnualMdd[]
   quote: StockQuote | null
   fundamentals: StockFundamentals | null
   historicalPrices: HistoricalPrice[]

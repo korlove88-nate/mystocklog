@@ -44,6 +44,7 @@ export type StockDataSources = {
   company: MarketFieldSource
 }
 export interface StockSnapshot {
+  completedAnnualMdds?: import('./services/completedMdd.mjs').AnnualMdd[]
   ticker: string; company: string; sector: string | null; marketCap: MetricValue; pe: MetricValue; eps: MetricValue;
   price: MetricValue; changePercent: MetricValue; ath: MetricValue; high52: MetricValue; drawdown52: MetricValue;
   low52: MetricValue; atl: MetricValue; mdd: Record<number, MetricValue>; yearOpen: MetricValue; ytdReturn: MetricValue;

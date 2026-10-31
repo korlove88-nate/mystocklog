@@ -1,7 +1,8 @@
+import { representativeMdd, priceAnalysisIssue, mddDataNotice } from './representativeMdd'
 import type { HistoricalPrice, MetricValue, StockSnapshot } from '../types'
 import { opportunityScore } from './fundamentalsAnalysis'
 import { ANALYSIS_THRESHOLDS as T } from './analysisConstants'
-import { calculateAnnualMdd, calculateMovingAverageSeries, normalizeHistoricalPrices } from './metricsCalculator'
+import { calculateMovingAverageSeries, normalizeHistoricalPrices } from './metricsCalculator'
 
 export type MaKey='ma20'|'ma60'|'ma120'|'ma200'
 export type MaDirection='상승 중'|'횡보'|'하락 중'|'데이터 부족'
@@ -117,12 +118,12 @@ function scoreZone(zone:PriceZone,allReasons:ZoneReason[],points:HistoricalPrice
 }
 
 export function calculatePriceZones(stock:StockSnapshot,asOf?:string){
-  if(!valid(stock.price))return{buyZone:null,sellZone:null}
+  if(!valid(stock.price)||priceAnalysisIssue(stock))return{buyZone:null,sellZone:null}
   const points=normalizeHistoricalPrices(stock.priceHistory).filter(point=>!asOf||point.date<=asOf);if(!points.length)return{buyZone:null,sellZone:null}
   const historical=Boolean(asOf),series=calculateMovingAverageSeries(points),lastSeries=series.at(-1),price=historical?priceOf(points.at(-1)!):stock.price,latestDate=points.at(-1)?.date??null,atr=averageTrueRange(points),tolerance=clusterTolerance(atr,price),method:PriceZone['method']=atr?'ATR':'현재가 비율'
   const recent=points.slice(-60),swingLow=recent.length?Math.min(...recent.map(point=>point.low??priceOf(point))):null,swingHigh=recent.length?Math.max(...recent.map(point=>point.high??priceOf(point))):null
   const trailing=points.slice(-252),derivedHigh=Math.max(...trailing.map(point=>point.high??priceOf(point))),derivedLow=Math.min(...trailing.map(point=>point.low??priceOf(point))),high52=historical?derivedHigh:stock.high52,low52=historical?derivedLow:stock.low52,ath=historical?Math.max(...points.map(priceOf)):stock.ath
-  const years=[...new Set(points.map(point=>Number(point.date.slice(0,4))))].slice(-5),yearMdds=(historical?years.map(year=>calculateAnnualMdd(points,year)):Object.values(stock.mdd)).filter(valid).map(Math.abs),mddMedian=median(yearMdds),mddPrice=valid(high52)&&mddMedian!==null?high52*(1-mddMedian):null
+  const mddMean=representativeMdd(stock,asOf).value,mddPrice=valid(high52)&&mddMean!==null?high52*(1-mddMean):null
   const reason=(name:string,value:MetricValue,source='앱 계산'):ZoneReason[]=>valid(value)?[{name,price:value,date:latestDate,source}]:[]
   const mas={ma60:historical?lastSeries?.ma60??null:stock.ma60,ma120:historical?lastSeries?.ma120??null:stock.ma120,ma200:historical?lastSeries?.ma200??null:stock.ma200},duplicateTolerance=Math.max(T.duplicateEventPercent,Math.min(.01,atr?atr/price*T.duplicateEventAtrMultiplier:0))
   // MA60/120/200은 현재가 이하일 때만 매수 후보로 사용한다. 현재가 위 MA는 차익관리 후보 전용이다.
@@ -178,7 +179,7 @@ export function buildStockAnalysis(stock:StockSnapshot,peers:StockSnapshot[]):St
   const opportunity=opportunityScore(stock,peers),interpretation=opportunityInterpretation(opportunity.score),trendResult=trendAnalysis(stock.priceHistory,stock.price),volume=volumeStatistics(stock.priceHistory),zones=calculatePriceZones(stock)
   const missing:string[]=[];for(const [key,label] of [['ma20','MA20'],['ma60','MA60'],['ma120','MA120'],['ma200','MA200']] as const)if(!valid(trendResult.ma[key].value))missing.push(`${label} 데이터 부족`)
   if(volume.ratio===null)missing.push(`거래량 ${Math.min(stock.priceHistory.filter(point=>valid(point.volume)).length,20)}/20일 수집`)
-  if(stock.return1y===null)missing.push('52주 데이터 부족');if(!valid(stock.eps)||stock.eps<=0)missing.push('EPS가 없거나 0 이하로 PER 가격 분석 제외');if(Object.values(stock.mdd).filter(valid).length<5)missing.push('5년 가격 이력이 부족해 MDD 신뢰도 제한')
+  if(stock.return1y===null)missing.push('52주 데이터 부족');if(!valid(stock.eps)||stock.eps<=0)missing.push('EPS가 없거나 0 이하로 PER 가격 분석 제외');if(representativeMdd(stock).value===null||priceAnalysisIssue(stock))missing.push(mddDataNotice(stock))
   const measurable=10-missing.length,completeness=Math.max(0,Math.round(measurable/10*100)),priceVolumeState=combinedPriceVolume(volume.priceDirection,volume.ratio,trendResult.trend)
   const trendSummary=`${trendResult.arrangement==='데이터 부족'?'이동평균 데이터 축적 중':`${trendResult.arrangement} · ${trendResult.trend}`}. ${priceVolumeState}`
   let title='가격과 추세 모두 방향을 탐색하고 있습니다.'

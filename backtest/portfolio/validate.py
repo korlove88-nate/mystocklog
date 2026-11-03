@@ -2,7 +2,7 @@
 No JS engine/helper imports. Also reconstruct per-position risk from fill logs.
 """
 import json,sys,math,statistics,hashlib,pathlib
-out=pathlib.Path(sys.argv[1]);full=json.loads((out/'phase6_0-full.json').read_text());source=json.loads(pathlib.Path(full['source']).read_text())
+out=pathlib.Path(sys.argv[1]);full=json.loads((out/(sys.argv[2] if len(sys.argv)>2 else 'phase6_0-full.json')).read_text());source=json.loads(pathlib.Path(full['source']).read_text())
 assert hashlib.sha256(pathlib.Path(full['source']).read_bytes()).hexdigest()==full['sourceHash']
 tickers=sorted(full['tickers']);hist=source['histories'];signals={t:{s['date']:s for s in source['signals'][t]} for t in tickers}
 bars={t:{p['date']:(i,p) for i,p in enumerate(hist[t])} for t in tickers};sectors=full['sectors']

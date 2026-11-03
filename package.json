@@ -53,6 +53,7 @@
     ,"backtest:phase5-1": "node --env-file=.env backtest/phase5_1.mjs"
     ,"backtest:phase5-2": "node --env-file=.env backtest/phase5_2.mjs"
     ,"backtest:phase5-3": "node --env-file=.env backtest/phase5_3.mjs"
+    ,"backtest:portfolio-cash": "node backtest/phase6_1.mjs"
     ,"backtest:portfolio": "node backtest/phase6_0.mjs"
   },
   "dependencies": {

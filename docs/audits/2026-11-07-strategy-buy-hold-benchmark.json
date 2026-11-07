@@ -1,0 +1,163 @@
+{
+  "phase": "6.2차 · 현재전략 vs S&P500·16종목 장기보유",
+  "resultDirectory": "backtest/results/phase6_2-2026-11-07T02-57-40-141Z",
+  "source": "backtest/results/phase5_5-2026-10-31T13-38-56-907Z/signals.json",
+  "sourceHash": "78307149e71e12841b0df607316683d9467f1173624645afd05735108868f177",
+  "benchmarkHashes": {
+    "backtest/results/phase6_2-data-2026-11-07T02-46-57-868Z/SPY-adjusted.json": "7244a91499539841ec4c24cb8056e82ddf891b25aa69dc18c8802906934b86bd",
+    "backtest/results/phase6_2-data-2026-11-07T02-46-57-868Z/SPY-raw.json": "34332fe703385ab03a3cedbaf3c9e23d45509763cb1294ae7a882cda1207078b",
+    "backtest/results/phase6_2-data-2026-11-07T02-46-57-868Z/SPY-dividend-reference.json": "eaf91dcb2e4e9db3bd91060006d5eebc566d73f873f2247d8c1affbf1aed4f2f"
+  },
+  "tickers": [
+    "NVDA",
+    "AAPL",
+    "GOOG",
+    "MSFT",
+    "AMZN",
+    "AVGO",
+    "META",
+    "TSLA",
+    "BRK-B",
+    "AMD",
+    "MU",
+    "TSM",
+    "ASML",
+    "LMT",
+    "DNN",
+    "O"
+  ],
+  "period": [
+    "2020-01-01",
+    "2025-12-31"
+  ],
+  "initialCapital": 10000000,
+  "oneWayFee": 0.0005,
+  "summaries": {
+    "current": {
+      "finalValue": 33225871.417414434,
+      "pnl": 23225871.417414434,
+      "cumulative": 2.3225871417414434,
+      "cagr": 0.22149840725742398,
+      "mdd": -0.16791202794353421,
+      "volatility": 0.1782580861791826,
+      "calmar": 1.319133655701603,
+      "averageCashRatio": 0.6446996746585683,
+      "finalCash": 29313642.50911397,
+      "finalInvested": 3912228.908300464,
+      "liquidationFee": 1956.114454150232,
+      "liquidationValue": 33223915.302960284,
+      "mddPeak": "2022-03-29",
+      "troughDate": "2022-11-03",
+      "recovery": "2023-01-26",
+      "longestUnderwaterDays": 207,
+      "maxStockWeight": 0.23297170853319513,
+      "maxSectorWeight": 0.3142172625004706,
+      "days": 1508,
+      "fees": 120599.46522455543,
+      "orders": 124
+    },
+    "spy": {
+      "finalValue": 21066304.333152086,
+      "pnl": 11066304.333152086,
+      "cumulative": 1.1066304333152086,
+      "cagr": 0.13218941542261797,
+      "mdd": -0.34104746704498423,
+      "volatility": 0.20802853952448885,
+      "calmar": 0.38759829113518135,
+      "averageCashRatio": 0,
+      "finalCash": 0,
+      "finalInvested": 21066304.333152086,
+      "liquidationFee": 10533.152166576043,
+      "liquidationValue": 21055771.18098551,
+      "mddPeak": "2020-02-19",
+      "troughDate": "2020-03-23",
+      "recovery": "2020-08-18",
+      "longestUnderwaterDays": 512,
+      "maxStockWeight": 1,
+      "maxSectorWeight": 1,
+      "days": 1508,
+      "fees": 4997.501249375313,
+      "orders": 1
+    },
+    "hold16": {
+      "finalValue": 65058218.91594883,
+      "pnl": 55058218.91594883,
+      "cumulative": 5.505821891594883,
+      "cagr": 0.36621623632929956,
+      "mdd": -0.47322308879215136,
+      "volatility": 0.3481143667200437,
+      "calmar": 0.773876518290824,
+      "averageCashRatio": 0,
+      "finalCash": 0,
+      "finalInvested": 65058218.91594883,
+      "liquidationFee": 32529.109457974417,
+      "liquidationValue": 65025689.80649085,
+      "mddPeak": "2022-01-03",
+      "troughDate": "2022-12-28",
+      "recovery": "2023-12-27",
+      "longestUnderwaterDays": 497,
+      "maxStockWeight": 0.34820982632638275,
+      "maxSectorWeight": 0.596579721240889,
+      "days": 1508,
+      "fees": 4997.501249375315,
+      "orders": 16
+    }
+  },
+  "validation": {
+    "status": "PASS",
+    "currentAccount": {
+      "status": "PASS",
+      "models": 1,
+      "independentFillReplays": 124,
+      "dailyCashEquityChecks": 6032,
+      "perPositionRisk": "all MAE/MFE and cost verified from fills",
+      "pnlReconciliation": "PASS",
+      "protectedFiles": 309,
+      "futurePrefixChecks": 5
+    },
+    "benchmarkAndDividendDailyChecks": 15080,
+    "sharedTradingDays": 1508,
+    "fixedShareBenchmarks": "PASS",
+    "annualReturnsAndMDD": "PASS",
+    "SPYDividendEntitlements": 24,
+    "totalReturnComparison": "not claimed; SPY-only appendix",
+    "operatingAndPriorHashes": "UNCHANGED",
+    "priorStrategyReplay": "events/curve/decisions/trades exact match"
+  },
+  "tests": {
+    "vitest": "30 files / 171 tests passed",
+    "typecheck": "PASS",
+    "build:vercel": "PASS; existing large bundle warning"
+  },
+  "ui": {
+    "chart": "Three curves rendered and legend toggled",
+    "report": "6.2 record, interpretation and comparison table rendered against local read-only fixture",
+    "unitCorrection": "Trade counts explicitly suffixed 회 after UI exposed generic formatting of number 1 as percent; numerical curves unchanged"
+  },
+  "database": {
+    "id": "phase6_2-2026-11-07T02-57-40-141Z",
+    "storedAt": "2026-11-07T02:58:09.899Z",
+    "insertedRuns": 1,
+    "insertedSections": 9,
+    "preserved": {
+      "backtest_runs": 38,
+      "backtest_sections": 305
+    },
+    "readBack": "PASS",
+    "existingRecordHashes": "UNCHANGED"
+  },
+  "operatingAlgorithmChanges": 0,
+  "liveOrders": 0,
+  "git": "Local commit only; Desktop GitHub push workflow retained",
+  "limitations": [
+    "초기1,000만원, 평가2020-01-01~2025-12-31(실제1508거래일:2020-01-02~2025-12-31). 원화는 고정환율 환산단위; 소수 가상단위, 추가납입 없음. 환율손익·환전비용·세금·별도배당현금·현금이자·체결량/슬리피지는 주비교에서 제외.",
+    "현재전략은6.1차 cash0(종목15%,7.5%+7.5%, 투자상한100%)을 기존엔진으로 재실행. 최초매수구간 하단에서20거래일 내 추가, 점수70 및 한도조건 유지, 최초Fixed목표 유지. 날짜별종가신호 다음거래일 체결. 최대10포지션·신규주문 종목20%/업종30% 한도 유지.",
+    "장기보유는첫거래일2020-01-02시가에 매수하고 기간말까지 보유.16종목은 초기각6.25%(625,000원·비용포함), 이후리밸런싱/추가매수/신호필터 없음. 가격상승으로 비중은 변동하며 현재전략의업종/종목한도를 강제하지 않음.",
+    "S&P500지수 직접매수는 불가능하므로 추종ETF SPY의 TOSS실제일봉을 사용. ETF운용보수·추적차이는 시장가격에 이미 반영되어 별도중복공제 안함. 지수총수익률이나 배당재투자 성과와 동일하지 않음. SPY raw/adjusted OHLC는1509개 모두 일치.",
+    "모든실행 매수/매도에 편도0.05% 적용. 장기보유는 최초매수비용만 발생; 현재전략은 매매횟수만큼 비용 발생. 주표는모두 기간말 미실현평가금 포함. 별도열에기간말종가 전량청산가정과0.05%추가매도비용 표시. 실제주문이나 강제청산 규칙추가는 없음.",
+    "연환산복리는같은2020-01-01~2025-12-31 달력기간, MDD는초기자본과일별종가평가 최고점대비. 변동성은일별수익률 표본표준편차×sqrt252, Calmar는CAGR/절대MDD. 목표도달률/거래승률은 장기보유와 의미가 달라 주비교에 사용하지 않음.",
+    "TOSS 기존31종목캐시에서검증가능16종목만 기존그대로 사용.운영점수/신호캐시24128행 보존. 그중 현재전략은 처음신호 확정후 진입하므로 장기보유와 첫체결일이 다름.",
+    "선정된16종목에는 과거대형승자NVDA/TSLA/AVGO 등이 포함.현재관심목록으로과거를소급한 생존·선정편향과 반복검증편향이 있음.2020년 당시 알 수 있었던 종목선정능력 또는 지수초과알파를 입증하는 결과가 아님.",
+    "SPY배당부록은Alpaca 실제배당24건으로별도계산. 배당락일전일주식수로권리를발생시키고지급일다음거래일시가에동일비용으로재투자.2025년12월배당은2026년지급되므로 미수권리로평가하고2025년중재투자하지 않음. 주비교에는혼합하지 않음."
+  ]
+}

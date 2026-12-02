@@ -43,4 +43,19 @@ describe('diagnostic drawdown buys and staged exits',()=>{
   const r=run([bar('2020-01-01',100),bar('2020-01-02',100),bar('2020-01-03',70),bar('2020-01-06',210)],{fee:.01})
   expect(r.trades[0].pnl).toBeCloseTo(r.curve.at(-1)!.value-10000);expect(r.events.every(e=>Math.abs(e.fee-e.gross*.01)<1e-8)).toBe(true)
  })
+ it('sells one fixed fraction then trails the prior closing peak without same-day stop',()=>{
+  const bars=[bar('2020-01-01',100),bar('2020-01-02',100),bar('2020-01-03',130,110,140,140),bar('2020-01-06',140,120,145,142),bar('2020-01-07',110,100,115,105)]
+  const r=run(bars,{sellMode:'hybrid',fixedFraction:.5,trailPct:.15,buyMode:'zone',first:1})
+  const sales=r.events.filter(e=>e.type==='SELL')
+  expect(sales.map(e=>e.date)).toEqual(['2020-01-03','2020-01-07'])
+  expect(sales.map(e=>e.price)).toEqual([130,110])
+  expect(sales[0].shares).toBeCloseTo(sales[1].shares)
+  expect(r.trades[0].closed).toBe(true)
+ })
+ it('keeps the original fixed target for the first sale after a completed add',()=>{
+  const r=run([bar('2020-01-01',100),bar('2020-01-02',100),bar('2020-01-03',85),bar('2020-01-06',130)],{sellMode:'hybrid',fixedFraction:.25,trailPct:.15})
+  expect(r.events.find(e=>e.type==='SELL')!.price).toBe(130)
+  expect(r.events.find(e=>e.type==='SELL')!.shares).toBeCloseTo(r.trades[0].boughtShares*.25)
+  expect(r.trades[0].closed).toBe(false)
+ })
 })

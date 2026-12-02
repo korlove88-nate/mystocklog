@@ -2,13 +2,13 @@ import type {Inputs, Policy, Curve} from './engine'
 import {buyLimitFill,mean,median,type Signal} from '../executionEngine'
 
 // Diagnostic only. Operating signals and the published portfolio engine are untouched.
-export type LadderPolicy=Policy & {first:number;buyMode:'zone'|'drawdown';sellMode:'fixed'|'ladder';anchor:'first'|'average';quantity:'remaining'|'initial'|'sell-start';priority:'sell'|'buy';allowAfterSell:boolean}
+export type LadderPolicy=Policy & {first:number;buyMode:'zone'|'drawdown';sellMode:'fixed'|'ladder'|'hybrid';fixedFraction?:number;trailPct?:number;anchor:'first'|'average';quantity:'remaining'|'initial'|'sell-start';priority:'sell'|'buy';allowAfterSell:boolean}
 export const SELL_LEVELS=[.25,.35,.45,.60,1], SELL_FRACTIONS=[.1,.2,.3,.4,1]
 export type LadderEvent={date:string;ticker:string;tradeId:string;type:'BUY'|'ADD'|'SELL';step:number;price:number;shares:number;gross:number;fee:number;cashDelta:number;cashAfter:number;signalDate:string;limit:number;anchor:number;fixedTarget:number}
-export type LadderTrade={id:string;ticker:string;sector:string;signalDate:string;entryDate:string;entryIndex:number;exitDate:string|null;firstPrice:number;target:number;addLimit:number;budget:number;cost:number;buyGross:number;shares:number;initialShares:number;boughtShares:number;sellBase:number|null;proceeds:number;pending:number;score:number;mae:number;mfe:number;days:number;closed:boolean;pnl:number;net:number;addDone:number[];sellDone:number[];pendingOutcome:string;lastAddDate:string|null}
+export type LadderTrade={id:string;ticker:string;sector:string;signalDate:string;entryDate:string;entryIndex:number;exitDate:string|null;firstPrice:number;target:number;addLimit:number;budget:number;cost:number;buyGross:number;shares:number;initialShares:number;boughtShares:number;sellBase:number|null;proceeds:number;pending:number;score:number;mae:number;mfe:number;days:number;closed:boolean;pnl:number;net:number;addDone:number[];sellDone:number[];pendingOutcome:string;lastAddDate:string|null;peakClose?:number}
 const EPS=1e-7
 export function simulateLadder(input:Inputs,policy:LadderPolicy,start='2020-01-01',end='2025-12-31',initial=10_000_000){
- if(policy.allocation!=='equal'||policy.first<=0||policy.first>1)throw Error('UNSUPPORTED_POLICY')
+ if(policy.allocation!=='equal'||policy.first<=0||policy.first>1||policy.sellMode==='hybrid'&&(!(policy.fixedFraction!>0&&policy.fixedFraction!<1)||!(policy.trailPct!>0&&policy.trailPct!<1)))throw Error('UNSUPPORTED_POLICY')
  const tickers=Object.keys(input.signals).sort(),sm=Object.fromEntries(tickers.map(t=>[t,new Map(input.signals[t].map(s=>[s.date,s]))]))
  const bm=Object.fromEntries(tickers.map(t=>[t,new Map(input.histories[t].map((bar,index)=>[bar.date,{bar,index}]))]))
  const dates=[...new Set(tickers.flatMap(t=>input.histories[t].map(p=>p.date)))].filter(d=>d>=start&&d<=end).sort()
@@ -35,7 +35,7 @@ export function simulateLadder(input:Inputs,policy:LadderPolicy,start='2020-01-0
    const anchor=policy.anchor==='first'?p.firstPrice:p.buyGross/p.boughtShares
    const eligible=Boolean(b&&b.index>p.entryIndex&&p.pending>EPS&&(!p.sellDone.length||policy.allowAfterSell)&&committed<=equity*policy.exposure+EPS&&(sectorUsed[p.sector]??0)<=equity*policy.sectorCap+EPS&&p.shares*previous[p.ticker]+p.pending<=equity*policy.positionCap+EPS&&(policy.buyMode==='drawdown'||(signal&&signal.score>=70)))
    const adds=eligible?(policy.buyMode==='zone'?[{step:0,limit:p.addLimit,cost:p.pending}]:[.15,.25].flatMap((level,step)=>p.addDone.includes(step)?[]:[{step,limit:anchor*(1-level),cost:p.budget*[.1,.25][step]}])):[]
-   const sells=policy.sellMode==='fixed'?[{step:0,limit:p.target}]:SELL_LEVELS.flatMap((level,step)=>p.sellDone.includes(step)?[]:[{step,limit:anchor*(1+level)}])
+   const sells=policy.sellMode==='fixed'?[{step:0,limit:p.target}]:policy.sellMode==='hybrid'?(p.sellDone.includes(0)?[{step:1,limit:p.peakClose!*(1-policy.trailPct!)}]:[{step:0,limit:p.target}]):SELL_LEVELS.flatMap((level,step)=>p.sellDone.includes(step)?[]:[{step,limit:anchor*(1+level)}])
    return{p,anchor,signalDate:signal?.date??input.histories[p.ticker][b!.index-1].date,adds,sells}
   })
   const candidates=tickers.flatMap(t=>{const b=bm[t].get(date);if(!b||!b.index||held.has(t))return[];const s=sm[t].get(input.histories[t][b.index-1].date);return s&&s.score>=70?[{ticker:t,signal:s}]:[]}).sort((a,b)=>b.signal.score-a.signal.score||a.ticker.localeCompare(b.ticker))
@@ -53,20 +53,21 @@ export function simulateLadder(input:Inputs,policy:LadderPolicy,start='2020-01-0
    newPlans.push({...c,budget});available-=budget;committed+=budget;sectorUsed[sector]=(sectorUsed[sector]??0)+budget;slots++
   }
   const intradayAdded=new Set<string>(),intradaySold=new Set<string>()
-  for(const plan of plans){const b=bm[plan.p.ticker].get(date)!;if(plan.adds.some(a=>buyLimitFill(b.bar,a.limit)!==null)&&plan.sells.some(s=>b.bar.high!>=s.limit))ambiguous.push({date,ticker:plan.p.ticker,tradeId:plan.p.id,open:b.bar.open,low:b.bar.low,high:b.bar.high,addLimits:plan.adds.map(x=>x.limit),sellLimits:plan.sells.map(x=>x.limit),priority:policy.priority})}
+  for(const plan of plans){const b=bm[plan.p.ticker].get(date)!;if(plan.adds.some(a=>buyLimitFill(b.bar,a.limit)!==null)&&plan.sells.some(s=>policy.sellMode==='hybrid'&&s.step===1?b.bar.low!<=s.limit:b.bar.high!>=s.limit))ambiguous.push({date,ticker:plan.p.ticker,tradeId:plan.p.id,open:b.bar.open,low:b.bar.low,high:b.bar.high,addLimits:plan.adds.map(x=>x.limit),sellLimits:plan.sells.map(x=>x.limit),priority:policy.priority})}
   const executeSells=()=>{for(const {p,sells,anchor} of plans){
    if(!positions.has(p.ticker))continue
    const b=bm[p.ticker].get(date)!
    for(const s of sells){
     if(!positions.has(p.ticker))break
-    const fill=b.bar.open!>=s.limit?b.bar.open!:b.bar.high!>=s.limit?s.limit:null;if(fill===null)continue
+    const trailing=policy.sellMode==='hybrid'&&s.step===1
+    const fill=trailing?(b.bar.open!<=s.limit?b.bar.open!:b.bar.low!<=s.limit?s.limit:null):(b.bar.open!>=s.limit?b.bar.open!:b.bar.high!>=s.limit?s.limit:null);if(fill===null)continue
     // OHLC cannot identify the intraday low ordering: use a conservative low before an intraday exit.
-    risk(p,b.bar.open!>=s.limit?fill:b.bar.low!,false);risk(p,fill,true)
+    risk(p,trailing?fill:b.bar.open!>=s.limit?fill:b.bar.low!,false);risk(p,fill,true)
     if(p.sellBase===null)p.sellBase=p.shares
     const base=policy.quantity==='remaining'?p.shares:policy.quantity==='initial'?p.initialShares:p.sellBase
-    const shares=policy.sellMode==='fixed'||s.step===4?p.shares:Math.min(p.shares,base*SELL_FRACTIONS[s.step])
+    const shares=policy.sellMode==='fixed'||policy.sellMode==='hybrid'&&s.step===1||s.step===4?p.shares:policy.sellMode==='hybrid'?p.shares*policy.fixedFraction!:Math.min(p.shares,base*SELL_FRACTIONS[s.step])
     p.proceeds+=log(date,p,'SELL',s.step,fill,shares,p.signalDate,s.limit,anchor);p.shares-=shares;p.sellDone.push(s.step)
-    if(b.bar.open!<s.limit)intradaySold.add(p.ticker)
+    if(trailing?b.bar.open!>s.limit:b.bar.open!<s.limit)intradaySold.add(p.ticker)
     if(!policy.allowAfterSell){p.pending=0;p.pendingOutcome='sell-started'}
     if(p.shares<=EPS){p.shares=0;p.closed=true;p.exitDate=date;p.days=b.index-p.entryIndex;p.pending=0;p.pnl=p.proceeds-p.cost;p.net=p.pnl/p.cost;positions.delete(p.ticker);trades.push(p)}
    }
@@ -95,6 +96,7 @@ export function simulateLadder(input:Inputs,policy:LadderPolicy,start='2020-01-0
    const b=bm[p.ticker].get(date)!;p.days=b.index-p.entryIndex;risk(p,b.bar.low!,false)
    const high=intradayAdded.has(p.ticker)?(p.entryDate===date?0:b.bar.close):intradaySold.has(p.ticker)?b.bar.close:b.bar.high!
    if(high>0)risk(p,high,true)
+   if(policy.sellMode==='hybrid'&&p.sellDone.includes(0))p.peakClose=Math.max(p.peakClose??p.target,b.bar.close)
   }
   const values=[...positions.values()].map(p=>({p,value:p.shares*(bm[p.ticker].get(date)?.bar.close??previous[p.ticker])})),invested=values.reduce((s,x)=>s+x.value,0),value=cash+invested,sectorValues:Record<string,number>={}
   for(const {p,value:v} of values)sectorValues[p.sector]=(sectorValues[p.sector]??0)+v

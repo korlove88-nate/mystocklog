@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Trash2 } from 'lucide-react'
+import { RotateCcw, Trash2 } from 'lucide-react'
 import { defaultCatalog } from './data/defaultCatalog'
 import { buildStockAnalysis } from './services/stockAnalysis'
 import type { StockSnapshot } from './types'
@@ -133,14 +133,13 @@ export function TradePlanTable({ stocks }: { stocks: StockSnapshot[] }) {
       </select><button type="button" onClick={() => void add()} disabled={!available.length || Boolean(busy)}>종목 추가</button></div>
     </div>
     {message && <p className="trade-plan-message" role="status">{message}</p>}
-    <div className="trade-plan-scroll"><table><thead><tr><th>종목</th><th>현재가</th><th>매수 목표가</th><th>매도 목표가</th><th aria-label="삭제" /></tr></thead><tbody>
+    <div className="trade-plan-scroll"><table><thead><tr><th>종목</th><th>현재가</th><th>매수 목표가</th><th>매도 목표가</th><th aria-label="관리" /></tr></thead><tbody>
       {loading ? <tr><td colSpan={5}>매매계획을 불러오는 중...</td></tr> : !plans.length ? <tr><td colSpan={5}>계획할 종목을 추가해 주세요.</td></tr>
         : plans.map(plan => { const stock = stockByTicker.get(plan.ticker)
           const company = stock?.company && stock.company !== plan.ticker ? stock.company : defaultCompanyByTicker.get(plan.ticker) ?? '종목명 정보 없음'
-          return <tr key={plan.ticker}><td><strong>{plan.ticker}</strong><small className="trade-plan-company">{company}</small>
-            <span className="trade-plan-actions"><button type="button" onClick={() => void applyAnalysis(plan.ticker)} disabled={Boolean(busy) || !analysisByTicker.has(plan.ticker)}>현재 분석값 적용</button></span></td>
+          return <tr key={plan.ticker}><td><span className="trade-plan-symbol" title={`${plan.ticker} (${company})`}><strong>{plan.ticker}</strong><span className="trade-plan-company">({company})</span></span></td>
             <td className="trade-plan-current">{money(stock?.price ?? null)}</td><td>{targetCell(plan, 'buy')}</td><td>{targetCell(plan, 'sell')}</td>
-            <td className="trade-plan-remove"><button type="button" onClick={() => void remove(plan.ticker)} disabled={Boolean(busy)} aria-label={`${plan.ticker} 매매계획 삭제`} title="매매계획에서 삭제"><Trash2 aria-hidden="true" /></button></td></tr>
+            <td className="trade-plan-row-actions"><button type="button" onClick={() => void applyAnalysis(plan.ticker)} disabled={Boolean(busy) || !analysisByTicker.has(plan.ticker)} aria-label={`${plan.ticker} 현재 분석값 적용`} title="현재 분석값 적용"><RotateCcw aria-hidden="true" /></button><button type="button" onClick={() => void remove(plan.ticker)} disabled={Boolean(busy)} aria-label={`${plan.ticker} 매매계획 삭제`} title="매매계획에서 삭제"><Trash2 aria-hidden="true" /></button></td></tr>
         })}
     </tbody></table></div>
   </section>

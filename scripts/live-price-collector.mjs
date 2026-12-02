@@ -8,6 +8,8 @@ const CLIENT_SECRET=process.env.TOSS_CLIENT_SECRET
 let accessToken=null
 let accessTokenExpiresAt=0
 let lastKnownIp=null
+let closeContext=null
+let closeContextDate=null
 
 const fail=(message)=>{throw new Error(message)}
 if(!SUPABASE_URL||!SUPABASE_KEY)fail('SUPABASE_URL과 SUPABASE_SERVICE_ROLE_KEY가 필요합니다.')
@@ -31,8 +33,12 @@ const isEarlyClose=(year,month,day)=>{const date=new Date(Date.UTC(year,month-1,
 const marketIsOpen=(now=new Date())=>{const parts=nyParts(now),year=Number(parts.year),month=Number(parts.month),day=Number(parts.day),minute=Number(parts.hour)*60+Number(parts.minute);if(!isTradingDay(year,month,day))return false;const closeMinute=(isEarlyClose(year,month,day)?13:16)*60;return minute>=9*60+30&&minute<closeMinute}
 
 async function localPriceContext(){
+  const completedDate=nyParts().year+'-'+nyParts().month+'-'+nyParts().day
+  if(closeContext&&closeContextDate===completedDate)return closeContext
   const rows=await supabaseGet('market_snapshots?select=symbol,payload&limit=1000')
-  return new Map(rows.filter(row=>validTicker(row.symbol)&&row.symbol!=='SPCX'&&finite(row.payload?.historicalPrices?.at(-1)?.close)).map(row=>[row.symbol,row.payload.historicalPrices.at(-1).close]))
+  closeContext=new Map(rows.filter(row=>validTicker(row.symbol)&&row.symbol!=='SPCX'&&finite(row.payload?.historicalPrices?.at(-1)?.close)).map(row=>[row.symbol,row.payload.historicalPrices.at(-1).close]))
+  closeContextDate=completedDate
+  return closeContext
 }
 
 async function supabaseGet(path){const response=await fetch(`${SUPABASE_URL}/rest/v1/${path}`,{headers:supabaseHeaders});if(!response.ok)fail(`Supabase 조회 실패 (${response.status})`);return response.json()}
@@ -100,7 +106,15 @@ async function processRefreshRequests(){
 }
 async function main(){
   await inspectStartupIp().catch(error=>console.error(`수집기 시작 IP 점검 실패: ${error instanceof Error?error.message:'unknown error'}`))
-  console.log('TOSS 장중 현재가 수집기 시작 · 미국 정규장에만 1분 간격으로 동기화합니다.')
-  for(;;){const handled=await processRefreshRequests().catch(error=>{console.error(`수동 갱신 요청 확인 실패: ${error instanceof Error?error.message:'unknown error'}`);return false});if(marketIsOpen()&&!handled)await poll();const wait=60_000-(Date.now()%60_000)+150;await delay(wait)}
+  console.log('TOSS 장중 현재가 수집기 시작 · 추적 활성화 중에만 1분 간격으로 동기화합니다.')
+  for(;;){
+    const handled=await processRefreshRequests().catch(error=>{console.error(`수동 갱신 요청 확인 실패: ${error instanceof Error?error.message:'unknown error'}`);return false})
+    if(marketIsOpen()&&!handled){
+      const status=await loadStatus().catch(error=>{console.error(`추적 상태 확인 실패: ${error instanceof Error?error.message:'unknown error'}`);return null})
+      const parts=nyParts(),today=`${parts.year}-${parts.month}-${parts.day}`
+      if(status?.tracking_enabled===true&&status.tracking_market_date===today)await poll()
+    }
+    const wait=60_000-(Date.now()%60_000)+150;await delay(wait)
+  }
 }
 void main()

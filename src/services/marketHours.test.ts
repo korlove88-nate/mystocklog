@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getMarketHours, isStoredPriceStale, latestCompletedUsMarketDate } from './marketHours'
+import { getMarketHours, isStoredPriceStale, latestCompletedUsMarketDate, usMarketDate } from './marketHours'
 
 describe('getMarketHours',()=>{
   it('converts daylight-saving market hours to KST',()=>{
@@ -7,6 +7,10 @@ describe('getMarketHours',()=>{
   })
   it('converts standard-time market hours to KST',()=>{
     expect(getMarketHours(new Date('2026-01-15T15:00:00Z')).kst).toBe('23:30–06:00')
+  })
+  it('keeps a single US tracking date across the Korean midnight',()=>{
+    expect(usMarketDate(new Date('2026-12-01T15:00:00Z'))).toBe('2026-12-01')
+    expect(usMarketDate(new Date('2026-12-02T03:00:00Z'))).toBe('2026-12-01')
   })
   it('identifies pre-market, open, close, and weekend states',()=>{
     expect(getMarketHours(new Date('2026-07-15T12:00:00Z')).status).toBe('pre')

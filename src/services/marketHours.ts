@@ -11,6 +11,11 @@ const partsFor = (date:Date,timeZone:string) => Object.fromEntries(
   new Intl.DateTimeFormat('en-US',{timeZone,year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date).filter(part=>part.type!=='literal').map(part=>[part.type,part.value]),
 )
 
+export const usMarketDate = (now=new Date()) => {
+  const ny=partsFor(now,'America/New_York')
+  return `${ny.year}-${ny.month}-${ny.day}`
+}
+
 const offsetMinutes = (date:Date,timeZone:string) => {
   const name = new Intl.DateTimeFormat('en-US',{timeZone,timeZoneName:'longOffset'}).formatToParts(date).find(part=>part.type==='timeZoneName')?.value ?? 'GMT+00:00'
   const match=name.match(/GMT([+-])(\d{2}):(\d{2})/)

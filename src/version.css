@@ -1,2 +1,5 @@
 .app-version{margin-left:10px;color:#687687;font-size:9px;font-weight:700;letter-spacing:.08em}
-@media(max-width:800px){.app-version{display:none}}
+.toolbar>button.price-tracking{white-space:nowrap;border-color:#b99440;color:#f4c45e;font-weight:700}
+.toolbar>button.price-tracking.active{background:#2b2517}
+.toolbar>button.price-tracking:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:800px){.app-version{display:none}.toolbar{flex-wrap:wrap}.toolbar>button.price-tracking{display:flex;order:1;height:34px}.toolbar label{min-width:55%;flex:1 1 100%}.toolbar .manual-refresh-message{order:2}.toolbar .validation-summary{order:3}}
